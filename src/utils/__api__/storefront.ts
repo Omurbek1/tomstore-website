@@ -49,6 +49,8 @@ type StorefrontProductCard = {
 
 export type StorefrontBranch = {
   id: string;
+  /** Код филиала для ?branch= (QR на ценнике); null — не задан. */
+  code?: string | null;
   name: string;
   address?: string | null;
   phone?: string | null;

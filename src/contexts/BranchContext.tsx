@@ -10,6 +10,7 @@ import {
   type PropsWithChildren,
 } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import {
   storefrontBranchesQueryOptions,
   storefrontConfigQueryOptions,
@@ -38,6 +39,44 @@ type BranchContextValue = {
 };
 
 const EMPTY_BRANCHES: StorefrontBranch[] = [];
+
+export const BRANCH_QUERY_PARAM = "branch";
+
+export type BranchQueryResult = {
+  /** id филиала для cookie; null — cookie не трогаем. */
+  branchId: string | null;
+  /** Новая строка запроса без ?branch= (utm и прочее сохранены); null — URL не меняем. */
+  search: string | null;
+};
+
+/**
+ * ?branch=<код|id> из ссылки (QR на ценнике): филиал ищется по id или коду
+ * (код без учёта регистра). Неизвестный филиал — ничего не делаем; домен
+ * закреплён за магазином — параметр игнорируем, только убираем его из URL.
+ */
+export function resolveBranchQuery(
+  search: string,
+  branches: StorefrontBranch[],
+  lockedBranchId: string | null,
+): BranchQueryResult {
+  const params = new URLSearchParams(search);
+  const raw = params.get(BRANCH_QUERY_PARAM)?.trim();
+  if (!raw) return { branchId: null, search: null };
+
+  const needle = raw.toLowerCase();
+  const branch =
+    branches.find((item) => item.id === raw) ||
+    branches.find((item) => item.code && item.code.trim().toLowerCase() === needle) ||
+    null;
+  if (!branch && !lockedBranchId) return { branchId: null, search: null };
+
+  params.delete(BRANCH_QUERY_PARAM);
+  const rest = params.toString();
+  return {
+    branchId: !lockedBranchId && branch ? branch.id : null,
+    search: rest ? `?${rest}` : "",
+  };
+}
 
 const BranchContext = createContext<BranchContextValue>({
   branches: EMPTY_BRANCHES,
@@ -74,6 +113,25 @@ export function BranchProvider({ children }: PropsWithChildren) {
       writeBranchCookie(null);
     }
   }, [cookieBranchId, lockedBranchId]);
+
+  // ?branch= из QR ценника: запоминаем филиал в cookie и убираем параметр
+  // из адреса (utm остаются). Читаем window.location, а не useSearchParams —
+  // страницы остаются статическими (ISR). Один раз за загрузку страницы.
+  const router = useRouter();
+  const branchQueryHandledRef = useRef(false);
+  const configReady = branches.length > 0 && !configQuery.isPending;
+  useEffect(() => {
+    if (branchQueryHandledRef.current || !configReady) return;
+    if (typeof window === "undefined") return;
+    branchQueryHandledRef.current = true;
+    const result = resolveBranchQuery(window.location.search, branches, lockedBranchId);
+    if (result.branchId) writeBranchCookie(result.branchId);
+    if (result.search !== null) {
+      router.replace(`${window.location.pathname}${result.search}${window.location.hash}`, {
+        scroll: false,
+      });
+    }
+  }, [branches, configReady, lockedBranchId, router]);
 
   const value = useMemo<BranchContextValue>(() => {
     const defaultBranch =
