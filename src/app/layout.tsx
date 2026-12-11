@@ -68,6 +68,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             на главной/contacts/bishkek/kyrgyzstan с расходящимися данными. */}
         <OrganizationJsonLd />
         <AntdRegistry>{children}</AntdRegistry>
+        {/* Чат на сайте (CRM → Интеграции → «Чат на сайт»): ИИ по каталогу +
+            переход в WhatsApp одной сделкой. Ключ публичный, работает только с
+            доменов из настроек виджета. Скрипт и его обновления — с сервера CRM,
+            здесь ничего менять не нужно. data-offset-mobile — над нижним меню. */}
+        <script
+          src="https://tomstore-crm-backend-production.up.railway.app/site-chat/widget.js"
+          data-key="pk_Hds3G4qA743BgqaVVQ7rfWYf"
+          data-offset-mobile="72"
+          defer
+        />
       </body>
     </html>
   );
