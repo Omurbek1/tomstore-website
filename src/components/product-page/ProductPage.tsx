@@ -29,10 +29,9 @@ import type { ProductPhoto } from "@models/product.model";
 import { openChat } from "@utils/openChat";
 import { track } from "@utils/analytics";
 import { bonusFor } from "@utils/bonus";
-import type { StorefrontBonusTerms, StorefrontInstallment } from "@utils/__api__/storefront";
+import type { StorefrontBonusTerms } from "@utils/__api__/storefront";
 import { buildProductWhatsAppOrderUrl } from "@utils/whatsappOrder";
 import { productContent } from "./content";
-import DealOptions from "./DealOptions";
 import Gallery from "./Gallery";
 import VariantPicker from "./VariantPicker";
 import styles from "./ProductPage.module.css";
@@ -47,7 +46,6 @@ type Props = {
   /** Из настроек магазина в CRM; пусто — блока нет. */
   warranty: string | null;
   bonus: StorefrontBonusTerms | null;
-  installments: StorefrontInstallment[];
 };
 
 const asPhotos = (urls: string[] = []): ProductPhoto[] =>
@@ -73,7 +71,6 @@ export default function ProductPage({
   together: serverTogether,
   warranty,
   bonus,
-  installments,
 }: Props) {
   const t = useTranslations("productPage");
   const card = useTranslations("card");
@@ -237,6 +234,7 @@ export default function ProductPage({
             <b>{formatCurrency(price, 0)}</b>
             {hasOld && <del>{formatCurrency(oldPrice, 0)}</del>}
           </p>
+          {price > 0 && <p className={styles.priceNote}>{t("priceNote")}</p>}
           {earned > 0 && (
             <p className={styles.bonus}>
               <IconCoin size={20} aria-hidden />
@@ -265,16 +263,6 @@ export default function ProductPage({
             </a>
             <ProductShareButton title={title} text={`${title}. ${formatCurrency(price, 0)}`} slug={product.slug} />
           </div>
-
-          {stock !== "none" && price > 0 && (
-            <DealOptions
-              title={title}
-              price={price}
-              installments={installments}
-              target={{ productId: String(product.id), variantId: variant?.id ?? null, branchId: shownBranchId }}
-              slug={product.slug}
-            />
-          )}
 
           <ul className={styles.terms}>
             <li>
