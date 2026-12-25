@@ -924,6 +924,13 @@
     "homeTitle": "3D showroom",
     "homeText": "Walk through the store right in your browser"
   },
+  "model3d": {
+    "label": "3D model of {title}",
+    "hint": "Drag to rotate",
+    "loading": "Loading 3D",
+    "note": "3D model made by AI, small details may differ",
+    "error": "3D could not be opened on this device"
+  },
   "spin": {
     "label": "Rotate the product: {title}",
     "angle": "{angle}°",
