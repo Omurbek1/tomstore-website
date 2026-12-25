@@ -63,6 +63,7 @@ function Row({ id, title, products }: { id: string; title: string; products: Pro
 export default function ProductPage({ product: serverProduct, similar: serverSimilar, together: serverTogether, warranty }: Props) {
   const t = useTranslations("productPage");
   const card = useTranslations("card");
+  const tChat = useTranslations("chat");
   const tBranch = useTranslations("branch");
   const formatCurrency = useCurrency();
   const { branchParam, branches, defaultBranch, activeBranch, locked } = useBranch();
@@ -161,7 +162,7 @@ export default function ProductPage({ product: serverProduct, similar: serverSim
 
   const cartControl: ReactNode =
     stock === "none" ? (
-      <button type="button" className={styles.primary} onClick={openChat}>
+      <button type="button" className={styles.primary} onClick={() => openChat(tChat("about", { title }))}>
         <IconSparkles size={20} aria-hidden />
         {t("ask")}
       </button>
@@ -225,7 +226,7 @@ export default function ProductPage({ product: serverProduct, similar: serverSim
           </div>
           <div className={styles.contact}>
             {stock !== "none" && (
-              <button type="button" onClick={openChat}>
+              <button type="button" onClick={() => openChat(tChat("about", { title }))}>
                 <IconSparkles size={20} aria-hidden />
                 {t("ask")}
               </button>

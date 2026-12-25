@@ -12,6 +12,7 @@ import NProgressBar from "@component/NProgress";
 import { routing } from "@i18n/routing";
 import { Provider } from "@lib/Provider";
 import ThemeInitializer from "@component/ThemeInitializer";
+import ChatLauncher from "@component/chat/ChatLauncher";
 
 type LocaleLayoutProps = PropsWithChildren<{
   params: Promise<{ locale: string }>;
@@ -105,6 +106,7 @@ export default async function LocaleLayout({
           <Provider>
             <ThemeProvider>
               {children}
+              <ChatLauncher />
               <NProgressBar />
             </ThemeProvider>
           </Provider>

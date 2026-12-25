@@ -806,5 +806,39 @@
     "similar": "Similar products",
     "goToCart": "In cart",
     "options": "Options"
+  },
+  "chat": {
+    "title": "Assistant",
+    "subtitle": "Helps you choose",
+    "open": "Ask the assistant",
+    "close": "Close chat",
+    "hello": "Hello! Tell me what you need the device for and your budget, and I will suggest 2–3 options we have.",
+    "starters": {
+      "study": "Laptop for studying",
+      "work": "Laptop for work",
+      "printHome": "Printer for home",
+      "printOffice": "Printer for the office"
+    },
+    "about": "Tell me about {title}",
+    "similar": "What do you have similar to {title}?",
+    "products": "Matching products",
+    "typing": "The assistant is typing",
+    "placeholder": "Your question",
+    "send": "Send",
+    "manager": "Talk to a manager",
+    "managerShort": "Manager",
+    "note": "Answered by AI. Prices and stock come from the store database.",
+    "policy": "Privacy policy",
+    "phone": {
+      "callback": "Leave your number and a manager will reply",
+      "reserve": "Leave your number and a manager will reserve the item",
+      "installment": "Leave your number and a manager will calculate the instalments",
+      "send": "Send",
+      "note": "We use the number only to answer your question."
+    },
+    "errors": {
+      "network": "Could not send. Try again or message a manager.",
+      "phone": "Check the phone number"
+    }
   }
 }

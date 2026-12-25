@@ -131,7 +131,7 @@ export default function HeaderSearch() {
               {t("showAll")}
             </button>
           ) : (
-            <button type="button" className={styles.suggestEmpty} onClick={openChat}>
+            <button type="button" className={styles.suggestEmpty} onClick={() => openChat(query.trim())}>
               <IconSparkles size={18} aria-hidden />
               {t("nothing")}
             </button>

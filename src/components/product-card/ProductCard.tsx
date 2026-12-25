@@ -41,6 +41,7 @@ export const getStockState = ({ quantity, availabilityLabel }: Partial<CardProdu
 export default function ProductCard({ product, priority = false, sizes }: Props) {
   const { id, slug, title, thumbnail } = product;
   const t = useTranslations("card");
+  const tChat = useTranslations("chat");
   const formatCurrency = useCurrency();
   const { activeBranch } = useBranch();
   const { price, oldPrice } = useBranchPrice(id, product.price, product.oldPrice);
@@ -117,7 +118,7 @@ export default function ProductCard({ product, priority = false, sizes }: Props)
 
       <div className={styles.actions}>
         {stock === "none" ? (
-          <button type="button" className={styles.askButton} onClick={openChat} aria-label={`${t("ask")}: ${title}`}>
+          <button type="button" className={styles.askButton} onClick={() => openChat(tChat("similar", { title }))} aria-label={`${t("ask")}: ${title}`}>
             <IconSparkles size={18} aria-hidden />
             {t("ask")}
           </button>

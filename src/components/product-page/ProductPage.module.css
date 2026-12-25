@@ -539,10 +539,9 @@ p.text {
   visibility: visible;
   transform: none;
 }
-/* Кнопка чата CRM висит в том же углу: поднимаем её над панелью. Виджет пишет
-   отступ в style, поэтому !important; работает и когда он загрузился позже. */
-:global(body):has(.bar[data-visible]) :global([data-ts-chat]) {
-  --ts-offm: 144px !important;
+/* Кнопка консультанта в том же углу: поднимаем её над панелью. */
+:global(body):has(.bar[data-visible]) {
+  --chat-bottom: 148px;
 }
 .bar p {
   flex: none;
