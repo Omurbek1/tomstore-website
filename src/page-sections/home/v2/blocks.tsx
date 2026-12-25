@@ -4,6 +4,7 @@ import {
   IconBrush,
   IconBrandWhatsapp,
   IconChevronRight,
+  IconCube,
   IconDeviceGamepad2,
   IconMapPin,
   IconMessageCircle,
@@ -152,6 +153,23 @@ export async function CategoryTiles({ categories, counts }: { categories: Catego
         ))}
       </div>
     </section>
+  );
+}
+
+/** Вход в 3D-зал: three.js грузится уже там, главная остаётся лёгкой. */
+export async function HallBanner() {
+  const t = await getTranslations("hall");
+  return (
+    <Link href={"/3d" as never} className={styles.hall}>
+      <i>
+        <IconCube size={28} stroke={1.7} aria-hidden />
+      </i>
+      <span>
+        <b>{t("homeTitle")}</b>
+        <small>{t("homeText")}</small>
+      </span>
+      <IconChevronRight size={22} aria-hidden />
+    </Link>
   );
 }
 

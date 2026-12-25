@@ -12,6 +12,7 @@ import {
   Advantages,
   Bento,
   CategoryTiles,
+  HallBanner,
   ProductRow,
   SaleStrip,
   StoreMap,
@@ -61,6 +62,7 @@ export default async function HomePage() {
         {/* Заголовок из CRM — на русском; для ky/en берём перевод. */}
         <Bento title={locale === "ru" ? home.hero?.title : undefined} />
         <CategoryTiles categories={categories} counts={counts} />
+        <HallBanner />
         <Tasks counts={counts} />
         <ProductRow id="home-sale" title={t("saleTitle")} href="/catalog/sale" products={sale} />
         <ProductRow id="home-new" title={t("newTitle")} href="/catalog?sort=newest" products={fresh} />

@@ -9,6 +9,7 @@ import styles from "./Footer1.module.css";
 
 const CATALOG = ["laptops", "printers", "supplies", "accessories", "components"] as const;
 const INFO = [
+  { href: "/3d", key: "hall" },
   { href: "/dostavka", key: "delivery" },
   { href: "/contacts", key: "contacts" },
   { href: "/about", key: "about" },

@@ -646,7 +646,8 @@
     "help": "Help",
     "whatsapp": "Message on WhatsApp",
     "call": "Call",
-    "address": "Bishkek, 66 Kalyk Akiev St, Vesna Mall, 3rd floor, boutique C47"
+    "address": "Bishkek, 66 Kalyk Akiev St, Vesna Mall, 3rd floor, boutique C47",
+    "hall": "3D showroom"
   },
   "homePage": {
     "eyebrow": "TomStore · Bishkek",
@@ -899,5 +900,43 @@
       "tooMany": "Too many attempts. Try again later",
       "failed": "Something went wrong. Try again"
     }
+  },
+  "hall": {
+    "title": "3D showroom",
+    "metaTitle": "TomStore 3D showroom",
+    "metaDescription": "Walk through the store in 3D: laptops, gaming PCs, monitors, printers and accessories with prices. TomStore, Bishkek.",
+    "intro": "The same products and prices as in the catalog, on shelves. Pick a department and tap a product.",
+    "noWebgl": "This browser cannot show 3D, so here is the regular catalog by department.",
+    "departments": "Departments",
+    "zones": {
+      "laptops": "Laptops",
+      "pc": "Gaming PCs",
+      "monitors": "Monitors",
+      "printers": "Printers",
+      "accessories": "Accessories"
+    },
+    "loading": "Opening the showroom…",
+    "hint": "Tap a product. Swipe sideways to change department",
+    "back": "Close",
+    "rotate": "Rotate",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "inStock": "In stock",
+    "openCard": "Details",
+    "all": "All",
+    "ask": "Ask",
+    "askPrice": "Ask price",
+    "askText": "In stock at the store. A manager will tell you the models and prices.",
+    "askMessage": "Hello! {name}: which ones do you have and at what price?",
+    "compareAdd": "Compare",
+    "compareRemove": "Remove",
+    "compareCount": "To compare: {count}",
+    "compareClear": "Clear",
+    "compareMore": "Add another product",
+    "compareOpen": "Compare",
+    "compareTitle": "Comparison",
+    "price": "Price",
+    "homeTitle": "3D showroom",
+    "homeText": "Walk through the store right in your browser"
   }
 }

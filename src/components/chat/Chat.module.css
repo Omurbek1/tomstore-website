@@ -19,6 +19,12 @@
 .launcher[hidden] {
   display: none;
 }
+/* Открытая панель у нижнего края важнее: консультант остаётся в шапке. */
+@media (max-width: 900px) {
+  :global(html):has(:global([data-covers-chat])) .launcher {
+    display: none;
+  }
+}
 .launcher:hover {
   background: var(--brand-orange-hover);
 }
