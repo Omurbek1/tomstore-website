@@ -67,6 +67,9 @@ export const GEO_CATEGORIES: GeoCategory[] = [
   { slug: "aksessuary",  nameRu: "Аксессуары",       nameEn: "Accessories",  nameKy: "Аксессуарлар",  genRu: "аксессуаров",  accusRu: "аксессуары", catalogPath: "/catalog/accessories", icon: "🖱️" },
 ];
 
+/** «Чуйская область» → «Чуйской области»: родительный, дательный и предложный совпадают. */
+export const regionOblique = (nameRu: string) => nameRu.replace(/ая область$/, "ой области");
+
 // ─── 14 Major cities (for /[category]/[city] pattern) ────────────────────────
 
 export const MAJOR_CITIES: MajorCity[] = [

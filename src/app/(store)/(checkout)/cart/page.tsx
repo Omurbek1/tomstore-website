@@ -40,6 +40,7 @@ export default function Cart() {
   const cart = useCartItems();
   const cartTotal = useCartTotal();
   const t = useTranslations("checkout.cart");
+  const tOrder = useTranslations("checkout.order");
   const formatCurrency = useCurrency();
   const [comment, setComment] = useState("");
   const tBranch = useTranslations("branch");
@@ -61,13 +62,13 @@ export default function Cart() {
         flexDirection="column"
         justifyContent="center"
         py="4rem">
-        <IconShoppingBag size={120} stroke={1} color="var(--color-primary, #D23F57)" />
+        <IconShoppingBag size={120} stroke={1} color="var(--color-primary, #0f006e)" />
         <Paragraph mt="1.5rem" color="text.muted" textAlign="center" maxWidth="280px" fontSize="16px">
-          Your cart is empty. Add some products to continue shopping.
+          {tOrder("emptyCart")}
         </Paragraph>
         <Link href="/">
           <Button variant="contained" color="primary" mt="1.5rem">
-            Continue Shopping
+            {tOrder("continueShopping")}
           </Button>
         </Link>
       </FlexBox>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import AppLayout from "@component/layout/layout-1";
-import Navbar from "@component/navbar/Navbar";
 import HomePage from "@sections/home/HomePage";
 import WebSiteJsonLd from "@component/seo/WebSiteJsonLd";
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { pageTitle } from "@lib/seoMetadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${SITE_URL}/${locale}`;
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      images: OG_IMAGES,
       title,
       description,
       url,
@@ -39,9 +40,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function Home() {
+export const revalidate = 60;
+
+export default async function Home({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
-    <AppLayout navbar={<Navbar />}>
+    <AppLayout>
       {/* OrganizationJsonLd теперь рендерится глобально в корневом app/layout.tsx */}
       <WebSiteJsonLd />
       <HomePage />

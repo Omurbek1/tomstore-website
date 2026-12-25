@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getVacancies } from "@utils/__api__/storefront";
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { pageTitle } from "@lib/seoMetadata";
 import VacanciesPageClient from "./VacanciesPageClient";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : "Открытые вакансии в TomStore — магазин электроники в Бишкеке. Присоединяйтесь к нашей команде!";
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -32,9 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ru: `${SITE_URL}/ru/vacancies`,
         en: `${SITE_URL}/en/vacancies`,
         ky: `${SITE_URL}/ky/vacancies`,
+        "x-default": `${SITE_URL}/ru/vacancies`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 

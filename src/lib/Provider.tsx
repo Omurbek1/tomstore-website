@@ -2,6 +2,7 @@
 
 import { type FC, type PropsWithChildren, useState } from "react";
 import dynamic from "next/dynamic";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { App as AntdApp, ConfigProvider, theme as antdTheme } from "antd";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useDarkMode } from "@context/DarkModeContext";
@@ -33,7 +34,6 @@ const Provider: FC<PropsWithChildren> = ({ children }) => {
             staleTime: STOREFRONT_DEFAULT_STALE_TIME_MS,
             gcTime: STOREFRONT_DEFAULT_GC_TIME_MS,
             refetchOnWindowFocus: false,
-            experimental_prefetchInRender: true,
           },
         },
       }),
@@ -52,12 +52,13 @@ const AntdProvider: FC<PropsWithChildren> = ({ children }) => {
   const { isDark } = useDarkMode();
 
   return (
+    <AntdRegistry>
     <ConfigProvider
       theme={{
         algorithm: isDark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
         token: isDark
           ? {
-              colorPrimary:          "#C81E3A",
+              colorPrimary:          "#6f61ee",
               colorInfo:             "#4E97FD",
               colorSuccess:          "#28dc64",
               colorWarning:          "#FFCD4E",
@@ -85,15 +86,15 @@ const AntdProvider: FC<PropsWithChildren> = ({ children }) => {
               boxShadowSecondary:    "0 2px 12px rgba(0,0,0,0.35)",
             }
           : {
-              colorPrimary:          "#C81E3A",
+              colorPrimary:          "#0f006e",
               colorInfo:             "#4E97FD",
               colorSuccess:          "#1a9e4e",
               colorWarning:          "#e8a200",
-              colorError:            "#C81E3A",
+              colorError:            "#d92d20",
               colorText:             "#2B3445",
               colorTextSecondary:    "#4B566B",
               colorTextTertiary:     "#7D879C",
-              colorBgLayout:         "#f5f6f9",
+              colorBgLayout:         "#f2f3f5",
               colorBgContainer:      "#ffffff",
               colorBgElevated:       "#ffffff",
               colorBorder:           "#DAE1E7",
@@ -112,7 +113,7 @@ const AntdProvider: FC<PropsWithChildren> = ({ children }) => {
             },
         components: {
           Button: {
-            borderRadius:       10,
+            borderRadius:       16,
             borderRadiusSM:     8,
             controlHeight:      40,
             controlHeightSM:    32,
@@ -126,11 +127,11 @@ const AntdProvider: FC<PropsWithChildren> = ({ children }) => {
             paddingLG:          20,
           },
           Input: {
-            borderRadius:       10,
+            borderRadius:       16,
             controlHeight:      42,
           },
           Select: {
-            borderRadius:       10,
+            borderRadius:       16,
             controlHeight:      42,
           },
           Drawer: {
@@ -146,9 +147,9 @@ const AntdProvider: FC<PropsWithChildren> = ({ children }) => {
           Tabs: {
             itemColor:        isDark ? "#8896be" : "#4B566B",
             itemHoverColor:   isDark ? "#e0e6f5" : "#2B3445",
-            itemSelectedColor: isDark ? "#ff6b83" : "#C81E3A",
-            inkBarColor:      isDark ? "#ff6b83" : "#C81E3A",
-            cardBg:           isDark ? "#141a2f"  : "#f5f6f9",
+            itemSelectedColor: isDark ? "#a9a0ff" : "#0f006e",
+            inkBarColor:      isDark ? "#a9a0ff" : "#0f006e",
+            cardBg:           isDark ? "#141a2f"  : "#f2f3f5",
           },
           Form: {
             labelColor:   isDark ? "#a8b4d0" : "#4B566B",
@@ -162,6 +163,7 @@ const AntdProvider: FC<PropsWithChildren> = ({ children }) => {
     >
       <AntdApp>{children}</AntdApp>
     </ConfigProvider>
+    </AntdRegistry>
   );
 };
 

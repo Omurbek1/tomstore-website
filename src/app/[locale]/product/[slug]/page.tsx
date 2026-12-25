@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import api from "@utils/__api__/products";
+import type Category from "@models/category.model";
 import {
+  getCategories,
   getProductBySlug,
   getSafeProductBySlug,
+  getStorefrontConfig,
   getTopProductSlugs,
 } from "@utils/__api__/storefront";
-import ProductPageClient from "@component/products/ProductPageClient";
+import ProductPage from "@component/product-page/ProductPage";
+import styles from "@component/catalog/Catalog.module.css";
 import ProductJsonLd from "@component/seo/ProductJsonLd";
 import Breadcrumbs from "@component/seo/Breadcrumbs";
-import { categoryNameToCatalogPath } from "@utils/categoryPath";
+import { menuPath } from "@component/catalog/catalogData";
 import { buildFallbackMetadata } from "@lib/seoMetadata";
 
 export const revalidate = 60;
 
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
 
 export async function generateStaticParams() {
   try {
@@ -83,7 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description,
         url,
         type: "website",
-        images: image ? [{ url: image, alt: name, width: 800, height: 600 }] : [],
+        images: image ? [{ url: image, alt: name }] : OG_IMAGES,
       },
       twitter: {
         card: "summary_large_image",
@@ -111,10 +114,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductDetails({ params }: Props) {
   const { slug, locale = "ru" } = await params;
 
-  const [productPayload, shops, frequentlyBought] = await Promise.all([
+  const [productPayload, config, categories] = await Promise.all([
     getSafeProductBySlug(slug),
-    api.getAvailableShop(),
-    api.getFrequentlyBought(),
+    getStorefrontConfig().catch(() => null),
+    getCategories().catch((): Category[] => []),
   ]);
 
   if (!productPayload) {
@@ -124,28 +127,27 @@ export default async function ProductDetails({ params }: Props) {
   const product = productPayload.product;
   const homeLabel = locale === "en" ? "Home" : locale === "ky" ? "Башкы бет" : "Главная";
   const catalogLabel = locale === "en" ? "Catalog" : "Каталог";
-  const category = product.categories?.[0];
+  const category = categories.find((c) => c.name === product.categories?.[0]);
   const breadcrumbs = [
     { label: homeLabel, href: "/" },
     { label: catalogLabel, href: "/catalog" },
-    ...(category ? [{ label: category, href: categoryNameToCatalogPath(category) }] : []),
+    ...(category ? [{ label: category.name, href: menuPath(category.slug) }] : []),
     { label: product.title },
   ];
 
   return (
-    <>
+    <main className={styles.page}>
       <ProductJsonLd product={product} slug={slug} locale={locale} />
       <Breadcrumbs items={breadcrumbs} locale={locale} />
-      <ProductPageClient
+      <ProductPage
+        key={product.id}
         product={product}
-        shops={shops}
-        relatedProducts={productPayload.relatedProducts}
-        frequentlyBought={
-          productPayload.recommendedProducts.length
-            ? productPayload.recommendedProducts
-            : frequentlyBought
-        }
+        similar={productPayload.relatedProducts}
+        together={productPayload.recommendedProducts}
+        warranty={config?.warrantyText ?? null}
+        bonus={config?.bonus ?? null}
+        installments={config?.installments ?? []}
       />
-    </>
+    </main>
   );
 }

@@ -87,6 +87,16 @@ export function getCurrencyConfig(locale: string) {
 export function currency(price: number, fraction: number = 2, locale?: string) {
   const config = locale ? getCurrencyConfig(locale) : { currency: "KGS", locale: "ru-KG" };
 
+  // ru/ky собираем сами: данные ky-KG в Node и в браузерах разные (место и вид
+  // знака валюты), из-за этого разметка сервера не совпадала с клиентом.
+  if (config.locale !== "en-US") {
+    const amount = new Intl.NumberFormat("ru-RU", {
+      maximumFractionDigits: fraction,
+      minimumFractionDigits: fraction,
+    });
+    return `${formatWithSpaceGroups(amount, price)}\u00a0сом`;
+  }
+
   const formatCurrency = new Intl.NumberFormat(config.locale, {
     currency: config.currency,
     style: "currency",
@@ -104,7 +114,10 @@ export function currency(price: number, fraction: number = 2, locale?: string) {
  * валюты, знак и т.д. Безопасно для локалей, где запятая — десятичный разделитель
  * (ru/ky), в отличие от наивного replace(/,/g, " ").
  */
-export function formatWithSpaceGroups(nf: Intl.NumberFormat, value: number) {
+export function formatWithSpaceGroups(
+  nf: Intl.NumberFormat,
+  value: number,
+) {
   return nf
     .formatToParts(value)
     .map((part) => (part.type === "group" ? " " : part.value))

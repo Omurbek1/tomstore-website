@@ -6,14 +6,21 @@ const required = (key: string): string => {
   return value;
 };
 
-export const r2 = new S3Client({
-  region: "auto",
-  endpoint: required("R2_ENDPOINT"),
-  credentials: {
-    accessKeyId: required("R2_ACCESS_KEY_ID"),
-    secretAccessKey: required("R2_SECRET_ACCESS_KEY"),
-  },
-});
+let client: S3Client | undefined;
+
+// Created on first use, not at import: `next build` imports route modules to collect
+// page data, and the build environment may not have the R2 secrets.
+export const getR2 = (): S3Client => {
+  client ??= new S3Client({
+    region: "auto",
+    endpoint: required("R2_ENDPOINT"),
+    credentials: {
+      accessKeyId: required("R2_ACCESS_KEY_ID"),
+      secretAccessKey: required("R2_SECRET_ACCESS_KEY"),
+    },
+  });
+  return client;
+};
 
 export const R2_BUCKET = () => required("R2_BUCKET");
 export const R2_PUBLIC_URL = () => required("R2_PUBLIC_URL").replace(/\/$/, "");

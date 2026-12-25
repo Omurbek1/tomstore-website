@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Box from "@component/Box";
-import SearchResult from "./SearchResult";
-import { getProducts } from "@utils/__api__/storefront";
+import { getTranslations } from "next-intl/server";
+import CatalogView from "@component/catalog/CatalogView";
+import { getCatalogFirstPage } from "@component/catalog/catalogData";
+import styles from "@component/catalog/Catalog.module.css";
 import { buildFallbackMetadata } from "@lib/seoMetadata";
 
 interface Props {
@@ -27,22 +28,23 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 }
 
 export default async function ProductSearchResult({ params, searchParams }: Props) {
-  const [{ slug }, { type }] = await Promise.all([params, searchParams]);
+  const [{ slug, locale = "ru" }, { type }] = await Promise.all([params, searchParams]);
   const query = decodeURIComponent(slug);
-
-  // Both text and category navigation now arrive as text queries.
-  // "category" type is kept for potential future direct category URLs.
-  const catalogParam = type === "category" ? { category: query } : { q: query };
-
-  const products = await getProducts({ ...catalogParam, pageSize: 24, sort: "popular" });
+  // Старые ссылки ?type=category ведут на категорию CRM.
+  const base = type === "category" ? { category: query } : { q: query };
+  const [t, initialPage] = await Promise.all([
+    getTranslations({ locale, namespace: "catalogPage" }),
+    getCatalogFirstPage(base),
+  ]);
 
   return (
-    <Box pt="20px">
-      <SearchResult
-        products={products}
-        query={slug}
-        searchType={type === "category" ? "category" : "text"}
+    <main className={styles.page}>
+      <CatalogView
+        key={slug}
+        title={type === "category" ? query : t("searchTitle", { q: query })}
+        base={base}
+        initialPage={initialPage}
       />
-    </Box>
+    </main>
   );
 }

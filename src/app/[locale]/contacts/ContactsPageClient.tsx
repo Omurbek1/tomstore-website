@@ -13,7 +13,7 @@ import { SITE_URL } from "@lib/siteUrl";
 // ── Styled Components ────────────────────────────────────────────────────
 
 const HeroSection = styled.section`
-  background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
   border-radius: 16px;
   padding: 3rem 2rem;
   color: #fff;
@@ -100,7 +100,7 @@ const HoursTable = styled.table`
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 
   th {
-    background: #0f3460;
+    background: #0f006e;
     color: #fff;
     padding: 0.75rem 1rem;
     font-size: 13px;
@@ -139,7 +139,7 @@ const MapPlaceholder = styled.button`
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
   border: none;
   cursor: pointer;
   color: #fff;
@@ -372,10 +372,10 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
       ];
 
   const hours = isEn
-    ? [{ day: "Every day, no days off", time: "09:00 – 19:00" }]
+    ? [{ day: "Every day, no days off", time: "10:00 – 20:00" }]
     : isKy
-    ? [{ day: "Күн сайын, дем алыш күнсүз", time: "09:00 – 19:00" }]
-    : [{ day: "Ежедневно, без выходных", time: "09:00 – 19:00" }];
+    ? [{ day: "Күн сайын, дем алыш күнсүз", time: "10:00 – 20:00" }]
+    : [{ day: "Ежедневно, без выходных", time: "10:00 – 20:00" }];
 
   const faqs = isEn
     ? [

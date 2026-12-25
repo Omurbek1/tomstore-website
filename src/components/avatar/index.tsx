@@ -34,11 +34,11 @@ export default function Avatar({
     <StyledAvatar size={size} {...props}>
       {showImg && (
         <NextImage
-          src={src || "/assets/images/products/placeholder.webp"}
+          src={src || "/assets/images/products/no-photo.webp"}
           alt={alt}
           fill
           sizes={`${size}px`}
-          fallbackSrc="/assets/images/products/placeholder.webp"
+          fallbackSrc="/assets/images/products/no-photo.webp"
           style={{ objectFit: "cover" }}
         />
       )}

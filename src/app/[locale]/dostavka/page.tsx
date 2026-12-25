@@ -8,7 +8,8 @@ import Breadcrumbs from "@component/seo/Breadcrumbs";
 import cities from "@data/cities";
 import { CityCard } from "./DostavkaStyles";
 
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { pageTitle } from "@lib/seoMetadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${SITE_URL}/${locale}/dostavka`;
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -40,9 +41,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ru: `${SITE_URL}/ru/dostavka`,
         en: `${SITE_URL}/en/dostavka`,
         ky: `${SITE_URL}/ky/dostavka`,
+        "x-default": `${SITE_URL}/ru/dostavka`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 

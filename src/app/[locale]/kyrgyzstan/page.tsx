@@ -4,10 +4,11 @@ import Box from "@component/Box";
 import Grid from "@component/grid/Grid";
 import { H1, H2, H3 } from "@component/Typography";
 import Breadcrumbs from "@component/seo/Breadcrumbs";
-import { Link } from "@i18n/navigation";
-import { SITE_URL } from "@lib/siteUrl";
+import Link from "next/link";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { pageTitle } from "@lib/seoMetadata";
 import { ALL_REGIONS, GEO_CATEGORIES, MAJOR_CITIES } from "@data/geo";
-import styled from "styled-components";
+import { NationalHero, BadgeRow, Badge, RegionCard, CategoryPill, DeliveryTable, SeoBox, FaqItem } from "./styles";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : "TomStore.kg — интернет-магазин электроники по всему Кыргызстану. Ноутбуки, принтеры, ПК, мониторы. Доставка во все 7 областей: Бишкек, Ош, Джалал-Абад, Каракол, Нарын, Талас, Баткен. Гарантия, рассрочка.";
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -46,97 +47,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url,
       type: "website",
-      images: [{ url: `${SITE_URL}/assets/images/logo.svg`, width: 800, height: 600, alt: "TomStore Кыргызстан" }],
+      images: OG_IMAGES,
     },
   };
 }
 
 // ─── Styled components ────────────────────────────────────────────────────────
-
-const NationalHero = styled.section`
-  background: linear-gradient(135deg, #0a1628 0%, #0d2137 40%, #0e3a5a 80%, #1565c0 100%);
-  border-radius: 20px;
-  padding: 3rem 2.5rem;
-  margin-bottom: 2.5rem;
-  color: #fff;
-  h1 { color: #fff; margin-bottom: 0.75rem; font-size: 28px; }
-  p  { color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.7; max-width: 680px; margin: 0; }
-`;
-
-const BadgeRow = styled.div`
-  display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem;
-`;
-const Badge = styled.div`
-  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 20px; padding: 0.45rem 1.1rem; font-size: 13px; color: #fff; font-weight: 500;
-`;
-
-const RegionCard = styled.div`
-  border: 1px solid ${({ theme }) => theme.colors.gray[200]};
-  border-radius: 14px;
-  padding: 1.1rem 1rem;
-  background: #fff;
-  transition: box-shadow 0.2s, transform 0.2s;
-  text-decoration: none;
-  display: block;
-  color: inherit;
-  &:hover {
-    box-shadow: 0 4px 16px rgba(21,101,192,0.12);
-    transform: translateY(-2px);
-    border-color: #90caf9;
-  }
-  .name { font-size: 14px; font-weight: 700; color: #1565c0; margin-bottom: 0.25rem; }
-  .meta { font-size: 12px; color: #888; }
-`;
-
-const CategoryPill = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid ${({ theme }) => theme.colors.gray[200]};
-  border-radius: 50px;
-  padding: 0.6rem 1.25rem;
-  font-size: 14px;
-  font-weight: 600;
-  background: #fff;
-  text-decoration: none;
-  color: inherit;
-  transition: background 0.2s;
-  &:hover { background: #e3f2fd; border-color: #90caf9; }
-  .icon { font-size: 18px; }
-`;
-
-const DeliveryTable = styled.table`
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  tr:nth-child(even) td { background: #f8fafc; }
-  th { background: #1565c0; color: #fff; padding: 0.6rem 0.75rem; text-align: left; }
-  td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #e8edf2; }
-  td:last-child { color: #1565c0; font-weight: 600; }
-`;
-
-const SeoBox = styled.section`
-  background: #f7fafd;
-  border-radius: 14px;
-  padding: 1.75rem 2rem;
-  margin-bottom: 2rem;
-  p { font-size: 14px; line-height: 1.8; color: #444; margin-bottom: 0.75rem; &:last-child { margin: 0; } }
-`;
-
-const FaqItem = styled.details`
-  border: 1px solid ${({ theme }) => theme.colors.gray[200]}; border-radius: 10px;
-  margin-bottom: 0.75rem; overflow: hidden;
-  summary {
-    padding: 1rem 1.25rem; font-size: 15px; font-weight: 600; cursor: pointer;
-    color: ${({ theme }) => theme.colors.text.primary}; list-style: none;
-    display: flex; justify-content: space-between; align-items: center;
-    &::-webkit-details-marker { display: none; }
-    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.main}; }
-  }
-  &[open] summary::after { content: "−"; }
-  .answer { padding: 0 1.25rem 1rem; font-size: 14px; line-height: 1.7; color: ${({ theme }) => theme.colors.text.secondary}; }
-`;
 
 // ─── Delivery data ────────────────────────────────────────────────────────────
 
@@ -160,7 +76,7 @@ const FAQ_RU = [
   },
   {
     q: "Где купить ноутбук в Кыргызстане по лучшей цене?",
-    a: "TomStore.kg — один из лучших магазинов ноутбуков в Кыргызстане. Более 200 моделей: HP, ASUS, Acer, Lenovo, Dell, MSI. Цены от 18 000 сом. Магазин: Бишкек, ТЦ Весна, 3-й этаж, С47. Доставка по всей стране.",
+    a: "TomStore.kg — один из лучших магазинов ноутбуков в Кыргызстане. HP, ASUS, Acer, Lenovo, Dell, MSI. Цены и наличие — в каталоге. Магазин: Бишкек, ТЦ Весна, 3-й этаж, С47. Доставка по всей стране.",
   },
   {
     q: "Есть ли рассрочка на электронику по всему Кыргызстану?",
@@ -187,7 +103,7 @@ const FAQ_EN = [
   },
   {
     q: "Where to buy a laptop in Kyrgyzstan at the best price?",
-    a: "TomStore.kg is one of the best laptop stores in Kyrgyzstan. Over 200 models: HP, ASUS, Acer, Lenovo, Dell, MSI. Prices from 18,000 KGS. Store: Bishkek, Vesna Mall, 3rd floor, C47. Nationwide delivery.",
+    a: "TomStore.kg is one of the best laptop stores in Kyrgyzstan. HP, ASUS, Acer, Lenovo, Dell, MSI. See the catalog for prices and stock. Store: Bishkek, Vesna Mall, 3rd floor, C47. Nationwide delivery.",
   },
   {
     q: "Is installment available across Kyrgyzstan?",
@@ -393,7 +309,7 @@ export default async function KyrgyzstanPage({ params }: Props) {
         <SeoBox>
           {isEn ? (
             <>
-              <p>TomStore.kg is one of Kyrgyzstan's leading online electronics retailers. Our product range includes over 1,000 items: laptops from HP, ASUS, Acer, Lenovo, Dell; printers and MFPs from Epson, Canon, HP; desktop computers, monitors, accessories and network equipment.</p>
+              <p>TomStore.kg is one of Kyrgyzstan's leading online electronics retailers. Our product range includes laptops from HP, ASUS, Acer, Lenovo, Dell; printers and MFPs from Epson, Canon, HP; desktop computers, monitors, accessories and network equipment.</p>
               <p>We serve all 7 regions of Kyrgyzstan. Our store is based in Bishkek (Kalyk Akiev 66, Vesna Mall, 3rd floor, C47), but we deliver countrywide: Chuy, Issyk-Kul, Osh, Jalal-Abad, Naryn, Talas and Batken regions. All goods come with an official manufacturer warranty. Installment 3–12 months — with bank or without bank, apply online at TomStore.kg. We are open every day, no days off. Regional branches coming soon! Details: +996-508-724-365.</p>
               <p>Our goal is to be the most accessible and trusted electronics store for every Kyrgyzstan resident — whether you're in the capital or in a remote village. Order online or call us at +996-508-724-365.</p>
             </>

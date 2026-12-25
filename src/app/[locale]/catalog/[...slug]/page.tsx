@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import AppLayout from "@component/layout/main-layout";
-import Box from "@component/Box";
-import SearchResult from "../../product/search/[slug]/SearchResult";
+import AppLayout from "@component/layout/layout-1";
+import CatalogView from "@component/catalog/CatalogView";
+import { getCatalogChips, getCatalogFirstPage } from "@component/catalog/catalogData";
+import styles from "@component/catalog/Catalog.module.css";
+import { CATALOG_TARGETS } from "@data/catalogTargets";
+import type { StorefrontCatalogParams } from "@utils/__api__/storefront";
 import Breadcrumbs from "@component/seo/Breadcrumbs";
 import CategorySeo from "@component/seo/CategorySeo";
 import navigations from "@data/navigations";
 import localizeNavigations from "@utils/localizeNavigations";
 import { buildCatalogBreadcrumbs } from "@utils/buildCatalogBreadcrumbs";
-import {
-  getSafeStorefrontCatalog,
-  mapStorefrontProduct,
-} from "@utils/__api__/storefront";
+import { getCategories } from "@utils/__api__/storefront";
+import type Category from "@models/category.model";
 import { getTranslations } from "next-intl/server";
 
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
 
 export const revalidate = 60;
 
@@ -77,7 +77,11 @@ const getLocalizedCatalogTitle = async (locale: string, path: string) => {
 const resolveCatalogQuery = async (locale: string, segments: string[]) => {
   const path = normalizeCatalogPath(segments);
   const lastSegment = segments.at(-1) || "";
-  const segmentQuery = normalizeCatalogSegment(lastSegment);
+  // Адрес самой категории CRM (/catalog/monitory) — её имя, а не слаг.
+  const crmCategory = CATALOG_TARGETS[path]
+    ? undefined
+    : (await getCategories().catch((): Category[] => [])).find((c) => c.slug === safeDecodeURIComponent(lastSegment));
+  const segmentQuery = crmCategory?.name ?? normalizeCatalogSegment(lastSegment);
 
   // Get the title in the user's locale for display
   const [currentLocaleTitle, ruTitle] = await Promise.all([
@@ -140,9 +144,11 @@ export async function generateMetadata({ params }: CatalogPageProps): Promise<Me
         ru: `${SITE_URL}/ru${path}`,
         en: `${SITE_URL}/en${path}`,
         ky: `${SITE_URL}/ky${path}`,
+        "x-default": `${SITE_URL}/ru${path}`,
       },
     },
     openGraph: {
+      images: OG_IMAGES,
       title,
       description,
       url,
@@ -155,34 +161,32 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
   const { locale, slug } = await params;
   const fallbackQuery = normalizeCatalogQuery(slug);
   const { displayQuery, categorySlug, candidates } = await resolveCatalogQuery(locale, slug);
-  const catalogParams = categorySlug
+  // Адреса меню → категории CRM (иначе разделы пустые).
+  const target = CATALOG_TARGETS[normalizeCatalogPath(slug)];
+  const catalogParams: StorefrontCatalogParams = target ?? (categorySlug
     ? { category: categorySlug }
     : candidates[0]
       ? { q: candidates[0] }
-      : { q: fallbackQuery };
-  const [catalog, t] = await Promise.all([
-    getSafeStorefrontCatalog({ ...catalogParams, pageSize: 24, sort: "popular" }),
-    getTranslations({ locale }),
+      : { q: fallbackQuery });
+  const path = normalizeCatalogPath(slug);
+  const t = await getTranslations({ locale });
+  const translate = (key: string) => t(key as never);
+  const [initialPage, chips] = await Promise.all([
+    getCatalogFirstPage(catalogParams),
+    getCatalogChips(path, translate),
   ]);
-  const products = catalog?.items.map(mapStorefrontProduct) || [];
+  const title = displayQuery || fallbackQuery;
   const homeLabel = locale === "en" ? "Home" : locale === "ky" ? "Башкы бет" : "Главная";
-  const breadcrumbs = buildCatalogBreadcrumbs(slug, homeLabel, (key) => t(key as never));
+  const breadcrumbs = buildCatalogBreadcrumbs(slug, homeLabel, translate);
+  breadcrumbs[breadcrumbs.length - 1].label = title;
 
   return (
     <AppLayout>
-      <Box pt="20px">
+      <main className={styles.page}>
         <Breadcrumbs items={breadcrumbs} locale={locale} />
-        <Suspense>
-          <SearchResult
-            products={products}
-            query={displayQuery || fallbackQuery}
-            searchType="text"
-            catalogParams={catalogParams}
-            initialFilters={catalog?.filters}
-          />
-        </Suspense>
-        <CategorySeo catalogPath={normalizeCatalogPath(slug)} locale={locale} />
-      </Box>
+        <CatalogView key={path} title={title} base={catalogParams} initialPage={initialPage} chips={chips} />
+        <CategorySeo catalogPath={path} locale={locale} />
+      </main>
     </AppLayout>
   );
 }

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import Grid from "@component/grid/Grid";
 import FlexBox from "@component/FlexBox";
 import { Button } from "@component/buttons";
-import ProductGridCard from "@component/product-cards/ProductGridCard";
+import ProductCard from "@component/product-card";
 import DashboardPageHeader from "@component/DashboardPageHeader";
 import { useWishlistItems } from "@hook/useWishlist";
 import { useChangeCartAmount } from "@hook/useCart";
@@ -45,16 +45,8 @@ export default function WishList() {
       ) : (
         <Grid container spacing={6}>
           {wishlistItems.map((item) => (
-            <Grid item lg={4} sm={6} xs={12} key={item.id}>
-              <ProductGridCard
-                id={item.id}
-                slug={item.slug}
-                price={item.price}
-                title={item.title}
-                imgUrl={item.imgUrl}
-                images={[item.imgUrl]}
-                rating={4}
-              />
+            <Grid item lg={4} sm={6} xs={6} key={item.id}>
+              <ProductCard product={{ ...item, id: String(item.id), thumbnail: item.imgUrl }} />
             </Grid>
           ))}
         </Grid>

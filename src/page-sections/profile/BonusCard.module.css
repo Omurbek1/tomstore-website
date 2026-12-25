@@ -1,0 +1,147 @@
+.card {
+  margin-bottom: 12px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+}
+.card h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+.card h3 {
+  margin: 20px 0 4px;
+  font-size: 16px;
+}
+.card p {
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+.card .intro,
+.card .muted {
+  max-width: 60ch;
+  color: var(--text-muted);
+}
+/* Высота формы входа: страница не прыгает, пока узнаём, вошёл ли покупатель. */
+.loading {
+  min-height: 158px;
+}
+.form {
+  max-width: 420px;
+}
+.form label {
+  display: block;
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.form input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--page-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+}
+.form input::placeholder {
+  color: var(--text-muted);
+}
+.form input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--text-primary);
+}
+.form .code {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+.card .error {
+  font-size: 14px;
+  font-weight: 700;
+}
+.primary {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--action-bg);
+  color: var(--action-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary:hover {
+  background: var(--action-bg-hover);
+}
+.primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.card :is(button, input):focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: 8px;
+}
+.links button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.links button:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+.balance span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.balance b {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.history {
+  max-height: 420px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.history li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+.history li + li {
+  border-top: 1px solid var(--action-soft);
+}
+.history small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.history b {
+  white-space: nowrap;
+}
+.history b[data-plus] {
+  color: var(--success);
+}

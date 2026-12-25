@@ -16,7 +16,7 @@ export default function OrganizationJsonLd() {
           width: 300,
           height: 100,
         },
-        image: `${SITE_URL}/assets/images/logo.svg`,
+        image: `${SITE_URL}/assets/images/og.png`,
         description:
           "TomStore — интернет-магазин ноутбуков, принтеров, ПК и электроники в Бишкеке. Доставка по всему Кыргызстану. Гарантия, рассрочка.",
         address: {
@@ -38,7 +38,7 @@ export default function OrganizationJsonLd() {
           {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            opens: "09:00",
+            opens: "10:00",
             closes: "20:00",
           },
         ],

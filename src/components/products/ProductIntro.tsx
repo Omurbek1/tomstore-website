@@ -8,7 +8,6 @@ import { useTranslations } from "next-intl";
 
 import Box from "@component/Box";
 import NextImage from "@component/NextImage";
-import Rating from "@component/rating";
 import Avatar from "@component/avatar";
 import Grid from "@component/grid/Grid";
 import FlexBox from "@component/FlexBox";
@@ -24,7 +23,7 @@ import ProductVariantSelector from "./ProductVariantSelector";
 import { getMediumUrl } from "@lib/imageVariants";
 
 const EMPTY_VARIANTS: ProductVariant[] = [];
-const PRODUCT_IMAGE_FALLBACK = "/assets/images/products/placeholder.webp";
+const PRODUCT_IMAGE_FALLBACK = "/assets/images/products/no-photo.webp";
 
 // ========================================
 interface Props {
@@ -299,7 +298,7 @@ export default function ProductIntro({
         name: title,
         description: "",
         price,
-        rating: 4,
+        rating: 0,
         discount: 0,
         thumbnail: images[0] || PRODUCT_IMAGE_FALLBACK,
         images: images.length ? images : [PRODUCT_IMAGE_FALLBACK],
@@ -445,14 +444,6 @@ export default function ProductIntro({
             <SemiSpan ml="8px" color="text.primary" fontWeight="600">
               {brand || "TOMSTORE"}
             </SemiSpan>
-          </FlexBox>
-
-          <FlexBox alignItems="center" mb="1rem">
-            <SemiSpan>{t("rated")}:</SemiSpan>
-            <Box ml="8px" mr="8px">
-              <Rating color="warn" value={4} outof={5} />
-            </Box>
-            <SemiSpan color="text.primary" fontWeight="600">(50)</SemiSpan>
           </FlexBox>
 
           <Box mb="24px">

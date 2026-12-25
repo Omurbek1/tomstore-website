@@ -7,6 +7,7 @@ interface Category {
   parent: string[];
   featured?: boolean;
   description?: string;
+  totalProducts?: number;
 }
 
 export default Category;

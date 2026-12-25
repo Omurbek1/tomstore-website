@@ -14,7 +14,7 @@ type NextImageProps = ImageProps &
   };
 // ==============================================================
 
-const PLACEHOLDER_IMAGE = "/assets/images/products/placeholder.webp";
+const PLACEHOLDER_IMAGE = "/assets/images/products/no-photo.webp";
 const StyledImage = styled(Image)<NextImageProps>(
   ({ fill }) => (fill ? {} : { width: "100%", height: "auto" }),
   compose(space, borderRadius)

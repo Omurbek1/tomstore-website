@@ -27,14 +27,14 @@ const bodyColor = {
 
 const primaryColor = {
   light: "#FFE1E6",
-  main: "#E94560",
+  main: "#d92d20",
   dark: "#4F4CB6",
   text: "#ffffff",
   100: "#FCE9EC",
   200: "#F8C7CF",
   300: "#F07D90",
   400: "#EC6178",
-  500: "#D23F57",
+  500: "#0f006e",
   600: "#E63E58",
   700: "#E3364E",
   800: "#DF2E44",
@@ -42,8 +42,8 @@ const primaryColor = {
 };
 
 const secondaryColor = {
-  light: "rgba(15, 52, 96, 0.2)",
-  main: "rgba(15, 52, 96, 1)",
+  light: "rgba(15, 0, 110, 0.2)",
+  main: "rgba(15, 0, 110, 1)",
   dark: "#303A47",
   text: "#ffffff",
   900: "#041533",
@@ -54,7 +54,7 @@ const dark = { main: "#222" };
 
 const warningColor = { main: "#FFCD4E", text: textColor.primary };
 
-const errorColor = { main: "#E94560", light: "#FFE1E6", text: textColor.primary };
+const errorColor = { main: "#d92d20", light: "#FFE1E6", text: textColor.primary };
 
 const successColor = {
   text: textColor.primary,

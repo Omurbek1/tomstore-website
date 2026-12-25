@@ -20,6 +20,12 @@ export default async function ProductJsonLd({ product, slug, locale = "ru" }: Pr
     ? [product.thumbnail]
     : [];
 
+  const availability = !product.isInStock
+    ? "https://schema.org/OutOfStock"
+    : product.availabilityLabel === "Под заказ"
+      ? "https://schema.org/BackOrder"
+      : "https://schema.org/InStock";
+
   const priceValidUntil = new Date();
   priceValidUntil.setFullYear(priceValidUntil.getFullYear() + 1);
 
@@ -36,9 +42,7 @@ export default async function ProductJsonLd({ product, slug, locale = "ru" }: Pr
           lowPrice: range.low,
           highPrice: range.high,
           ...(branchCount > 0 ? { offerCount: branchCount } : {}),
-          availability: product.isInStock
-            ? "https://schema.org/InStock"
-            : "https://schema.org/OutOfStock",
+          availability,
           url: productUrl,
         }
       : null;
@@ -52,7 +56,8 @@ export default async function ProductJsonLd({ product, slug, locale = "ru" }: Pr
       product.shortDescription ||
       product.description ||
       `${product.title} — купить в Бишкеке с доставкой по Кыргызстану. ${storeName}.`,
-    image: images,
+    // Без заглушки «нет фото»: у неё относительный адрес.
+    image: images.filter((url) => url.startsWith("http")),
     sku: String(product.id),
     url: productUrl,
     ...(product.brand && {
@@ -65,9 +70,7 @@ export default async function ProductJsonLd({ product, slug, locale = "ru" }: Pr
         priceCurrency: "KGS",
         price: product.price,
         priceValidUntil: priceValidUntil.toISOString().split("T")[0],
-        availability: product.isInStock
-          ? "https://schema.org/InStock"
-          : "https://schema.org/OutOfStock",
+        availability,
         itemCondition: "https://schema.org/NewCondition",
         seller: {
           "@type": "Organization",
@@ -115,12 +118,13 @@ export default async function ProductJsonLd({ product, slug, locale = "ru" }: Pr
       },
       ...(aggregateOffer ? [aggregateOffer] : []),
     ],
-    ...(product.rating && product.rating > 0
+    // Только реальные отзывы: и оценка, и их число.
+    ...(product.rating > 0 && product.reviewCount
       ? {
           aggregateRating: {
             "@type": "AggregateRating",
             ratingValue: product.rating,
-            reviewCount: product.reviewCount || 1,
+            reviewCount: product.reviewCount,
             bestRating: 5,
             worstRating: 1,
           },

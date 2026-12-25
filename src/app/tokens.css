@@ -1,25 +1,111 @@
 /**
- * CSS-переменные темы — мост для перевода компонентов со styled-components на
- * статичный CSS без потери тёмной темы. Значения совпадают с src/theme/colors.ts
- * (светлая) и darkColors (тёмная). Переключение по data-theme, который ставит
- * src/store/themeStore.ts на <html>.
+ * Токены дизайна витрины — единственное место, где заданы цвета, радиусы,
+ * тени и отступы. Новые компоненты берут значения отсюда (CSS Modules).
+ * Старые имена (--surface-paper, --color-primary…) оставлены: на них живут
+ * ещё не переделанные компоненты; значения совпадают с src/theme/colors.ts.
+ * Тёмная тема — data-theme="dark" на <html> (src/store/themeStore.ts).
  */
 :root {
+  /* Бренд — из логотипа */
+  --brand-navy: #0f006e;
+  --brand-navy-hover: #1c0a8c;
+  --brand-orange: #ef8121;
+  --brand-orange-hover: #f59440;
+  --on-navy: #ffffff;
+  --on-orange: #0f006e; /* белый на оранжевом — 2,7:1, синий — 6,3:1 */
+
+  /* Поверхности */
+  --page-bg: #f2f3f5;
   --surface-paper: #ffffff;
-  --text-primary: #2b3445;
-  --color-primary: #c81e3a;
-  --text-muted: #7d879c;
-  --border-color: #e3e9ef;
-  --surface-muted: #f6f9fc;
-  --shadow-sm: 0px 1px 3px rgba(3, 0, 71, 0.09);
+  --surface-muted: #f3f2fa;
+  --header-bg: var(--brand-navy);
+  --header-control: rgba(255, 255, 255, 0.14);
+  --header-control-hover: rgba(255, 255, 255, 0.24);
+  --overlay: rgba(8, 0, 61, 0.45);
+
+  /* Действия */
+  --action-bg: var(--brand-navy);
+  --action-bg-hover: var(--brand-navy-hover);
+  --action-text: #ffffff;
+  --action-soft: #ecebf6;
+  --link: var(--brand-navy);
+  --color-primary: #0f006e;
+
+  /* Текст */
+  --text-primary: #17142b;
+  --text-muted: #5d6072;
+  --border-color: #e3e5ea;
+
+  /* Скидка — единственное место для красного; успех — наличие */
+  --sale: #d92d20;
+  --success: #157f3d;
+
+  /* Форма */
+  --radius-card: 24px;
+  --radius-button: 16px;
+  --radius-pill: 999px;
+  --tap: 44px;
+  --shadow-sm: 0 1px 2px rgba(15, 0, 110, 0.05);
+  --shadow-pop: 0 16px 48px rgba(15, 0, 110, 0.18);
+
+  /* Каркас */
+  --page-max: 1392px;
+  --page-gutter: 16px;
+  --bottom-nav-h: 64px;
+
+  --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+}
+
+@media (min-width: 901px) {
+  :root {
+    --page-gutter: 24px;
+  }
 }
 
 [data-theme="dark"] {
+  --page-bg: #070c18;
   --surface-paper: #0f1525;
-  --text-primary: #eaf0ff;
-  --color-primary: #c81e3a;
-  --text-muted: #8896be;
-  --border-color: #222a42;
   --surface-muted: #141a2f;
+  --header-bg: #0c0540;
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  --action-bg: #6f61ee;
+  --action-bg-hover: #5a4bdc;
+  --action-soft: #1f1b45;
+  --link: #a9a0ff;
+  --color-primary: #6f61ee;
+
+  --text-primary: #eaf0ff;
+  --text-muted: #9aa8cc;
+  --border-color: #222a42;
+
+  --sale: #ff6f61;
+  --success: #4ade80;
+
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 16px 48px rgba(0, 0, 0, 0.65);
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -254,7 +254,7 @@ export default function ProductListCard({
             </H5>
           </Link>
 
-          <Rating value={rating || 3} outof={5} color="warn" />
+          {rating > 0 && <Rating value={rating} outof={5} color="warn" />}
 
           <FlexBox mt="0.5rem" alignItems="center" flexWrap="wrap" style={{ gap: "0.25rem" }}>
             <H5 fontWeight={600} color="primary.main">

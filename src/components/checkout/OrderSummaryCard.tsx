@@ -2,7 +2,7 @@
 
 import { Button, Card, Divider, Input, List, Space, Typography } from "antd";
 import { useLocale } from "next-intl";
-import { formatWithSpaceGroups } from "@utils/utils";
+import { currency } from "@utils/utils";
 
 type OrderLineItem = {
   name: string;
@@ -36,21 +36,8 @@ export default function OrderSummaryCard({
   voucher
 }: Props) {
   const locale = useLocale();
-  const currencyMap: Record<string, { intlLocale: string; currency: string }> = {
-    en: { intlLocale: "en-US", currency: "KGS" },
-    ru: { intlLocale: "ru-KG", currency: "KGS" },
-    ky: { intlLocale: "ky-KG", currency: "KGS" }
-  };
-  const { intlLocale, currency: currencyCode } = currencyMap[locale] ?? currencyMap.ru;
-  const formatter = new Intl.NumberFormat(intlLocale, {
-    style: "currency",
-    currency: currencyCode,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-
   const formatPrice = (value: number | null) =>
-    value == null ? "-" : formatWithSpaceGroups(formatter, value);
+    value == null ? "-" : currency(value, 2, locale);
 
   return (
     <Card variant='borderless' styles={{ body: { padding: 24 } }} style={{ borderRadius: 12 }}>
@@ -78,7 +65,9 @@ export default function OrderSummaryCard({
                   <Typography.Text>
                     <Typography.Text strong>{item.quantity}</Typography.Text> x {item.name}
                   </Typography.Text>
-                  <Typography.Text strong>{formatPrice(item.price * item.quantity)}</Typography.Text>
+                  <Typography.Text strong style={{ whiteSpace: "nowrap" }}>
+                    {formatPrice(item.price * item.quantity)}
+                  </Typography.Text>
                 </div>
               </List.Item>
             )}
@@ -88,23 +77,27 @@ export default function OrderSummaryCard({
         </>
       ) : null}
 
-      <Space direction="vertical" size={8} style={{ width: "100%" }}>
-        {rows.map((row) => (
-          <div
-            key={row.label}
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 16
-            }}>
-            <Typography.Text type="secondary">{row.label}</Typography.Text>
-            <Typography.Text strong>{formatPrice(row.value)}</Typography.Text>
-          </div>
-        ))}
-      </Space>
+      {rows.length ? (
+        <>
+          <Space direction="vertical" size={8} style={{ width: "100%" }}>
+            {rows.map((row) => (
+              <div
+                key={row.label}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 16
+                }}>
+                <Typography.Text type="secondary">{row.label}</Typography.Text>
+                <Typography.Text strong>{formatPrice(row.value)}</Typography.Text>
+              </div>
+            ))}
+          </Space>
 
-      <Divider style={{ margin: "16px 0" }} />
+          <Divider style={{ margin: "16px 0" }} />
+        </>
+      ) : null}
 
       <div
         style={{
@@ -114,7 +107,7 @@ export default function OrderSummaryCard({
           gap: 16
         }}>
         {totalLabel ? <Typography.Text strong>{totalLabel}</Typography.Text> : <span />}
-        <Typography.Title level={4} style={{ margin: 0 }}>
+        <Typography.Title level={4} style={{ margin: 0, whiteSpace: "nowrap" }}>
           {formatPrice(total)}
         </Typography.Title>
       </div>

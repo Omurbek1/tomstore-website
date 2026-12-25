@@ -5,12 +5,12 @@ import Box from "@component/Box";
 import Grid from "@component/grid/Grid";
 import { H1, H2, H3, Paragraph } from "@component/Typography";
 import Breadcrumbs from "@component/seo/Breadcrumbs";
-import { ALL_REGIONS, GEO_CATEGORIES, getRegion } from "@data/geo";
+import { ALL_REGIONS, GEO_CATEGORIES, getRegion, regionOblique } from "@data/geo";
 import { DistrictCard, CatLink } from "./RegionStyles";
-import { Link } from "@i18n/navigation";
-import { SITE_URL } from "@lib/siteUrl";
-import { buildFallbackMetadata } from "@lib/seoMetadata";
-import { styled } from "styled-components";
+import Link from "next/link";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { buildFallbackMetadata, pageTitle } from "@lib/seoMetadata";
+import { RegionHero, BadgeRow, Badge } from "./styles";
 
 type Props = { params: Promise<{ locale: string; region: string }> };
 
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? `Buy Electronics in ${region.nameEn} — TomStore`
       : locale === "ky"
       ? `${region.nameKy} — электроника | TomStore`
-      : `Электроника в ${region.nameRu} — купить с доставкой | TomStore`;
+      : `Электроника в ${regionOblique(region.nameRu)} — купить с доставкой | TomStore`;
 
   const districtNames = region.districts.slice(0, 4).map((d) =>
     locale === "en" ? d.nameEn : d.nameRu,
@@ -50,10 +50,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? `TomStore delivers laptops, printers and computers to all cities of ${region.nameEn}: ${districtNames} and more. Delivery ${region.deliveryDays}.`
       : locale === "ky"
       ? `TomStore ${region.nameKy}нын бардык шаарларына электроника жеткирет.`
-      : `TomStore доставляет ноутбуки, принтеры и компьютеры во все города ${region.nameRu}: ${districtNames} и другие. Доставка ${region.deliveryDays}.`;
+      : `TomStore доставляет ноутбуки, принтеры и компьютеры во все города ${regionOblique(region.nameRu)}: ${districtNames} и другие. Доставка ${region.deliveryDays}.`;
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -61,31 +61,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ru: `${SITE_URL}/ru/${regionSlug}`,
         en: `${SITE_URL}/en/${regionSlug}`,
         ky: `${SITE_URL}/ky/${regionSlug}`,
+        "x-default": `${SITE_URL}/ru/${regionSlug}`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 
 // ─── Styled components ───────────────────────────────────────────────────────
-
-const RegionHero = styled.section`
-  background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
-  border-radius: 16px;
-  padding: 2.5rem 2rem;
-  margin-bottom: 2.5rem;
-  color: #fff;
-  h1 { color: #fff; margin-bottom: 0.5rem; }
-  p  { color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.6; margin: 0; }
-`;
-
-const BadgeRow = styled.div`
-  display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;
-`;
-const Badge = styled.div`
-  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 20px; padding: 0.4rem 1rem; font-size: 13px; color: #fff;
-`;
 
 export default async function RegionPage({ params }: Props) {
   const { locale, region: regionSlug } = await params;
@@ -105,13 +88,13 @@ export default async function RegionPage({ params }: Props) {
     ? `Electronics in ${region.nameEn} — Delivery Across the Region`
     : isKy
     ? `${region.nameKy} — электроника жеткирүү`
-    : `Электроника в ${region.nameRu} — доставка по всему региону`;
+    : `Электроника в ${regionOblique(region.nameRu)} — доставка по всему региону`;
 
   const lead = isEn
     ? `TomStore delivers laptops, printers, computers and accessories to every city and district of ${region.nameEn}. Average delivery time: ${region.deliveryDays}. Warranty, installment, online payment.`
     : isKy
     ? `TomStore ${region.nameKy}нын бардык шаарларына жана райондоруна ноутбук, принтер, компьютер жана аксессуарларды жеткирет. Жеткирүү ${region.deliveryDays}. Кепилдик, бөлүп төлөө.`
-    : `TomStore доставляет ноутбуки, принтеры, компьютеры и аксессуары в каждый город и район ${region.nameRu}. Средний срок доставки: ${region.deliveryDays}. Гарантия, рассрочка, онлайн-оплата.`;
+    : `TomStore доставляет ноутбуки, принтеры, компьютеры и аксессуары в каждый город и район ${regionOblique(region.nameRu)}. Средний срок доставки: ${region.deliveryDays}. Гарантия, рассрочка, онлайн-оплата.`;
 
   const schema = {
     "@context": "https://schema.org",

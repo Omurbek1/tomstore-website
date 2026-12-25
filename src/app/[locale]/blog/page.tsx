@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getBlogList } from "@utils/__api__/storefront";
 import BlogPageClient from "./BlogPageClient";
 
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { pageTitle } from "@lib/seoMetadata";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : "Советы по выбору электроники: ноутбуки, принтеры, компьютеры. Экспертные обзоры и руководства по покупке от TomStore Бишкек.";
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -36,9 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ru: `${SITE_URL}/ru/blog`,
         en: `${SITE_URL}/en/blog`,
         ky: `${SITE_URL}/ky/blog`,
+        "x-default": `${SITE_URL}/ru/blog`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 

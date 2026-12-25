@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { normalizeStorefrontHost, SITE_HOST } from "@lib/siteUrl";
+import { buildProxyHeaders, getBackendUrl } from "@lib/storefrontProxy";
 
 export const revalidate = 60;
 
@@ -10,49 +10,11 @@ const NO_STORE = { "Cache-Control": "no-store" };
 const POST_ALLOWED_PATHS = new Set(["requests"]);
 const MAX_POST_BODY_BYTES = 16 * 1024;
 
-const getBackendUrl = () => {
-  const url = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:3000";
-  return url.replace(/\/+$/, "");
-};
-
-// Секрет доверенного прокси (только серверный env). Бэкенд считает лимит
-// витрины по x-storefront-client-ip, а без него доверенный прокси не режет.
-const getProxySecret = () =>
-  String(process.env.STOREFRONT_PROXY_SECRET || process.env.REVALIDATE_SECRET || "").trim();
-
-const getClientIp = (request: NextRequest) => {
-  const raw =
-    request.headers.get("x-forwarded-for")?.split(",")[0] ||
-    request.headers.get("x-real-ip") ||
-    "";
-  const ip = raw.trim();
-  return /^[0-9a-fA-F:.]{2,45}$/.test(ip) ? ip : "";
-};
-
 // Подсказки поиска — по запросу посетителя, кэшем почти не покрываются:
 // для них передаём IP посетителя (лимит per-visitor). Остальные GET идут в
 // общий 60-с кэш fetch — заголовки входят в ключ кэша, IP разбил бы кэш на
 // посетителей, поэтому их шлём только с пометкой прокси (как SSR/ISR).
 const isPerVisitorGet = (path: string[]) => path[0] === "search";
-
-// Хост сайта, с которого пришёл посетитель: по нему бэкенд выбирает компанию.
-// Host (а не x-forwarded-host) — его ставит платформа, подделать нельзя.
-// Значений хостов единицы → ключ кэша fetch не дробится.
-const getSiteHost = (request: NextRequest) =>
-  normalizeStorefrontHost(request.headers.get("host")) ||
-  normalizeStorefrontHost(request.nextUrl.host) ||
-  SITE_HOST;
-
-const buildProxyHeaders = (request: NextRequest, withClientIp: boolean) => {
-  const headers: Record<string, string> = {};
-  const host = getSiteHost(request);
-  if (host) headers["x-storefront-host"] = host;
-  const secret = getProxySecret();
-  if (secret) headers["x-storefront-proxy"] = secret;
-  const ip = withClientIp ? getClientIp(request) : "";
-  if (ip) headers["x-storefront-client-ip"] = ip;
-  return headers;
-};
 
 // Ключ идемпотентности заказа (генерирует форма оформления): бэкенд по нему
 // не создаёт второй заказ при повторной отправке. Только безопасный формат.

@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Manrope } from "next/font/google";
 import "./tokens.css";
-import { AntdRegistry } from "@ant-design/nextjs-registry";
-import GoogleAnalytics from "@component/GoogleAnalytics";
+import Analytics from "@component/Analytics";
 import OrganizationJsonLd from "@component/seo/OrganizationJsonLd";
 
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+
+// Шрифт сайта. cyrillic-ext — кыргызские ң, ө, ү. Раньше font-family не был
+// задан нигде, и браузер показывал Times.
+const manrope = Manrope({
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  display: "swap",
+  variable: "--font-manrope",
+});
+
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
 const SITE_DESCRIPTION =
@@ -24,14 +33,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "TomStore",
     type: "website",
-    images: [
-      {
-        url: `${SITE_URL}/assets/images/logo.svg`,
-        width: 800,
-        height: 600,
-        alt: "TomStore",
-      },
-    ],
+    images: OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
@@ -45,6 +47,10 @@ export const metadata: Metadata = {
   },
 };
 
+// До первой отрисовки: язык страницы для чтения с экрана и тёмная тема без
+// вспышки. Ключ темы — тот же, что в store/themeStore.ts.
+const BEFORE_PAINT = `(function(){var d=document.documentElement;d.lang=(location.pathname.match(/^\\/(ru|en|ky)(?=\\/|$)/)||[])[1]||"ru";try{var s=localStorage.getItem("tomstore-color-scheme");d.dataset.theme=(s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch(e){}})()`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   const backendOrigin = (() => {
     try {
@@ -56,9 +62,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   })();
 
   return (
-    <html lang="ru" suppressHydrationWarning>
+    <html lang="ru" className={manrope.variable} suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: "@view-transition{navigation:auto}" }} />
+        <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
         {backendOrigin && <link rel="preconnect" href={backendOrigin} />}
         {backendOrigin && <link rel="dns-prefetch" href={backendOrigin} />}
       </head>
@@ -67,17 +74,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             Раньше здесь были два хардкод-объекта, дублировавшие OrganizationJsonLd
             на главной/contacts/bishkek/kyrgyzstan с расходящимися данными. */}
         <OrganizationJsonLd />
-        <AntdRegistry>{children}</AntdRegistry>
-        {/* Чат на сайте (CRM → Интеграции → «Чат на сайт»): ИИ по каталогу +
-            переход в WhatsApp одной сделкой. Ключ публичный, работает только с
-            доменов из настроек виджета. Скрипт и его обновления — с сервера CRM,
-            здесь ничего менять не нужно. data-offset-mobile — над нижним меню. */}
-        <script
-          src="https://tomstore-crm-backend-production.up.railway.app/site-chat/widget.js"
-          data-key="pk_Hds3G4qA743BgqaVVQ7rfWYf"
-          data-offset-mobile="72"
-          defer
-        />
+        {children}
+        <Analytics />
       </body>
     </html>
   );

@@ -1,0 +1,531 @@
+.page {
+  color: var(--text-primary);
+}
+.page a {
+  color: inherit;
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 12px var(--page-gutter) 32px;
+}
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.heading {
+  margin: 20px 0 12px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* ── Лента скидок на фоне шапки ── */
+.strip {
+  background: var(--header-bg);
+}
+.stripInner {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 4px var(--page-gutter) 20px;
+  scrollbar-width: none;
+}
+.ring {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 88px;
+  color: var(--on-navy) !important;
+  font-size: 13px;
+  text-align: center;
+}
+.ringImage {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+}
+.ringAll {
+  margin-bottom: 14px;
+  background: var(--header-control);
+}
+.ring em {
+  z-index: 1;
+  margin: -12px 0 4px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: #d92d20;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* ── Bento ── */
+.bento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.hero {
+  position: relative;
+  display: flex;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  min-height: 208px;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle at 88% 20%, rgba(239, 129, 33, 0.55), transparent 46%),
+    linear-gradient(120deg, #0f006e 30%, #2b16a8);
+  color: #fff !important;
+}
+.heroText {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 62%;
+}
+.heroText small {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.heroText h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.heroText > span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+.heroText strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 18px;
+  border-radius: var(--radius-button);
+  background: var(--brand-orange);
+  color: var(--on-orange);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.heroArt {
+  position: absolute;
+  right: -28px;
+  bottom: 12px;
+  width: 190px;
+}
+.quick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 88px;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.quick i,
+.task i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--action-soft);
+  color: var(--link);
+}
+.quick .iconGreen {
+  background: #157f3d;
+  color: #fff;
+}
+.quick .iconOrange {
+  background: var(--brand-orange);
+  color: var(--on-orange);
+}
+.quick b,
+.quick small {
+  display: block;
+}
+.quick b {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.quick small {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.quickWide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* ── Плитки категорий ── */
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: dense;
+  gap: 12px;
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+  min-height: 148px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+  transition: box-shadow 0.2s ease;
+}
+.tile:hover,
+.task:hover,
+.quick:hover {
+  box-shadow: 0 8px 28px rgba(15, 0, 110, 0.1);
+}
+.tile b {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.tile small {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.tileArt {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 104px;
+}
+.tileBig,
+.tileWide {
+  grid-column: 1 / -1;
+}
+.tileBig {
+  min-height: 176px;
+}
+.tileBig b {
+  font-size: 22px;
+}
+.tileBig .tileArt {
+  width: 196px;
+}
+.tileWide .tileArt {
+  width: 140px;
+}
+
+/* ── Вход в 3D-зал ── */
+.hall {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 16px 20px;
+  border-radius: var(--radius-card);
+  background: var(--brand-navy);
+  color: #fff !important;
+}
+.hall i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--brand-orange);
+  color: var(--on-orange);
+}
+.hall span {
+  flex: 1;
+}
+.hall b {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+}
+.hall small {
+  font-size: 14px;
+}
+
+/* ── Подбор по задаче ── */
+.tasks {
+  display: grid;
+  gap: 8px;
+}
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px 16px;
+  border-radius: 20px;
+  background: var(--surface-paper);
+}
+.task span {
+  flex: 1;
+  min-width: 0;
+}
+.task b,
+.task small {
+  display: block;
+}
+.task small {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.task em {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--action-soft);
+  color: var(--link);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ── Ряды товаров ── */
+.rowHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rowHead a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 700;
+}
+.row {
+  display: grid;
+  grid-auto-columns: 172px;
+  grid-auto-flow: column;
+  gap: 12px;
+  overflow-x: auto;
+  margin: 0 calc(-1 * var(--page-gutter));
+  padding: 0 var(--page-gutter) 4px;
+  scroll-padding: 0 var(--page-gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.row > * {
+  scroll-snap-align: start;
+}
+
+/* ── Преимущества ── */
+.advantages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.advantages li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--surface-paper);
+}
+.advantages svg {
+  margin-bottom: 6px;
+  color: var(--link);
+}
+.advantages b {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.advantages small {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ── Адрес и карта ── */
+.store {
+  display: grid;
+  overflow: hidden;
+  margin-top: 12px;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+  scroll-margin-top: 88px;
+}
+.storeInfo {
+  padding: 20px;
+}
+.storeInfo h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 800;
+}
+.storeInfo p {
+  margin: 0 0 6px;
+}
+.storeInfo p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.storeInfo .route {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 0 20px;
+  border-radius: var(--radius-button);
+  background: var(--action-bg);
+  color: var(--action-text);
+  font-weight: 700;
+}
+.map {
+  height: 260px;
+  background: var(--surface-muted);
+}
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (min-width: 901px) {
+  .container {
+    gap: 16px;
+    padding-block: 16px 48px;
+  }
+  .heading {
+    margin: 28px 0 16px;
+    font-size: 28px;
+  }
+  .bento {
+    grid-template-columns: 1.9fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .hero {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    min-height: 340px;
+    padding: 40px;
+  }
+  .heroText {
+    justify-content: center;
+    gap: 12px;
+    max-width: 56%;
+  }
+  .heroText h1 {
+    font-size: 42px;
+  }
+  .heroText > span {
+    font-size: 17px;
+  }
+  .heroArt {
+    right: 24px;
+    bottom: 40px;
+    width: 380px;
+  }
+  .quick,
+  .quickWide {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    padding: 20px 24px;
+  }
+  .quick b {
+    font-size: 17px;
+  }
+  .tiles {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 176px;
+    gap: 16px;
+  }
+  .tile {
+    padding: 20px;
+  }
+  .tile b {
+    font-size: 18px;
+  }
+  .tileArt {
+    width: 128px;
+  }
+  .tileWide {
+    grid-column: span 2;
+  }
+  .tileWide .tileArt {
+    width: 176px;
+  }
+  .tileBig {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .tileBig b {
+    font-size: 28px;
+  }
+  .tileBig .tileArt {
+    right: 24px;
+    bottom: 24px;
+    width: 360px;
+  }
+  .tasks {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .advantages {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .advantages li {
+    padding: 24px;
+  }
+  .store {
+    grid-template-columns: 1fr 1.9fr;
+  }
+  .storeInfo {
+    padding: 32px;
+  }
+  .map {
+    height: 340px;
+  }
+}

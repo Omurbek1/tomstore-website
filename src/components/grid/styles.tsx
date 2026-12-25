@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { compose, flexbox } from "styled-system";
+import { compose, flexbox, margin } from "styled-system";
 import { isValidProp } from "@utils/utils";
 import { GridProps } from "./types";
 
@@ -65,7 +65,8 @@ const StyledGrid = styled.div.withConfig({
 
     return style;
   },
-  compose(flexbox)
+  // margin после сетки: иначе её отрицательный отступ съедал mb у контейнера.
+  compose(flexbox, margin)
 );
 
 const mediaSize = {

@@ -1,0 +1,400 @@
+.root {
+  color: var(--text-primary);
+}
+.root :is(button, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+.head h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.head p {
+  max-width: 60ch;
+  margin: 4px 0 16px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 calc(-1 * var(--page-gutter)) 8px;
+  padding: 4px var(--page-gutter);
+  scrollbar-width: none;
+}
+.chips button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-paper);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chips button[aria-pressed="true"] {
+  background: var(--action-bg);
+  color: var(--action-text);
+}
+
+/* ── Зал ── */
+.stage {
+  position: relative;
+  overflow: hidden;
+  height: min(60dvh, 600px);
+  min-height: 440px;
+  border-radius: var(--radius-card);
+  background: var(--action-soft);
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.canvas[data-ready] {
+  opacity: 1;
+}
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.hint {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+.tools {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  gap: 8px;
+}
+.tools button,
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-paper);
+  color: var(--link);
+  cursor: pointer;
+}
+.close {
+  background: var(--surface-muted);
+}
+.panel {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--surface-paper);
+}
+.panel .close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.panel h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 2px 0 0;
+  padding-right: 48px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.panel p {
+  margin: 4px 0 0;
+}
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-right: 48px;
+}
+.price b {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.price del,
+.spec,
+.askText {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.stock {
+  color: var(--success);
+  font-size: 14px;
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.actions > * {
+  display: flex;
+  flex: 1 1 130px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-button);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.actions .primary {
+  flex-basis: 100%;
+  background: var(--action-bg);
+  color: var(--action-text);
+}
+.soft {
+  background: var(--action-soft);
+  color: var(--link);
+}
+.soft[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--link);
+}
+.whatsapp {
+  background: #157f3d;
+  color: #fff;
+}
+.actions .stepper {
+  flex-basis: 100%;
+  justify-content: space-between;
+  padding: 0;
+  background: var(--action-soft);
+  color: var(--link);
+  cursor: default;
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Сравнение ── */
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 8px;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--radius-button);
+  background: var(--surface-paper);
+  font-size: 14px;
+  font-weight: 600;
+}
+.tray span {
+  flex: 1;
+}
+.tray button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tray .trayGo {
+  background: var(--action-bg);
+  color: var(--action-text);
+}
+.tray .trayGo:disabled {
+  background: var(--action-soft);
+  color: var(--text-muted);
+  cursor: default;
+}
+:global(html):has(.compare:modal) {
+  overflow: hidden;
+}
+.compare {
+  width: min(860px, calc(100vw - 16px));
+  max-width: none;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+  color: var(--text-primary);
+}
+.compare::backdrop {
+  background: var(--overlay);
+}
+.compare > div {
+  padding: 20px;
+}
+.compare header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.compare h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.compare :is(td, th) {
+  min-width: 124px;
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.compare :is(tr > td:first-child, th[scope="row"]) {
+  min-width: 96px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.compare thead img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: #fff;
+}
+.compare thead a {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--link);
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.compare tbody tr {
+  border-top: 1px solid var(--action-soft);
+}
+.compare tbody b {
+  font-size: 18px;
+}
+
+/* ── Отделы списком ── */
+.zone {
+  margin-top: 28px;
+}
+.zone > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.zone h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+.zone > header a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 700;
+}
+.row {
+  display: grid;
+  grid-auto-columns: 170px;
+  grid-auto-flow: column;
+  gap: 12px;
+  overflow-x: auto;
+  margin: 8px calc(-1 * var(--page-gutter)) 0;
+  padding: 2px var(--page-gutter);
+  scrollbar-width: none;
+}
+.askCard {
+  margin-top: 8px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+}
+.askCard p {
+  margin: 0;
+}
+.askCard .actions {
+  max-width: 420px;
+}
+
+@media (min-width: 901px) {
+  .head h1 {
+    font-size: 32px;
+  }
+  .head p {
+    max-width: none;
+  }
+  .stage {
+    height: min(64dvh, 600px);
+  }
+  .panel {
+    top: 16px;
+    right: 16px;
+    bottom: auto;
+    left: auto;
+    width: 340px;
+    padding: 20px;
+  }
+  .row {
+    grid-auto-columns: 220px;
+    gap: 16px;
+    margin: 8px 0 0;
+    padding: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    transition: none;
+  }
+}

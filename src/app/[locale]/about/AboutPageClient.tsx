@@ -12,7 +12,7 @@ import { SITE_URL } from "@lib/siteUrl";
 // ── Styled Components ────────────────────────────────────────────────────
 
 const HeroSection = styled.section`
-  background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
   border-radius: 16px;
   padding: 3.5rem 2rem;
   color: #fff;
@@ -123,7 +123,7 @@ const WhyText = styled.p`
 `;
 
 const CtaSection = styled.section`
-  background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
   border-radius: 16px;
   padding: 3rem 2rem;
   text-align: center;
@@ -146,7 +146,7 @@ const CtaSubtitle = styled.p`
 const CtaButton = styled(Link)`
   display: inline-block;
   background: ${({ theme }) => theme.colors.body.paper};
-  color: #0f3460;
+  color: #0f006e;
   font-weight: 700;
   font-size: 15px;
   padding: 0.9rem 2.5rem;
@@ -223,21 +223,15 @@ export default function AboutPageClient({ locale }: { locale: string }) {
 
   const stats = isEn
     ? [
-        { number: "5 000+", label: "Products in stock" },
-        { number: "10 000+", label: "Happy customers" },
         { number: "5 years", label: "On the market" },
         { number: "1 year", label: "Warranty included" },
       ]
     : isKy
     ? [
-        { number: "5 000+", label: "Товарлар складда" },
-        { number: "10 000+", label: "Бактылуу кардарлар" },
         { number: "5 жыл", label: "Рынокто" },
         { number: "1 жыл", label: "Кепилдик" },
       ]
     : [
-        { number: "5 000+", label: "Товаров в наличии" },
-        { number: "10 000+", label: "Довольных клиентов" },
         { number: "5 лет", label: "На рынке" },
         { number: "1 год", label: "Гарантия" },
       ];
@@ -325,18 +319,18 @@ export default function AboutPageClient({ locale }: { locale: string }) {
 
   const whyTexts = isEn
     ? [
-        "TomStore was founded with one simple goal: to make buying quality electronics in Kyrgyzstan easy, honest, and accessible. We are based in the heart of Bishkek at Vesna Mall and serve thousands of customers every year.",
+        "TomStore was founded with one simple goal: to make buying quality electronics in Kyrgyzstan easy, honest, and accessible. We are based in the heart of Bishkek at Vesna Mall.",
         "We stock laptops from HP, Dell, Lenovo, ASUS, Acer and MSI; printers from Epson and Canon; PCs, monitors, and all the accessories you need. Whether you're a student, professional, gamer, or a business — we have the right solution for you.",
         "Our team of experts is always ready to advise you in person, by phone, or via WhatsApp. We believe that a satisfied customer is the best advertisement, and we work hard to earn your trust every day.",
       ]
     : isKy
     ? [
-        "TomStore бир жөнөкөй максат менен негизделген: Кыргызстанда сапаттуу электроника сатып алууну жеңил, чынчыл жана жеткиликтүү кылуу. Биз Бишкектин борборунда, Весна СБда жайгашкан жана жыл сайын миңдеген кардарларга кызмат кылабыз.",
+        "TomStore бир жөнөкөй максат менен негизделген: Кыргызстанда сапаттуу электроника сатып алууну жеңил, чынчыл жана жеткиликтүү кылуу. Биз Бишкектин борборунда, Весна СБда жайгашканбыз.",
         "HP, Dell, Lenovo, ASUS, Acer жана MSIден ноутбуктар; Epson жана Canonдон принтерлер; ПК, мониторлор жана сизге керектүү бардык аксессуарлар складда бар. Студентпи, кесипкөйбү, геймерби же бизнесби — сиз үчүн туура чечим бар.",
         "Биздин эксперттер командасы дайыма жеке, телефон же WhatsApp аркылуу кеңеш берүүгө даяр. Канааттанган кардар — эң жакшы жарнамасы деп ишенебиз жана күн сайын ишенимиңизди актоо үчүн иштейбиз.",
       ]
     : [
-        "TomStore основан с одной простой целью: сделать покупку качественной электроники в Кыргызстане лёгкой, честной и доступной. Мы находимся в самом сердце Бишкека — в ТЦ Весна — и ежегодно обслуживаем тысячи клиентов.",
+        "TomStore основан с одной простой целью: сделать покупку качественной электроники в Кыргызстане лёгкой, честной и доступной. Мы находимся в самом сердце Бишкека — в ТЦ Весна.",
         "В наличии ноутбуки HP, Dell, Lenovo, ASUS, Acer и MSI; принтеры Epson и Canon; ПК, мониторы и все необходимые аксессуары. Студент, профессионал, геймер или бизнес — у нас есть правильное решение для вас.",
         "Наша команда экспертов всегда готова проконсультировать вас лично, по телефону или через WhatsApp. Мы верим, что довольный клиент — лучшая реклама, и каждый день работаем над тем, чтобы оправдать ваше доверие.",
       ];
@@ -379,7 +373,7 @@ export default function AboutPageClient({ locale }: { locale: string }) {
         <Box mb="2.5rem">
           <Grid container spacing={4}>
             {stats.map((s) => (
-              <Grid item lg={3} sm={6} xs={6} key={s.label}>
+              <Grid item lg={6} sm={6} xs={6} key={s.label}>
                 <StatCard>
                   <StatNumber>{s.number}</StatNumber>
                   <StatLabel>{s.label}</StatLabel>

@@ -1,0 +1,184 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: 12px;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+  color: var(--text-primary);
+  transition: box-shadow 0.2s ease;
+}
+.card:hover {
+  box-shadow: 0 8px 28px rgba(15, 0, 110, 0.1);
+}
+/* Фото почти все на белом фоне — подложка белая и в тёмной теме. */
+.media {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+}
+.badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: #d92d20;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.fav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 17px, transparent 18px);
+  color: #5d6072;
+  cursor: pointer;
+}
+.favOn {
+  color: var(--brand-orange);
+}
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 12px 0 0;
+}
+.price b {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.price del {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.title {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.title a {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 2.7em;
+  color: inherit;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.title a::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius-card);
+  content: "";
+}
+.title a:focus-visible {
+  outline: none;
+}
+.title a:focus-visible::after {
+  outline: 3px solid var(--brand-orange);
+}
+.stock {
+  min-height: 18px;
+  margin: 4px 0 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+.stockNone {
+  font-weight: 600;
+}
+.actions {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+}
+.add,
+.askButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-button);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.add {
+  background: var(--action-bg);
+  color: var(--action-text);
+}
+.add:hover {
+  background: var(--action-bg-hover);
+}
+.askButton {
+  background: var(--action-soft);
+  color: var(--link);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-radius: var(--radius-button);
+  background: var(--action-soft);
+  color: var(--link);
+  font-weight: 800;
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.stepper span {
+  flex: 1;
+  text-align: center;
+}
+.card button:focus-visible {
+  outline: 3px solid var(--brand-orange);
+}
+@media (min-width: 901px) {
+  .card {
+    padding: 16px;
+  }
+  .price b {
+    font-size: 22px;
+  }
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.specs {
+  overflow: hidden;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

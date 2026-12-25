@@ -4,7 +4,7 @@ import { QueryClient, queryOptions, infiniteQueryOptions } from "@tanstack/react
 const safeDecode = (v: string) => { try { return decodeURIComponent(v); } catch { return v; } };
 import Brand from "@models/Brand.model";
 import Category from "@models/category.model";
-import Product, { ProductVariant } from "@models/product.model";
+import Product, { ProductPhoto, ProductSpecs, ProductVariant } from "@models/product.model";
 import { Meta } from "interfaces";
 import { SITE_HOST } from "@lib/siteUrl";
 
@@ -45,6 +45,9 @@ type StorefrontProductCard = {
   createdAt?: string;
   /** Филиал, по которому посчитаны price/oldPrice (при ?branch=). */
   priceBranchId?: string | null;
+  specs?: ProductSpecs;
+  /** За товар начисляют бонусы (флаг «Кэшбэк» в карточке CRM). */
+  earnsBonus?: boolean;
 };
 
 export type StorefrontBranch = {
@@ -78,6 +81,8 @@ type StorefrontProductDetails = StorefrontProductCard & {
   videoUrl?: string | null;
   branchPrices?: StorefrontBranchPrice[];
   priceRange?: StorefrontPriceRange | null;
+  photos?: ProductPhoto[];
+  compatibleProducts?: StorefrontProductCard[];
 };
 
 type StorefrontProductVariant = {
@@ -138,6 +143,11 @@ type StorefrontCatalogResponse = {
     brands: StorefrontBrand[];
     minPrice: number;
     maxPrice: number;
+    /** Ниже — фильтры со счётчиками; старый бэкенд их не отдаёт. */
+    facets?: Array<{ key: string; options: Array<{ value: string; count: number }> }>;
+    priceRanges?: Array<{ min?: number; max?: number; count: number }>;
+    inStockCount?: number;
+    discountCount?: number;
     selectedCategory?: string;
     selectedBrand?: string;
     selectedAvailability?: string;
@@ -209,7 +219,7 @@ export const EMPTY_STOREFRONT_HOME: StorefrontHomeResponse = {
   brands: [],
 };
 
-const PLACEHOLDER_IMAGE = "/assets/images/products/placeholder.webp";
+const PLACEHOLDER_IMAGE = "/assets/images/products/no-photo.webp";
 const DEFAULT_BACKEND_URL = "http://127.0.0.1:3000";
 const REVALIDATE_SECONDS = 60;
 
@@ -374,8 +384,9 @@ const storefrontFetch = async <T>(path: string): Promise<T> => {
   });
 
   if (!response.ok) {
-    throw new Error(
+    throw new StorefrontRequestError(
       `Storefront backend request failed: ${response.status} ${response.statusText} (${path})`,
+      response.status,
     );
   }
 
@@ -386,6 +397,10 @@ const toDiscountPercent = (price: number, oldPrice?: number | null) => {
   if (!oldPrice || oldPrice <= price || oldPrice <= 0) return 0;
   return Math.max(0, Math.round(((oldPrice - price) / oldPrice) * 100));
 };
+
+/** Описание-заглушка, которую бэкенд подставляет товару без описания. */
+const STUB_TEXT = /синхронизируются с CRM|^Актуальная карточка товара .+ загружается из CRM/;
+const realText = (text?: string | null) => (text && !STUB_TEXT.test(text) ? text : "");
 
 export const mapStorefrontProduct = (
   product: StorefrontProductCard,
@@ -424,15 +439,22 @@ export const mapStorefrontProduct = (
       Number(product.price || 0),
       Number(product.oldPrice || 0) || null,
     ),
-    rating: 4,
+    // Отзывов в API нет: 0 = «рейтинга нет», звёзды и aggregateRating не выводим.
+    rating: 0,
     thumbnail,
     imageSizes,
     images: productImages.length ? productImages : [PLACEHOLDER_IMAGE],
     brand: product.brand || undefined,
     status: product.availability?.label,
-    shortDescription: product.shortDescription || undefined,
+    shortDescription: realText(product.shortDescription) || undefined,
     availabilityLabel: product.availability?.label,
-    isInStock: product.availability?.isInStock,
+    // Бэкенд всегда шлёт isInStock: true — считаем по остатку и «Под заказ».
+    isInStock:
+      Number(product.availability?.quantity ?? product.quantity) > 0 ||
+      product.availability?.label === "Под заказ",
+    specs: product.specs,
+    earnsBonus: product.earnsBonus === true,
+    quantity: product.availability?.quantity ?? product.quantity,
     labels: product.labels || [],
     categories: product.category ? [safeDecode(product.category)] : [],
     published: true,
@@ -482,11 +504,13 @@ const mapStorefrontProductDetails = (
 ): Product => ({
   ...mapStorefrontProduct(product),
   name: product.name,
-  description: product.fullDescription || product.shortDescription || "",
-  fullDescription: product.fullDescription || product.shortDescription || "",
+  description: realText(product.fullDescription) || realText(product.shortDescription),
+  fullDescription: realText(product.fullDescription),
   attributes: product.attributes || [],
   variants: mapStorefrontProductVariants(product),
   videoUrl: product.videoUrl || null,
+  photos: product.photos?.length ? product.photos : undefined,
+  compatibleProducts: (product.compatibleProducts || []).map(mapStorefrontProduct),
   branchPrices: mapBranchPrices(product.branchPrices),
   priceRange:
     product.priceRange &&
@@ -560,6 +584,7 @@ export const mapStorefrontCategory = (
   image: buildStorefrontImageUrl(category.image),
   parent: [],
   description: `${category.totalProducts} товаров`,
+  totalProducts: Number(category.totalProducts) || 0,
 });
 
 const mapStorefrontBrand = (
@@ -653,7 +678,24 @@ export const storefrontBranchesQueryOptions = () =>
     },
   });
 
+/** Бонусная программа: проценты и условия — из настроек CRM. */
+export type StorefrontBonusTerms = {
+  percent: number;
+  maxSpendPercent: number;
+  minOrderToEarn: number;
+  earnOnDiscounted: boolean;
+  /** Работает вход по коду из WhatsApp. */
+  login: boolean;
+};
+
+/** Рассрочка без наценки: способ оплаты из CRM. */
+export type StorefrontInstallment = { id: string; name: string; months: number };
+
 export type StorefrontConfig = {
+  /** null — программа выключена. */
+  bonus: StorefrontBonusTerms | null;
+  /** Пусто — рассрочки без наценки нет, блок не показываем. */
+  installments: StorefrontInstallment[];
   defaultBranchId: string | null;
   /** Домен привязан к одному магазину: выбора магазина нет. */
   lockedBranchId: string | null;
@@ -663,15 +705,20 @@ export type StorefrontConfig = {
   whatsappPhone: string | null;
   supportPhone: string | null;
   siteUrl: string | null;
+  /** Условия гарантии из CRM; null — не заполнены, блок не показываем. */
+  warrantyText: string | null;
 };
 
 const EMPTY_STOREFRONT_CONFIG: StorefrontConfig = {
+  bonus: null,
+  installments: [],
   defaultBranchId: null,
   lockedBranchId: null,
   companyName: null,
   whatsappPhone: null,
   supportPhone: null,
   siteUrl: null,
+  warrantyText: null,
 };
 
 const optionalText = (value: unknown): string | null => {
@@ -688,14 +735,21 @@ const fetchStorefrontConfig = async (): Promise<StorefrontConfig> => {
       whatsappPhone?: string | null;
       supportPhone?: string | null;
       siteUrl?: string | null;
+      warrantyText?: string | null;
+      bonus?: StorefrontBonusTerms | null;
+      installments?: StorefrontInstallment[];
     }>("/storefront/config");
     return {
+      // Прежний бэкенд этих полей не отдаёт — блоков просто нет.
+      bonus: config?.bonus && config.bonus.percent > 0 ? config.bonus : null,
+      installments: Array.isArray(config?.installments) ? config.installments : [],
       defaultBranchId: config?.defaultBranchId ? String(config.defaultBranchId) : null,
       lockedBranchId: config?.lockedBranchId ? String(config.lockedBranchId) : null,
       companyName: optionalText(config?.companyName),
       whatsappPhone: optionalText(config?.whatsappPhone),
       supportPhone: optionalText(config?.supportPhone),
       siteUrl: optionalText(config?.siteUrl),
+      warrantyText: optionalText(config?.warrantyText),
     };
   } catch {
     return EMPTY_STOREFRONT_CONFIG;
@@ -1036,14 +1090,22 @@ export const getProductBySlug = async (slug: string) => {
   return getServerQueryClient().fetchQuery(storefrontProductQueryOptions(slug));
 };
 
+/**
+ * Записи нет — null (страница 404). Любой другой сбой бросаем дальше: Next
+ * покажет прошлую версию страницы, а поисковик не решит, что товар удалён.
+ */
+const nullIfMissing = (error: unknown): null => {
+  if (error instanceof StorefrontRequestError && [400, 404, 410].includes(error.status)) return null;
+  throw error;
+};
+
 export const getSafeProductBySlug = async (
   slug: string,
 ): Promise<StorefrontProductPayload | null> => {
   try {
     return await getProductBySlug(slug);
   } catch (error) {
-    console.error("[storefront] Failed to load product", { slug, error });
-    return null;
+    return nullIfMissing(error);
   }
 };
 
@@ -1069,7 +1131,11 @@ export const getTopProductSlugs = async (): Promise<{ slug: string }[]> => {
 export type StorefrontRequestItem = { productId: string; variantId?: string | null; qty: number };
 
 export type StorefrontRequestPayload = {
-  type?: "lead" | "order";
+  type?: "lead" | "order" | "offer" | "installment";
+  /** Своя цена покупателя, сом (type = "offer"). */
+  offerPrice?: number;
+  /** Способ рассрочки из config.installments (type = "installment"). */
+  installmentId?: string;
   productId?: string;
   qty?: number;
   items?: StorefrontRequestItem[];
@@ -1255,8 +1321,8 @@ export const getBlogList = async (params?: {
 export const getBlogPost = async (slug: string): Promise<StorefrontBlogPostDetails | null> => {
   try {
     return await getServerQueryClient().fetchQuery(storefrontBlogPostQueryOptions(slug));
-  } catch {
-    return null;
+  } catch (error) {
+    return nullIfMissing(error);
   }
 };
 
@@ -1328,7 +1394,7 @@ export const getVacancies = async (): Promise<StorefrontVacanciesResponse> => {
 export const getVacancy = async (id: string): Promise<StorefrontVacancy | null> => {
   try {
     return await getServerQueryClient().fetchQuery(storefrontVacancyQueryOptions(id));
-  } catch {
-    return null;
+  } catch (error) {
+    return nullIfMissing(error);
   }
 };

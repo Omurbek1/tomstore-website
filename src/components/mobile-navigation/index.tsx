@@ -1,89 +1,59 @@
-import styled from "styled-components";
+"use client";
+
 import { useTranslations } from "next-intl";
-
-import Chip from "@component/Chip";
-import Icon from "@component/icon/Icon";
-import NavLink from "@component/nav-link";
+import {
+  IconHome,
+  IconHomeFilled,
+  IconLayoutGrid,
+  IconLayoutGridFilled,
+  IconShoppingBag,
+  IconUser,
+  IconUserFilled,
+} from "@tabler/icons-react";
+import { Link, usePathname } from "@i18n/navigation";
 import { useCartCount } from "@hook/useCart";
-import useWindowSize from "@hook/useWindowSize";
-import { layoutConstant } from "@utils/constants";
+import styles from "./MobileNavigation.module.css";
 
-// STYLED COMPONENT
-const Wrapper = styled.div`
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: none;
-  position: fixed;
-  align-items: center;
-  justify-content: space-around;
-  height: ${layoutConstant.mobileNavHeight};
-  background: ${({ theme }) => theme.colors.body.paper};
-  box-shadow: 0px 1px 4px 3px rgba(0, 0, 0, 0.1);
-  z-index: 999;
+const ITEMS = [
+  { key: "home", href: "/", Icon: IconHome, ActiveIcon: IconHomeFilled, match: /^\/$/ },
+  {
+    key: "category",
+    href: "/catalog",
+    Icon: IconLayoutGrid,
+    ActiveIcon: IconLayoutGridFilled,
+    match: /^\/(catalog|product)/,
+  },
+  { key: "cart", href: "/cart", Icon: IconShoppingBag, ActiveIcon: IconShoppingBag, match: /^\/(cart|checkout)/ },
+  { key: "account", href: "/profile", Icon: IconUser, ActiveIcon: IconUserFilled, match: /^\/(profile|wish-list)/ },
+] as const;
 
-  .link {
-    flex: 1 1 0;
-    display: flex;
-    font-size: 13px;
-    align-items: center;
-    flex-direction: column;
-    justify-content: center;
-
-    .icon {
-      display: flex;
-      margin-bottom: 4px;
-      align-items: center;
-      justify-content: center;
-    }
-  }
-
-  @media (max-width: 900px) {
-    display: flex;
-    width: 100vw;
-  }
-`;
-
+/** Нижняя панель телефона (≤900px). Видимость — CSS, без скачка при загрузке. */
 export default function MobileNavigationBar() {
-  const cartCount = useCartCount();
-  const width = useWindowSize();
   const t = useTranslations("mobileNav");
+  const pathname = usePathname();
+  const cartCount = useCartCount();
 
-  if (width && width <= 900) {
-    return (
-        <Wrapper>
-          {list.map((item) => (
-          <NavLink className="link" href={item.href} key={item.translationKey}>
-            <Icon className="icon" variant="small">
-              {item.icon}
-            </Icon>
-
-            {t(item.translationKey)}
-
-            {item.translationKey === "cart" && cartCount > 0 && (
-              <Chip
-                top="4px"
-                px="0.25rem"
-                fontWeight="600"
-                bg="primary.main"
-                position="absolute"
-                color="primary.text"
-                left="calc(50% + 8px)">
-                {cartCount}
-              </Chip>
-            )}
-          </NavLink>
-        ))}
-      </Wrapper>
-    );
-  }
-
-  return null;
+  return (
+    <>
+      <div className={styles.spacer} aria-hidden />
+      <nav className={styles.bar} aria-label="TomStore">
+        {ITEMS.map(({ key, href, Icon, ActiveIcon, match }) => {
+          const active = match.test(pathname);
+          const Glyph = active ? ActiveIcon : Icon;
+          return (
+            <Link
+              key={key}
+              href={href as never}
+              className={active ? `${styles.link} ${styles.active}` : styles.link}
+              aria-current={active ? "page" : undefined}
+            >
+              <Glyph size={24} stroke={1.8} aria-hidden />
+              {t(key)}
+              {key === "cart" && cartCount > 0 && <span className={styles.count}>{cartCount}</span>}
+            </Link>
+          );
+        })}
+      </nav>
+    </>
+  );
 }
-
-const list = [
-  { translationKey: "home", icon: "home", href: "/" },
-  { translationKey: "category", icon: "category", href: "/mobile-category-nav" },
-  { translationKey: "cart", icon: "bag", href: "/cart" },
-  // account hidden temporarily
-];

@@ -58,7 +58,7 @@ export default function ProductMiniListCard(props: ProductMiniListCardProps) {
         </Box>
 
         <Box mb="0.5rem">
-          <Rating value={rating} outof={5} color="warn" readOnly />
+          {rating > 0 && <Rating value={rating} outof={5} color="warn" readOnly />}
         </Box>
 
         <SemiSpan
