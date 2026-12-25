@@ -805,7 +805,30 @@
     "together": "Goes well with this",
     "similar": "Similar products",
     "goToCart": "In cart",
-    "options": "Options"
+    "options": "Options",
+    "bonus": "+{sum} {count, plural, one {bonus} other {bonuses}} for this purchase",
+    "installment": "0% installments",
+    "months": "{count} mo",
+    "perMonth": "{sum} per month",
+    "total": "No markup. {sum} in total, arranged via {name}",
+    "partner": "Partner",
+    "installmentCta": "Apply for installments",
+    "offerCta": "Name your price",
+    "offerHint": "Tell us your price and phone number. A manager will say if it works",
+    "requestPrice": "Your price, KGS",
+    "requestPriceHint": "Now {sum}",
+    "requestPhone": "Phone",
+    "requestSend": "Send request",
+    "requestSending": "Sending…",
+    "requestDoneTitle": "Request sent",
+    "offerDone": "A manager will reply about your price.",
+    "installmentDone": "A manager will contact you to arrange the installments.",
+    "requestErrors": {
+      "price": "Enter a whole number below {sum}",
+      "phone": "Enter the full number: +996 and 9 more digits",
+      "tooMany": "Too many requests. Try again in a minute",
+      "failed": "Could not send. Try again or message us on WhatsApp"
+    }
   },
   "chat": {
     "title": "Assistant",
@@ -839,6 +862,42 @@
     "errors": {
       "network": "Could not send. Try again or message a manager.",
       "phone": "Check the phone number"
+    }
+  },
+  "bonuses": {
+    "title": "Bonuses",
+    "intro": "Get up to {percent}% of a purchase back in bonuses. 1 bonus = 1 KGS, and they cover up to {max}% of your next purchase.",
+    "phone": "The phone number you gave the store",
+    "getCode": "Get a code on WhatsApp",
+    "sent": "If {phone} has past purchases or requests, the code will arrive on WhatsApp. It is valid for 5 minutes.",
+    "code": "Code from WhatsApp",
+    "signIn": "Sign in",
+    "resend": "Send the code again",
+    "resendIn": "Send again in {sec} s",
+    "change": "Change number",
+    "available": "Available bonuses",
+    "held": "{sum} more will become available later",
+    "none": "The bonus program does not apply to this number. Ask a manager for details.",
+    "history": "History",
+    "empty": "No bonuses yet",
+    "until": "valid until {date}",
+    "signOut": "Sign out",
+    "loading": "Loading bonuses…",
+    "types": {
+      "cashback_accrual": "For a purchase",
+      "cashback_spend": "Paid with bonuses",
+      "cashback_expire": "Expired",
+      "referral_bonus": "For a referral",
+      "manual_adjust": "Adjusted by the store",
+      "refund_return": "Product return",
+      "partner_commission": "Partner reward",
+      "other": "Operation"
+    },
+    "errors": {
+      "phone": "Enter the full number: +996 and 9 more digits",
+      "code": "The code is wrong or expired. Check the digits or request a new one",
+      "tooMany": "Too many attempts. Try again later",
+      "failed": "Something went wrong. Try again"
     }
   }
 }

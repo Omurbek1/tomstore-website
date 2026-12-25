@@ -28,6 +28,8 @@ export type ProductSpecs = Partial<
 export type ProductPhoto = { thumb: string; medium: string; large: string };
 
 interface Product {
+  /** За товар начисляют бонусы (отметка в CRM). */
+  earnsBonus?: boolean;
   specs?: ProductSpecs;
   photos?: ProductPhoto[];
   /** Принтер ↔ расходники к нему. */

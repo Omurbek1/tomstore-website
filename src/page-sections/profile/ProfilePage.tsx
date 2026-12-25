@@ -16,6 +16,8 @@ import BranchPicker from "@component/branch/BranchPicker";
 import { TOMSTORE_CONTACTS } from "@data/contacts";
 import { useCartCount } from "@hook/useCart";
 import { useWishlistCount } from "@hook/useWishlist";
+import type { StorefrontBonusTerms } from "@utils/__api__/storefront";
+import BonusCard from "./BonusCard";
 import styles from "./ProfilePage.module.css";
 
 const LANGUAGES = [
@@ -23,11 +25,8 @@ const LANGUAGES = [
   { id: "ky", label: "Кыргызча" },
 ] as const;
 
-/**
- * Профиль без входа: то, что хранится на этом устройстве, и настройки сайта.
- * Вход по телефону, бонусы и история — следующим этапом.
- */
-export default function ProfilePage() {
+/** То, что хранится на этом устройстве, настройки сайта и бонусы по номеру телефона. */
+export default function ProfilePage({ bonus }: { bonus: StorefrontBonusTerms | null }) {
   const t = useTranslations("siteHeader");
   const locale = useLocale();
   const wishlistCount = useWishlistCount();
@@ -37,6 +36,8 @@ export default function ProfilePage() {
     <div className={styles.page}>
       <h1>{t("profile")}</h1>
       <p className={styles.intro}>{t("profileIntro")}</p>
+
+      {bonus?.login && <BonusCard terms={bonus} />}
 
       <div className={styles.grid}>
         <section className={styles.card}>

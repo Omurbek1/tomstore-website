@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import {
   IconBrandWhatsapp,
+  IconCoin,
   IconHeart,
   IconHeartFilled,
   IconMapPin,
@@ -26,8 +27,11 @@ import { useIsWishlisted, useToggleWishlist } from "@hook/useWishlist";
 import type Product from "@models/product.model";
 import type { ProductPhoto } from "@models/product.model";
 import { openChat } from "@utils/openChat";
+import { bonusFor } from "@utils/bonus";
+import type { StorefrontBonusTerms, StorefrontInstallment } from "@utils/__api__/storefront";
 import { buildProductWhatsAppOrderUrl } from "@utils/whatsappOrder";
 import { productContent } from "./content";
+import DealOptions from "./DealOptions";
 import Gallery from "./Gallery";
 import VariantPicker from "./VariantPicker";
 import styles from "./ProductPage.module.css";
@@ -41,6 +45,8 @@ type Props = {
   together: Product[];
   /** Из настроек магазина в CRM; пусто — блока нет. */
   warranty: string | null;
+  bonus: StorefrontBonusTerms | null;
+  installments: StorefrontInstallment[];
 };
 
 const asPhotos = (urls: string[] = []): ProductPhoto[] =>
@@ -60,7 +66,14 @@ function Row({ id, title, products }: { id: string; title: string; products: Pro
   );
 }
 
-export default function ProductPage({ product: serverProduct, similar: serverSimilar, together: serverTogether, warranty }: Props) {
+export default function ProductPage({
+  product: serverProduct,
+  similar: serverSimilar,
+  together: serverTogether,
+  warranty,
+  bonus,
+  installments,
+}: Props) {
   const t = useTranslations("productPage");
   const card = useTranslations("card");
   const tChat = useTranslations("chat");
@@ -98,6 +111,7 @@ export default function ProductPage({ product: serverProduct, similar: serverSim
   // Остаток вида в штуках API не отдаёт — у товара с видами только «есть / нет».
   const own = getStockState(product);
   const stock = !variant || own === "order" ? own : variant.inStock ? "many" : "none";
+  const earned = stock === "none" ? 0 : bonusFor(bonus, { price, hasOld, earnsBonus: product.earnsBonus });
   const cartId = variant?.id ?? product.id;
   const qty = useCartItemById(cartId)?.qty ?? 0;
   const canAdd = variant || stock === "order" || stock === "unknown" || qty < (product.quantity ?? 0);
@@ -215,6 +229,12 @@ export default function ProductPage({ product: serverProduct, similar: serverSim
             <b>{formatCurrency(price, 0)}</b>
             {hasOld && <del>{formatCurrency(oldPrice, 0)}</del>}
           </p>
+          {earned > 0 && (
+            <p className={styles.bonus}>
+              <IconCoin size={20} aria-hidden />
+              {t("bonus", { count: earned, sum: earned.toLocaleString("ru-RU") })}
+            </p>
+          )}
           {showBranch && branchName && <p className={styles.branch}>{tBranch("priceFor", { branch: branchName })}</p>}
 
           {variant && variants.length > 1 && (
@@ -237,6 +257,16 @@ export default function ProductPage({ product: serverProduct, similar: serverSim
             </a>
             <ProductShareButton title={title} text={`${title}. ${formatCurrency(price, 0)}`} slug={product.slug} />
           </div>
+
+          {stock !== "none" && price > 0 && (
+            <DealOptions
+              title={title}
+              price={price}
+              installments={installments}
+              target={{ productId: String(product.id), variantId: variant?.id ?? null, branchId: shownBranchId }}
+              slug={product.slug}
+            />
+          )}
 
           <ul className={styles.terms}>
             <li>

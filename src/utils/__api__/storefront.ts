@@ -46,6 +46,8 @@ type StorefrontProductCard = {
   /** Филиал, по которому посчитаны price/oldPrice (при ?branch=). */
   priceBranchId?: string | null;
   specs?: ProductSpecs;
+  /** За товар начисляют бонусы (флаг «Кэшбэк» в карточке CRM). */
+  earnsBonus?: boolean;
 };
 
 export type StorefrontBranch = {
@@ -450,6 +452,7 @@ export const mapStorefrontProduct = (
       Number(product.availability?.quantity ?? product.quantity) > 0 ||
       product.availability?.label === "Под заказ",
     specs: product.specs,
+    earnsBonus: product.earnsBonus === true,
     quantity: product.availability?.quantity ?? product.quantity,
     labels: product.labels || [],
     categories: product.category ? [safeDecode(product.category)] : [],
@@ -674,7 +677,24 @@ export const storefrontBranchesQueryOptions = () =>
     },
   });
 
+/** Бонусная программа: проценты и условия — из настроек CRM. */
+export type StorefrontBonusTerms = {
+  percent: number;
+  maxSpendPercent: number;
+  minOrderToEarn: number;
+  earnOnDiscounted: boolean;
+  /** Работает вход по коду из WhatsApp. */
+  login: boolean;
+};
+
+/** Рассрочка без наценки: способ оплаты из CRM. */
+export type StorefrontInstallment = { id: string; name: string; months: number };
+
 export type StorefrontConfig = {
+  /** null — программа выключена. */
+  bonus: StorefrontBonusTerms | null;
+  /** Пусто — рассрочки без наценки нет, блок не показываем. */
+  installments: StorefrontInstallment[];
   defaultBranchId: string | null;
   /** Домен привязан к одному магазину: выбора магазина нет. */
   lockedBranchId: string | null;
@@ -689,6 +709,8 @@ export type StorefrontConfig = {
 };
 
 const EMPTY_STOREFRONT_CONFIG: StorefrontConfig = {
+  bonus: null,
+  installments: [],
   defaultBranchId: null,
   lockedBranchId: null,
   companyName: null,
@@ -713,8 +735,13 @@ const fetchStorefrontConfig = async (): Promise<StorefrontConfig> => {
       supportPhone?: string | null;
       siteUrl?: string | null;
       warrantyText?: string | null;
+      bonus?: StorefrontBonusTerms | null;
+      installments?: StorefrontInstallment[];
     }>("/storefront/config");
     return {
+      // Прежний бэкенд этих полей не отдаёт — блоков просто нет.
+      bonus: config?.bonus && config.bonus.percent > 0 ? config.bonus : null,
+      installments: Array.isArray(config?.installments) ? config.installments : [],
       defaultBranchId: config?.defaultBranchId ? String(config.defaultBranchId) : null,
       lockedBranchId: config?.lockedBranchId ? String(config.lockedBranchId) : null,
       companyName: optionalText(config?.companyName),
@@ -1095,7 +1122,11 @@ export const getTopProductSlugs = async (): Promise<{ slug: string }[]> => {
 export type StorefrontRequestItem = { productId: string; variantId?: string | null; qty: number };
 
 export type StorefrontRequestPayload = {
-  type?: "lead" | "order";
+  type?: "lead" | "order" | "offer" | "installment";
+  /** Своя цена покупателя, сом (type = "offer"). */
+  offerPrice?: number;
+  /** Способ рассрочки из config.installments (type = "installment"). */
+  installmentId?: string;
   productId?: string;
   qty?: number;
   items?: StorefrontRequestItem[];
