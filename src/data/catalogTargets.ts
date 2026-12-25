@@ -13,10 +13,16 @@ export type CatalogTarget = {
   minPrice?: number;
   maxPrice?: number;
   label?: string;
+  /** Вид техники: «printer» — принтеры и МФУ из всех категорий CRM. */
+  kind?: string;
+  ram?: string;
+  print?: string;
+  color?: string;
+  wifi?: string;
+  ciss?: string;
 };
 
 const LAPTOPS = "noutbuki";
-const PRINTERS = "printery";
 const SUPPLIES = "rashodnik-dlya-pechati";
 const PARTS = "komplektuyuschie";
 const NETWORK = "setevoe-oborudovanie";
@@ -28,7 +34,7 @@ export const CATALOG_TARGETS: Record<string, CatalogTarget> = {
   "/catalog/laptops/study": { category: LAPTOPS, maxPrice: 45000 },
   "/catalog/laptops/budget": { category: LAPTOPS, maxPrice: 40000 },
   "/catalog/laptops/business": { category: LAPTOPS, q: "EliteBook" },
-  "/catalog/laptops/design": { category: LAPTOPS, q: "16GB" },
+  "/catalog/laptops/design": { category: LAPTOPS, ram: "16" },
   "/catalog/laptops/premium": { category: LAPTOPS, minPrice: 60000 },
   "/catalog/laptops/ssd": { category: LAPTOPS, q: "SSD" },
   "/catalog/laptops/touch": { category: LAPTOPS, q: "сенсорный" },
@@ -46,21 +52,22 @@ export const CATALOG_TARGETS: Record<string, CatalogTarget> = {
   "/catalog/laptops/msi": { category: LAPTOPS, brand: "MSI" },
 
   // Принтеры лежат в двух категориях CRM («Принтеры», «Офисная техника»),
-  // поэтому подборки — поиском по всему каталогу.
-  "/catalog/printers": { category: PRINTERS },
+  // поэтому раздел — по виду техники, а не по категории.
+  "/catalog/printers": { kind: "printer" },
   "/catalog/printers/office": { category: "ofisnaya-tehnika" },
-  "/catalog/printers/mfu": { q: "МФУ" },
-  "/catalog/printers/mfu-office": { q: "МФУ" },
-  "/catalog/printers/mfu-business": { q: "МФУ", minPrice: 20000 },
-  "/catalog/printers/home": { q: "СНПЧ", maxPrice: 25000 },
-  "/catalog/printers/inkjet": { q: "струйн" },
-  "/catalog/printers/laser": { q: "лазерн" },
-  "/catalog/printers/mono": { q: "чёрно-белый" },
-  "/catalog/printers/color": { q: "цветн" },
-  "/catalog/printers/wifi": { category: PRINTERS, q: "Wi-Fi" },
-  "/catalog/printers/photo": { category: PRINTERS, q: "фото" },
-  "/catalog/printers/epson": { category: PRINTERS, brand: "Epson" },
-  "/catalog/printers/canon": { category: PRINTERS, brand: "Canon" },
+  "/catalog/printers/mfu": { kind: "printer", q: "МФУ" },
+  "/catalog/printers/mfu-office": { kind: "printer", q: "МФУ" },
+  "/catalog/printers/mfu-business": { kind: "printer", q: "МФУ", minPrice: 20000 },
+  "/catalog/printers/home": { kind: "printer", ciss: "yes", maxPrice: 25000 },
+  "/catalog/printers/inkjet": { kind: "printer", print: "inkjet" },
+  "/catalog/printers/laser": { kind: "printer", print: "laser" },
+  // В меню это «Монохромные лазерные» и «Цветные лазерные».
+  "/catalog/printers/mono": { kind: "printer", color: "mono", print: "laser" },
+  "/catalog/printers/color": { kind: "printer", color: "color", print: "laser" },
+  "/catalog/printers/wifi": { kind: "printer", wifi: "yes" },
+  "/catalog/printers/photo": { kind: "printer", q: "фото" },
+  "/catalog/printers/epson": { kind: "printer", brand: "Epson" },
+  "/catalog/printers/canon": { kind: "printer", brand: "Canon" },
 
   "/catalog/supplies": { category: SUPPLIES },
   "/catalog/supplies/ink": { category: SUPPLIES, q: "чернила" },
@@ -93,13 +100,4 @@ export const CATALOG_TARGETS: Record<string, CatalogTarget> = {
 
   "/catalog/sale": { label: "sale" },
   "/catalog/all": {},
-};
-
-/** Категория CRM раздела меню — по ней узнаём, есть ли в нём товары. */
-export const NAV_CATEGORY: Record<string, string> = {
-  laptops: LAPTOPS,
-  printers: PRINTERS,
-  components: PARTS,
-  accessories: "aksessuary",
-  network: NETWORK,
 };

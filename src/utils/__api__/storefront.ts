@@ -4,7 +4,7 @@ import { QueryClient, queryOptions, infiniteQueryOptions } from "@tanstack/react
 const safeDecode = (v: string) => { try { return decodeURIComponent(v); } catch { return v; } };
 import Brand from "@models/Brand.model";
 import Category from "@models/category.model";
-import Product, { ProductVariant } from "@models/product.model";
+import Product, { ProductPhoto, ProductSpecs, ProductVariant } from "@models/product.model";
 import { Meta } from "interfaces";
 import { SITE_HOST } from "@lib/siteUrl";
 
@@ -45,6 +45,7 @@ type StorefrontProductCard = {
   createdAt?: string;
   /** Филиал, по которому посчитаны price/oldPrice (при ?branch=). */
   priceBranchId?: string | null;
+  specs?: ProductSpecs;
 };
 
 export type StorefrontBranch = {
@@ -78,6 +79,8 @@ type StorefrontProductDetails = StorefrontProductCard & {
   videoUrl?: string | null;
   branchPrices?: StorefrontBranchPrice[];
   priceRange?: StorefrontPriceRange | null;
+  photos?: ProductPhoto[];
+  compatibleProducts?: StorefrontProductCard[];
 };
 
 type StorefrontProductVariant = {
@@ -138,6 +141,11 @@ type StorefrontCatalogResponse = {
     brands: StorefrontBrand[];
     minPrice: number;
     maxPrice: number;
+    /** Ниже — фильтры со счётчиками; старый бэкенд их не отдаёт. */
+    facets?: Array<{ key: string; options: Array<{ value: string; count: number }> }>;
+    priceRanges?: Array<{ min?: number; max?: number; count: number }>;
+    inStockCount?: number;
+    discountCount?: number;
     selectedCategory?: string;
     selectedBrand?: string;
     selectedAvailability?: string;
@@ -209,7 +217,7 @@ export const EMPTY_STOREFRONT_HOME: StorefrontHomeResponse = {
   brands: [],
 };
 
-const PLACEHOLDER_IMAGE = "/assets/images/products/placeholder.webp";
+const PLACEHOLDER_IMAGE = "/assets/images/products/no-photo.webp";
 const DEFAULT_BACKEND_URL = "http://127.0.0.1:3000";
 const REVALIDATE_SECONDS = 60;
 
@@ -387,6 +395,10 @@ const toDiscountPercent = (price: number, oldPrice?: number | null) => {
   return Math.max(0, Math.round(((oldPrice - price) / oldPrice) * 100));
 };
 
+/** Описание-заглушка, которую бэкенд подставляет товару без описания. */
+const STUB_TEXT = /синхронизируются с CRM|^Актуальная карточка товара .+ загружается из CRM/;
+const realText = (text?: string | null) => (text && !STUB_TEXT.test(text) ? text : "");
+
 export const mapStorefrontProduct = (
   product: StorefrontProductCard,
 ): Product => {
@@ -431,9 +443,13 @@ export const mapStorefrontProduct = (
     images: productImages.length ? productImages : [PLACEHOLDER_IMAGE],
     brand: product.brand || undefined,
     status: product.availability?.label,
-    shortDescription: product.shortDescription || undefined,
+    shortDescription: realText(product.shortDescription) || undefined,
     availabilityLabel: product.availability?.label,
-    isInStock: product.availability?.isInStock,
+    // Бэкенд всегда шлёт isInStock: true — считаем по остатку и «Под заказ».
+    isInStock:
+      Number(product.availability?.quantity ?? product.quantity) > 0 ||
+      product.availability?.label === "Под заказ",
+    specs: product.specs,
     quantity: product.availability?.quantity ?? product.quantity,
     labels: product.labels || [],
     categories: product.category ? [safeDecode(product.category)] : [],
@@ -484,11 +500,13 @@ const mapStorefrontProductDetails = (
 ): Product => ({
   ...mapStorefrontProduct(product),
   name: product.name,
-  description: product.fullDescription || product.shortDescription || "",
-  fullDescription: product.fullDescription || product.shortDescription || "",
+  description: realText(product.fullDescription) || realText(product.shortDescription),
+  fullDescription: realText(product.fullDescription),
   attributes: product.attributes || [],
   variants: mapStorefrontProductVariants(product),
   videoUrl: product.videoUrl || null,
+  photos: product.photos?.length ? product.photos : undefined,
+  compatibleProducts: (product.compatibleProducts || []).map(mapStorefrontProduct),
   branchPrices: mapBranchPrices(product.branchPrices),
   priceRange:
     product.priceRange &&
@@ -666,6 +684,8 @@ export type StorefrontConfig = {
   whatsappPhone: string | null;
   supportPhone: string | null;
   siteUrl: string | null;
+  /** Условия гарантии из CRM; null — не заполнены, блок не показываем. */
+  warrantyText: string | null;
 };
 
 const EMPTY_STOREFRONT_CONFIG: StorefrontConfig = {
@@ -675,6 +695,7 @@ const EMPTY_STOREFRONT_CONFIG: StorefrontConfig = {
   whatsappPhone: null,
   supportPhone: null,
   siteUrl: null,
+  warrantyText: null,
 };
 
 const optionalText = (value: unknown): string | null => {
@@ -691,6 +712,7 @@ const fetchStorefrontConfig = async (): Promise<StorefrontConfig> => {
       whatsappPhone?: string | null;
       supportPhone?: string | null;
       siteUrl?: string | null;
+      warrantyText?: string | null;
     }>("/storefront/config");
     return {
       defaultBranchId: config?.defaultBranchId ? String(config.defaultBranchId) : null,
@@ -699,6 +721,7 @@ const fetchStorefrontConfig = async (): Promise<StorefrontConfig> => {
       whatsappPhone: optionalText(config?.whatsappPhone),
       supportPhone: optionalText(config?.supportPhone),
       siteUrl: optionalText(config?.siteUrl),
+      warrantyText: optionalText(config?.warrantyText),
     };
   } catch {
     return EMPTY_STOREFRONT_CONFIG;

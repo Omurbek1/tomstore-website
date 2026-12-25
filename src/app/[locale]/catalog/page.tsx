@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import AppLayout from "@component/layout/main-layout";
-import Box from "@component/Box";
-import SearchResult from "../product/search/[slug]/SearchResult";
+import AppLayout from "@component/layout/layout-1";
+import CatalogView from "@component/catalog/CatalogView";
+import { getCatalogChips, getCatalogFirstPage } from "@component/catalog/catalogData";
+import styles from "@component/catalog/Catalog.module.css";
 import Breadcrumbs from "@component/seo/Breadcrumbs";
-import { getSafeStorefrontCatalog, mapStorefrontProduct } from "@utils/__api__/storefront";
 import { getTranslations } from "next-intl/server";
 
 type CatalogRootPageProps = {
@@ -42,33 +41,20 @@ export async function generateMetadata({ params }: CatalogRootPageProps): Promis
 export default async function CatalogRootPage({ params }: CatalogRootPageProps) {
   const { locale } = await params;
 
-  const [t, catalog] = await Promise.all([
-    getTranslations({ locale, namespace: "home" }),
-    getSafeStorefrontCatalog({ pageSize: 24, sort: "popular" }),
+  const t = await getTranslations({ locale });
+  const [initialPage, chips] = await Promise.all([
+    getCatalogFirstPage({}),
+    getCatalogChips("/catalog", (key) => t(key as never)),
   ]);
-
-  const displayQuery = locale === "en" ? "Catalog" : "Каталог";
-  const products = catalog?.items.map(mapStorefrontProduct) || [];
   const homeLabel = locale === "en" ? "Home" : locale === "ky" ? "Башкы бет" : "Главная";
   const catalogLabel = locale === "en" ? "Catalog" : "Каталог";
 
   return (
     <AppLayout>
-      <Box pt="20px">
-        <Breadcrumbs
-          items={[{ label: homeLabel, href: "/" }, { label: catalogLabel }]}
-          locale={locale}
-        />
-        <Suspense>
-          <SearchResult
-            products={products}
-            query={displayQuery}
-            searchType="text"
-            catalogParams={{}}
-            initialFilters={catalog?.filters}
-          />
-        </Suspense>
-      </Box>
+      <main className={styles.page}>
+        <Breadcrumbs items={[{ label: homeLabel, href: "/" }, { label: catalogLabel }]} locale={locale} />
+        <CatalogView title={catalogLabel} base={{}} initialPage={initialPage} chips={chips} />
+      </main>
     </AppLayout>
   );
 }

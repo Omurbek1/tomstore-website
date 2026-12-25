@@ -121,7 +121,7 @@ export default function MiniCart({ toggleSidenav = () => {} }: MiniCartProps) {
                   size={76}
                   mx=".5rem"
                   alt={item.name}
-                  src={item.imgUrl || "/assets/images/products/placeholder.webp"}
+                  src={item.imgUrl || "/assets/images/products/no-photo.webp"}
                 />
               </Link>
 

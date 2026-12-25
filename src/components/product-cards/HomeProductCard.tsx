@@ -16,7 +16,7 @@ type HomeProductCardProps = {
   sizes?: string;
 };
 
-const PRODUCT_IMAGE_FALLBACK = "/assets/images/products/placeholder.webp";
+const PRODUCT_IMAGE_FALLBACK = "/assets/images/products/no-photo.webp";
 
 // Серверный компонент (без styled-components / "use client") — карточка чисто
 // презентационная, повторяется десятки раз на главной/каталоге. Перенос стилей

@@ -173,3 +173,12 @@
   opacity: 0.35;
   cursor: not-allowed;
 }
+.specs {
+  overflow: hidden;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

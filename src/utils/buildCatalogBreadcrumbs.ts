@@ -30,7 +30,7 @@ export const buildCatalogBreadcrumbs = (
   // Build cumulative path to resolve parent + child labels
   let path = "";
   for (const segment of segments) {
-    path = `${path}/catalog/${segment}`.replace("//catalog", "/catalog");
+    path = `${path || "/catalog"}/${segment}`;
     const link = NAV_LINKS.find((l) => l.href === path);
     const label = link ? tryTranslate(t, link.titleKey) : prettifySegment(segment);
     items.push({ label, href: path });

@@ -1,0 +1,616 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text-primary);
+}
+.root :is(button, a, input):focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* ── Галерея ── */
+.gallery {
+  min-width: 0;
+  padding: 12px;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  /* Фото товаров сняты на белом — подложка белая и в тёмной теме. */
+  background: #fff;
+}
+.track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  aspect-ratio: 1;
+  max-height: 560px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  scroll-snap-align: center;
+}
+button.slide {
+  cursor: zoom-in;
+}
+.slide :is(iframe, video) {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+.play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  background: #17142b;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.play img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+.play svg {
+  position: relative;
+}
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: #d92d20;
+  color: #fff;
+  font-weight: 800;
+}
+.zoomHint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(243, 242, 250, 0.92);
+  color: #0f006e;
+  pointer-events: none;
+}
+.thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 10px;
+  padding: 3px;
+  scrollbar-width: none;
+}
+.thumbs button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 4px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f006e;
+  box-shadow: inset 0 0 0 1px var(--border-color);
+  cursor: pointer;
+}
+.thumbs button[aria-current="true"] {
+  box-shadow: 0 0 0 2px var(--link);
+}
+.thumbs img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Крупное фото ── */
+.zoom {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #fff;
+}
+.zoomBody {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+.zoomBody img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100dvh;
+  margin: auto;
+  cursor: zoom-in;
+}
+.zoomBody[data-zoomed] img {
+  width: 200vw;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+.zoom button {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #ecebf6;
+  color: #0f006e;
+  cursor: pointer;
+}
+.zoom .zoomClose {
+  top: 12px;
+  right: 12px;
+}
+.zoom .zoomPrev {
+  top: calc(50% - 24px);
+  left: 12px;
+}
+.zoom .zoomNext {
+  top: calc(50% - 24px);
+  right: 12px;
+}
+
+/* ── Покупка ── */
+.info {
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+}
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.titleRow > div {
+  flex: 1;
+  min-width: 0;
+}
+.titleRow h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.brand {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.fav {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  color: var(--link);
+  cursor: pointer;
+}
+.favOn {
+  color: var(--brand-orange);
+}
+.stock {
+  margin: 10px 0 0;
+  color: var(--success);
+  font-size: 14px;
+  font-weight: 700;
+}
+.stockNone {
+  color: var(--text-muted);
+}
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+}
+.price b {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.price del {
+  color: var(--text-muted);
+  font-size: 18px;
+}
+.branch {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.variants {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+.variants legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.variants label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: var(--radius-button);
+  background: var(--surface-muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+.variants label:has(:checked) {
+  box-shadow: 0 0 0 2px var(--link);
+}
+.variants span {
+  flex: 1;
+  min-width: 0;
+}
+.variants input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--action-bg);
+}
+.buy {
+  margin-top: 16px;
+}
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--action-bg);
+  color: var(--action-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary:hover {
+  background: var(--action-bg-hover);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  border-radius: var(--radius-button);
+  background: var(--action-soft);
+  color: var(--link);
+}
+.stepper button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.stepper a {
+  flex: 1;
+  color: inherit;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.contact > :is(button, a) {
+  display: flex;
+  flex: 1 1 120px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--action-soft);
+  color: var(--link);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.contact > a {
+  background: #157f3d;
+  color: #fff;
+}
+.contact > div {
+  flex: 1 1 120px;
+}
+.contact > div > button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--action-soft);
+  color: var(--link);
+  font-size: 15px;
+  font-weight: 700;
+}
+.terms {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  list-style: none;
+}
+.terms li {
+  display: flex;
+  gap: 12px;
+}
+.terms svg {
+  flex: none;
+  color: var(--link);
+}
+.terms span {
+  color: var(--text-muted);
+}
+.terms b {
+  display: block;
+  color: var(--text-primary);
+}
+.terms a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/* ── Характеристики и описание ── */
+.details {
+  display: grid;
+  gap: 12px;
+}
+.panel {
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+}
+.panel h2,
+.section h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.panel h3 {
+  margin: 20px 0 8px;
+  font-size: 16px;
+}
+.panel dl {
+  margin: 0;
+}
+.panel dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 15px;
+}
+.panel dl > div + div {
+  border-top: 1px solid var(--action-soft);
+}
+.panel dt {
+  color: var(--text-muted);
+}
+.panel dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.panel > ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+.text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.65;
+}
+p.text {
+  white-space: pre-line;
+}
+.text :is(p, ul, ol) {
+  margin: 0 0 12px;
+}
+.text :is(ul, ol) {
+  padding-left: 20px;
+}
+.text img {
+  max-width: 100%;
+  height: auto;
+}
+
+.section {
+  min-width: 0;
+  margin-top: 12px;
+}
+.row {
+  display: grid;
+  grid-auto-columns: 170px;
+  grid-auto-flow: column;
+  gap: 12px;
+  overflow-x: auto;
+  margin: 0 calc(-1 * var(--page-gutter));
+  padding: 2px var(--page-gutter);
+  scroll-padding-inline: var(--page-gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.row > * {
+  scroll-snap-align: start;
+}
+
+/* ── Нижняя панель телефона ── */
+.bar {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) - 1px);
+  left: 0;
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 14px;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--surface-paper);
+  box-shadow: 0 -4px 24px rgba(15, 0, 110, 0.1);
+  visibility: hidden;
+  transform: translateY(110%);
+  transition: transform 0.2s ease, visibility 0.2s;
+}
+.bar[data-visible] {
+  visibility: visible;
+  transform: none;
+}
+/* Кнопка чата CRM висит в том же углу: поднимаем её над панелью. Виджет пишет
+   отступ в style, поэтому !important; работает и когда он загрузился позже. */
+:global(body):has(.bar[data-visible]) :global([data-ts-chat]) {
+  --ts-offm: 144px !important;
+}
+.bar p {
+  flex: none;
+  margin: 0;
+}
+.bar b {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.bar del {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.bar .primary,
+.bar .stepper {
+  flex: 1;
+  width: auto;
+  min-height: 48px;
+}
+.bar .stepper button {
+  width: 48px;
+  height: 48px;
+}
+
+@media (min-width: 901px) {
+  .root {
+    gap: 16px;
+  }
+  .top {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .gallery {
+    position: sticky;
+    top: 96px;
+    padding: 20px;
+  }
+  .info {
+    padding: 28px;
+  }
+  .titleRow h1 {
+    font-size: 26px;
+  }
+  .price b {
+    font-size: 40px;
+  }
+  .details {
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+  .panel {
+    padding: 28px;
+  }
+  .panel h2,
+  .section h2 {
+    font-size: 24px;
+  }
+  .row {
+    grid-auto-columns: calc((100% - 64px) / 5);
+    gap: 16px;
+    margin: 0;
+    padding: 2px;
+  }
+  .bar {
+    display: none;
+  }
+}

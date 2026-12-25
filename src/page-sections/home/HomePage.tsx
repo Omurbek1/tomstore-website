@@ -43,7 +43,7 @@ export default async function HomePage() {
   const [home, categories, counts, locale, t] = await Promise.all([
     getSafeStorefrontHome(),
     getCategories().catch(() => []),
-    getNavCounts(TASKS.map((task) => task.href)),
+    getNavCounts([...TASKS.map((task) => task.href), "/catalog/printers"]),
     getLocale(),
     getTranslations("homePage"),
   ]);
@@ -60,10 +60,10 @@ export default async function HomePage() {
       <div className={styles.container}>
         {/* Заголовок из CRM — на русском; для ky/en берём перевод. */}
         <Bento title={locale === "ru" ? home.hero?.title : undefined} />
-        <CategoryTiles categories={categories} />
+        <CategoryTiles categories={categories} counts={counts} />
         <Tasks counts={counts} />
         <ProductRow id="home-sale" title={t("saleTitle")} href="/catalog/sale" products={sale} />
-        <ProductRow id="home-new" title={t("newTitle")} href="/catalog?filterSort=date" products={fresh} />
+        <ProductRow id="home-new" title={t("newTitle")} href="/catalog?sort=newest" products={fresh} />
         <ProductRow id="home-popular" title={t("popularTitle")} href="/catalog" products={popular} />
         <Advantages />
         <StoreMap />

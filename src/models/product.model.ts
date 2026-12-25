@@ -17,7 +17,21 @@ export type ProductVariant = {
   images: string[];
 };
 
+/** Характеристики из CRM: коды значений, подписи — на сайте. */
+export type ProductSpecs = Partial<
+  Record<
+    "kind" | "cpu" | "ram" | "ssd" | "gpu" | "screen" | "print" | "color" | "wifi" | "ciss",
+    string
+  >
+>;
+
+export type ProductPhoto = { thumb: string; medium: string; large: string };
+
 interface Product {
+  specs?: ProductSpecs;
+  photos?: ProductPhoto[];
+  /** Принтер ↔ расходники к нему. */
+  compatibleProducts?: Product[];
   unit?: any;
   slug: string;
   name?: string;

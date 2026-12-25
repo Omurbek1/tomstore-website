@@ -23,7 +23,7 @@ import ProductVariantSelector from "./ProductVariantSelector";
 import { getMediumUrl } from "@lib/imageVariants";
 
 const EMPTY_VARIANTS: ProductVariant[] = [];
-const PRODUCT_IMAGE_FALLBACK = "/assets/images/products/placeholder.webp";
+const PRODUCT_IMAGE_FALLBACK = "/assets/images/products/no-photo.webp";
 
 // ========================================
 interface Props {

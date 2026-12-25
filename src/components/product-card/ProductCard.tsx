@@ -10,13 +10,14 @@ import { useIsWishlisted, useToggleWishlist } from "@hook/useWishlist";
 import useCurrency from "@hook/useCurrency";
 import { openChat } from "@utils/openChat";
 import type Product from "@models/product.model";
+import { useSpecs } from "@hook/useSpecs";
 import styles from "./ProductCard.module.css";
 
-const FALLBACK = "/assets/images/products/placeholder.webp";
+const FALLBACK = "/assets/images/products/no-photo.webp";
 const LOW_STOCK = 5;
 
 export type CardProduct = Pick<Product, "id" | "slug" | "title" | "price" | "thumbnail"> &
-  Partial<Pick<Product, "oldPrice" | "quantity" | "availabilityLabel">>;
+  Partial<Pick<Product, "oldPrice" | "quantity" | "availabilityLabel" | "specs">>;
 
 type Props = {
   product: CardProduct;
@@ -51,6 +52,8 @@ export default function ProductCard({ product, priority = false, sizes }: Props)
   const hasOld = !!oldPrice && oldPrice > price;
   const percent = hasOld ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
   const stock = getStockState(product);
+  const { summary } = useSpecs();
+  const specLine = summary(product.specs);
   const qty = cartItem?.qty ?? 0;
   // Больше остатка не набрать; у «Под заказ» и без данных об остатке предела нет.
   const canAdd = stock === "order" || stock === "unknown" || qty < (product.quantity ?? 0);
@@ -107,6 +110,8 @@ export default function ProductCard({ product, priority = false, sizes }: Props)
       <h3 className={styles.title}>
         <Link href={`/product/${slug}` as never}>{title}</Link>
       </h3>
+
+      {specLine && <p className={styles.specs}>{specLine}</p>}
 
       <p className={stock === "none" ? `${styles.stock} ${styles.stockNone}` : styles.stock}>{stockText}</p>
 

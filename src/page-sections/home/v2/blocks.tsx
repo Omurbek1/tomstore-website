@@ -123,12 +123,13 @@ const TILES: Array<{ key: string; href: string; categories: string[]; size?: "bi
   { key: "network", href: "/catalog/network", categories: ["setevoe-oborudovanie"] },
 ];
 
-export async function CategoryTiles({ categories }: { categories: Category[] }) {
+export async function CategoryTiles({ categories, counts }: { categories: Category[]; counts: Record<string, number> }) {
   const t = await getTranslations("homePage");
   const bySlug = new Map(categories.map((c) => [c.slug, c.totalProducts ?? 0]));
   const tiles = TILES.map((tile) => ({
     ...tile,
-    count: tile.categories.reduce((sum, slug) => sum + (bySlug.get(slug) ?? 0), 0),
+    // Раздел меню шире категории CRM (МФУ лежат отдельно) — берём его счётчик.
+    count: counts[tile.href] ?? tile.categories.reduce((sum, slug) => sum + (bySlug.get(slug) ?? 0), 0),
   })).filter((tile) => tile.count > 0);
   if (!tiles.length) return null;
 
