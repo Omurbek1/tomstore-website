@@ -1,0 +1,51 @@
+.spin {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.spin:active {
+  cursor: grabbing;
+}
+.spin:focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: -3px;
+}
+.spin canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.spin canvas[data-ready] {
+  visibility: visible;
+}
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(243, 242, 250, 0.94);
+  color: #0f006e;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}

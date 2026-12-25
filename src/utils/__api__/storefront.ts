@@ -48,6 +48,8 @@ type StorefrontProductCard = {
   specs?: ProductSpecs;
   /** За товар начисляют бонусы (флаг «Кэшбэк» в карточке CRM). */
   earnsBonus?: boolean;
+  /** Товар снят по кругу: кадры — в карточке (spinPhotos). */
+  hasSpin?: boolean;
 };
 
 export type StorefrontBranch = {
@@ -82,6 +84,7 @@ type StorefrontProductDetails = StorefrontProductCard & {
   branchPrices?: StorefrontBranchPrice[];
   priceRange?: StorefrontPriceRange | null;
   photos?: ProductPhoto[];
+  spinPhotos?: string[];
   compatibleProducts?: StorefrontProductCard[];
 };
 
@@ -454,6 +457,7 @@ export const mapStorefrontProduct = (
       product.availability?.label === "Под заказ",
     specs: product.specs,
     earnsBonus: product.earnsBonus === true,
+    hasSpin: product.hasSpin === true,
     quantity: product.availability?.quantity ?? product.quantity,
     labels: product.labels || [],
     categories: product.category ? [safeDecode(product.category)] : [],
@@ -510,6 +514,7 @@ const mapStorefrontProductDetails = (
   variants: mapStorefrontProductVariants(product),
   videoUrl: product.videoUrl || null,
   photos: product.photos?.length ? product.photos : undefined,
+  spinPhotos: product.spinPhotos?.length ? product.spinPhotos : undefined,
   compatibleProducts: (product.compatibleProducts || []).map(mapStorefrontProduct),
   branchPrices: mapBranchPrices(product.branchPrices),
   priceRange:

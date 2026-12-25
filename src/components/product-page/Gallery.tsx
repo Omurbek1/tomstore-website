@@ -2,29 +2,32 @@
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { IconChevronLeft, IconChevronRight, IconPlayerPlayFilled, IconX, IconZoomIn } from "@tabler/icons-react";
+import { IconChevronLeft, IconChevronRight, IconPlayerPlayFilled, IconRotate360, IconX, IconZoomIn } from "@tabler/icons-react";
 import NextImage from "@component/NextImage";
+import Spin from "@component/spin/Spin";
 import type { ProductPhoto } from "@models/product.model";
 import { resolveVideoEmbed } from "./videoEmbed";
 import styles from "./ProductPage.module.css";
 
 const FALLBACK = "/assets/images/products/no-photo.webp";
 
-type Props = { photos: ProductPhoto[]; title: string; videoUrl?: string | null; percent: number };
+type Props = { photos: ProductPhoto[]; title: string; videoUrl?: string | null; spin?: string[]; percent: number };
 
 /** Галерея: лента листается пальцем, по нажатию — крупное фото. */
-export default function Gallery({ photos, title, videoUrl, percent }: Props) {
+export default function Gallery({ photos, title, videoUrl, spin, percent }: Props) {
   const t = useTranslations("productPage");
   const track = useRef<HTMLDivElement>(null);
   const zoom = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const [spinning, setSpinning] = useState(false);
   const video = videoUrl ? resolveVideoEmbed(videoUrl) : null;
   const slides = photos.length + (video ? 1 : 0);
   const photo = photos[Math.min(index, photos.length - 1)];
 
   const go = (next: number) => {
+    setSpinning(false);
     const el = track.current;
     if (el) el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
   };
@@ -89,8 +92,16 @@ export default function Gallery({ photos, title, videoUrl, percent }: Props) {
             </div>
           )}
         </div>
-        {percent > 0 && <span className={styles.badge}>−{percent}%</span>}
-        {photos[0]?.medium !== FALLBACK && index < photos.length && (
+        {/* Кадры грузим только по нажатию: 24 фото — лишний трафик остальным. */}
+        {spin && spinning && <Spin frames={spin} title={title} poster={photos[0]?.medium} />}
+        {spin && (
+          <button type="button" className={styles.spinToggle} aria-pressed={spinning} onClick={() => setSpinning((s) => !s)}>
+            {spinning ? <IconX size={20} aria-hidden /> : <IconRotate360 size={20} aria-hidden />}
+            {t(spinning ? "spinClose" : "spin")}
+          </button>
+        )}
+        {percent > 0 && !spinning && <span className={styles.badge}>−{percent}%</span>}
+        {photos[0]?.medium !== FALLBACK && index < photos.length && !spinning && (
           <span className={styles.zoomHint} aria-hidden>
             <IconZoomIn size={20} />
           </span>
@@ -104,14 +115,14 @@ export default function Gallery({ photos, title, videoUrl, percent }: Props) {
               key={`${item.thumb}-${i}`}
               type="button"
               aria-label={t("photo", { n: i + 1 })}
-              aria-current={i === index}
+              aria-current={!spinning && i === index}
               onClick={() => go(i)}
             >
               <NextImage src={item.thumb} alt="" width={64} height={64} sizes="64px" fallbackSrc={FALLBACK} style={{ objectFit: "contain" }} />
             </button>
           ))}
           {video && (
-            <button type="button" aria-label={t("video")} aria-current={index === photos.length} onClick={() => go(photos.length)}>
+            <button type="button" aria-label={t("video")} aria-current={!spinning && index === photos.length} onClick={() => go(photos.length)}>
               <IconPlayerPlayFilled size={24} aria-hidden />
             </button>
           )}

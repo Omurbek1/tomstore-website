@@ -22,7 +22,9 @@ import {
   IconSparkles,
   IconX,
 } from "@tabler/icons-react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@i18n/navigation";
+import Spin from "@component/spin/Spin";
 import ProductCard, { getStockState } from "@component/product-card";
 import { useBranch, useBranchPrice } from "@context/BranchContext";
 import { useCartItemById, useChangeCartAmount } from "@hook/useCart";
@@ -31,6 +33,7 @@ import { useSpecs } from "@hook/useSpecs";
 import { useStoreWhatsAppPhone } from "@hook/useStoreWhatsAppPhone";
 import type Product from "@models/product.model";
 import { resolveWhatsAppPhone } from "@lib/storeBrand";
+import { storefrontProductQueryOptions } from "@utils/__api__/storefront";
 import { openChat } from "@utils/openChat";
 import { useBranchPricesStore } from "../../store/branchPrices.store";
 import { useThemeStore } from "../../store/themeStore";
@@ -46,6 +49,17 @@ const MAX_COMPARE = 3;
 /** Сколько моделей стоит в отделе, чьих товаров ещё нет в CRM. */
 const SHOWROOM_SIZE = 6;
 const showroomId = (key: HallZoneKey, i: number) => `showroom-${key}-${i}`;
+
+/** Высота панели — в --panel сцены: кадр 3D встаёт над ней целиком. */
+const measurePanel = (panel: HTMLDivElement | null) => {
+  const stage = panel?.parentElement;
+  if (!panel || !stage) return;
+  const observer = new ResizeObserver(() =>
+    stage.style.setProperty("--panel", `${panel.offsetHeight}px`),
+  );
+  observer.observe(panel);
+  return () => observer.disconnect();
+};
 
 let webgl: boolean | undefined;
 const hasWebGL = () => {
@@ -90,6 +104,7 @@ export default function Hall({ zones }: { zones: HallZone[] }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [compare, setCompare] = useState<Product[]>([]);
   const [comparing, setComparing] = useState(false);
+  const [spinView, setSpinView] = useState({ turns: 0, zoom: 1 });
   const controls = useRef<SceneControls>(null);
   const stage = useRef<HTMLDivElement>(null);
 
@@ -122,6 +137,15 @@ export default function Hall({ zones }: { zones: HallZone[] }) {
   const zone = zones[active];
   const selected = zone.products.find((p) => String(p.id) === selectedId);
   const show3d = supported && !failed;
+  // Товар снят по кругу — вместо общей модели показываем его самого.
+  const { data: details } = useQuery({
+    ...storefrontProductQueryOptions(selected?.slug ?? "", branchParam),
+    enabled: !!selected?.hasSpin,
+  });
+  const spin =
+    selected?.hasSpin && details?.product.id === selected.id
+      ? details.product.spinPhotos
+      : undefined;
 
   const goTo = useCallback(
     (index: number) => {
@@ -132,6 +156,17 @@ export default function Hall({ zones }: { zones: HallZone[] }) {
     [zones.length],
   );
   const close = useCallback(() => setSelectedId(null), []);
+  const select = useCallback((id: string | null) => {
+    setSpinView({ turns: 0, zoom: 1 });
+    setSelectedId(id);
+  }, []);
+  const zoomBy = (factor: number) => {
+    controls.current?.zoom(factor);
+    setSpinView((v) => ({
+      ...v,
+      zoom: Math.min(3, Math.max(1, v.zoom * factor)),
+    }));
+  };
   const fail = useCallback(() => setFailed(true), []);
   const markReady = useCallback(() => setReady(true), []);
 
@@ -188,7 +223,7 @@ export default function Hall({ zones }: { zones: HallZone[] }) {
                   selectedId={selectedId}
                   dark={isDark}
                   controls={controls}
-                  onSelect={setSelectedId}
+                  onSelect={select}
                   onZone={goTo}
                   onReady={markReady}
                   onFail={fail}
@@ -203,30 +238,48 @@ export default function Hall({ zones }: { zones: HallZone[] }) {
 
             {selectedId && (
               <>
+                {selected && spin && (
+                  <div className={styles.real}>
+                    <div>
+                      <Spin
+                        key={selected.id}
+                        frames={spin}
+                        title={selected.title}
+                        poster={selected.thumbnail}
+                        turns={spinView.turns}
+                        zoom={spinView.zoom}
+                      />
+                    </div>
+                  </div>
+                )}
                 <div className={styles.tools}>
                   <button
                     type="button"
                     aria-label={t("rotate")}
-                    onClick={() => controls.current?.rotate()}
+                    onClick={() => {
+                      controls.current?.rotate();
+                      setSpinView((v) => ({ ...v, turns: v.turns + 1 }));
+                    }}
                   >
                     <IconRotate size={22} />
                   </button>
                   <button
                     type="button"
                     aria-label={t("zoomIn")}
-                    onClick={() => controls.current?.zoom(1.25)}
+                    onClick={() => zoomBy(1.25)}
                   >
                     <IconPlus size={22} />
                   </button>
                   <button
                     type="button"
                     aria-label={t("zoomOut")}
-                    onClick={() => controls.current?.zoom(0.8)}
+                    onClick={() => zoomBy(0.8)}
                   >
                     <IconMinus size={22} />
                   </button>
                 </div>
                 <div
+                  ref={measurePanel}
                   className={styles.panel}
                   data-covers-chat
                   role="group"
