@@ -4,7 +4,7 @@ import { randomUUID } from "crypto";
 import path from "path";
 import sharp from "sharp";
 import {
-  r2,
+  getR2,
   R2_BUCKET,
   R2_PUBLIC_URL,
   ALLOWED_MIME_TYPES,
@@ -139,7 +139,7 @@ async function processAndUpload(
 
   const key = `${folder}/${variant.suffix}/${uuid}-${slug}.${variant.format}`;
 
-  await r2.send(
+  await getR2().send(
     new PutObjectCommand({
       Bucket: bucket,
       Key: key,
