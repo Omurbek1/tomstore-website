@@ -10,6 +10,14 @@ const hasCustomDomain =
 
 export const SITE_URL = hasCustomDomain ? normalized : CANONICAL_ORIGIN;
 
+/**
+ * Картинка ссылки в WhatsApp, Telegram и Facebook. PNG: SVG они не показывают.
+ * Повторяем на каждой странице — openGraph страницы заменяет общий целиком.
+ */
+export const OG_IMAGES = [
+  { url: `${SITE_URL}/assets/images/og.png`, width: 1200, height: 630, alt: "TomStore" },
+];
+
 // Сайт ставят и другие компании: без NEXT_PUBLIC_SITE_URL canonical, sitemap,
 // JSON-LD и ссылки в заказах укажут на tomstore.kg (и x-storefront-host —
 // на компанию TomStore). Сборку не ломаем (деплой TomStore работает и так),

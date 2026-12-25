@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "./siteUrl";
+import { OG_IMAGES, SITE_URL } from "./siteUrl";
 
 export const DEFAULT_SEO_TITLE = "TomStore — Электроника с доставкой по Кыргызстану";
 
 export const DEFAULT_SEO_DESCRIPTION =
   "TomStore — интернет-магазин электроники с доставкой по всему Кыргызстану. Ноутбуки, принтеры, ПК, мониторы, гарантия и рассрочка.";
+
+/** Название уже с брендом — без «| TomStore» из общего шаблона, иначе он дважды. */
+export const pageTitle = (title: string) => (title.includes("TomStore") ? { absolute: title } : title);
 
 type FallbackMetadataOptions = {
   locale?: string;
@@ -25,10 +28,11 @@ export function buildFallbackMetadata({
   const url = `${SITE_URL}/${locale}${normalizedPath === "/" ? "" : normalizedPath}`;
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: { canonical: url },
     openGraph: {
+      images: OG_IMAGES,
       title,
       description,
       url,

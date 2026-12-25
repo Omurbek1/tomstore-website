@@ -14,7 +14,7 @@ import { getCategories } from "@utils/__api__/storefront";
 import type Category from "@models/category.model";
 import { getTranslations } from "next-intl/server";
 
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
 
 export const revalidate = 60;
 
@@ -144,9 +144,11 @@ export async function generateMetadata({ params }: CatalogPageProps): Promise<Me
         ru: `${SITE_URL}/ru${path}`,
         en: `${SITE_URL}/en${path}`,
         ky: `${SITE_URL}/ky${path}`,
+        "x-default": `${SITE_URL}/ru${path}`,
       },
     },
     openGraph: {
+      images: OG_IMAGES,
       title,
       description,
       url,

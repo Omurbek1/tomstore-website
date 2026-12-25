@@ -21,7 +21,7 @@ function Switch({ className }: { className?: string }) {
       className={className}
       prefetch={false}
       hrefLang={next}
-      aria-label={`${t("language")}: ${next === "ky" ? "Кыргызча" : "Русский"}`}
+      aria-label={`${current}. ${t("language")}: ${next === "ky" ? "Кыргызча" : "Русский"}`}
     >
       <b>{current}</b>
       <span>{t("language")}</span>

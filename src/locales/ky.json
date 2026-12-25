@@ -750,6 +750,7 @@
     }
   },
   "catalogPage": {
+    "products": "Товарлар",
     "filters": "Чыпкалар",
     "reset": "Тазалоо",
     "inStock": "Кампада бар",

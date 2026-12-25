@@ -15,6 +15,7 @@ import {
   IconTruckDelivery,
 } from "@tabler/icons-react";
 import { Link } from "@i18n/navigation";
+import LazyMap from "@component/LazyMap";
 import NextImage from "@component/NextImage";
 import ProductCard from "@component/product-card";
 import { TOMSTORE_CONTACTS } from "@data/contacts";
@@ -282,11 +283,10 @@ export async function StoreMap() {
           {t("route")}
         </a>
       </div>
-      <iframe
+      <LazyMap
+        className={styles.map}
         title={t("map")}
         src={`https://www.google.com/maps?q=${MAP_QUERY}&z=16&output=embed`}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
       />
     </section>
   );

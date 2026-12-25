@@ -57,6 +57,34 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
+  // Страницы старого шаблона (магазины-продавцы, распродажи с выдуманными
+  // скидками, кабинет продавца) убраны — адреса ведут на живые разделы.
+  async redirects() {
+    const to = (sources: string[], destination: string, permanent = true) =>
+      sources.map((source) => ({
+        source: `/:locale(ru|en|ky)${source}`,
+        destination: `/:locale${destination}`,
+        permanent,
+      }));
+    return [
+      ...to(["/shops", "/shops/:path*"], "/contacts"),
+      ...to(["/products", "/mobile-category-nav"], "/catalog"),
+      // Временная: раздел скидок может вернуться, когда скидки появятся в CRM.
+      ...to(["/deals", "/flash-deals"], "/catalog", false),
+      ...to(["/market", "/vendor/:path*"], ""),
+      ...to(["/payment", "/checkout-alternative"], "/checkout"),
+      ...to(
+        [
+          "/orders/:path*",
+          "/address/:path*",
+          "/payment-methods/:path*",
+          "/support-tickets/:path*",
+          "/profile/edit",
+        ],
+        "/profile",
+      ),
+    ];
+  },
   async headers() {
     return [
       {

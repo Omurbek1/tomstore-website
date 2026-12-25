@@ -10,7 +10,7 @@ type CatalogRootPageProps = {
   params: Promise<{ locale: string }>;
 };
 
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
 
 export const revalidate = 60;
 
@@ -32,9 +32,10 @@ export async function generateMetadata({ params }: CatalogRootPageProps): Promis
         ru: `${SITE_URL}/ru/catalog`,
         en: `${SITE_URL}/en/catalog`,
         ky: `${SITE_URL}/ky/catalog`,
+        "x-default": `${SITE_URL}/ru/catalog`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 

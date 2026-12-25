@@ -65,7 +65,9 @@ export default function OrderSummaryCard({
                   <Typography.Text>
                     <Typography.Text strong>{item.quantity}</Typography.Text> x {item.name}
                   </Typography.Text>
-                  <Typography.Text strong>{formatPrice(item.price * item.quantity)}</Typography.Text>
+                  <Typography.Text strong style={{ whiteSpace: "nowrap" }}>
+                    {formatPrice(item.price * item.quantity)}
+                  </Typography.Text>
                 </div>
               </List.Item>
             )}
@@ -75,23 +77,27 @@ export default function OrderSummaryCard({
         </>
       ) : null}
 
-      <Space direction="vertical" size={8} style={{ width: "100%" }}>
-        {rows.map((row) => (
-          <div
-            key={row.label}
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 16
-            }}>
-            <Typography.Text type="secondary">{row.label}</Typography.Text>
-            <Typography.Text strong>{formatPrice(row.value)}</Typography.Text>
-          </div>
-        ))}
-      </Space>
+      {rows.length ? (
+        <>
+          <Space direction="vertical" size={8} style={{ width: "100%" }}>
+            {rows.map((row) => (
+              <div
+                key={row.label}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 16
+                }}>
+                <Typography.Text type="secondary">{row.label}</Typography.Text>
+                <Typography.Text strong>{formatPrice(row.value)}</Typography.Text>
+              </div>
+            ))}
+          </Space>
 
-      <Divider style={{ margin: "16px 0" }} />
+          <Divider style={{ margin: "16px 0" }} />
+        </>
+      ) : null}
 
       <div
         style={{
@@ -101,7 +107,7 @@ export default function OrderSummaryCard({
           gap: 16
         }}>
         {totalLabel ? <Typography.Text strong>{totalLabel}</Typography.Text> : <span />}
-        <Typography.Title level={4} style={{ margin: 0 }}>
+        <Typography.Title level={4} style={{ margin: 0, whiteSpace: "nowrap" }}>
           {formatPrice(total)}
         </Typography.Title>
       </div>

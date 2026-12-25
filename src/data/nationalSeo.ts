@@ -67,9 +67,9 @@ export const NATIONAL_CITY_PAGES: NationalCityPage[] = [
     h1Ru: "Купить электронику в Бишкеке — TomStore",
     h1En: "Buy Electronics in Bishkek — TomStore",
     leadRu:
-      "TomStore — один из ведущих магазинов электроники в Бишкеке. Расположен по адресу: ул. Калык Акиева 66, ТЦ Весна, 3-й этаж, С47. Более 1 000 товаров в наличии: ноутбуки, принтеры, компьютеры, мониторы и аксессуары. Доставка по Бишкеку за 1 день, самовывоз в тот же день.",
+      "TomStore — один из ведущих магазинов электроники в Бишкеке. Расположен по адресу: ул. Калык Акиева 66, ТЦ Весна, 3-й этаж, С47. В каталоге: ноутбуки, принтеры, компьютеры, мониторы и аксессуары. Доставка по Бишкеку за 1 день, самовывоз в тот же день.",
     leadEn:
-      "TomStore is one of Bishkek's leading electronics stores. Located at: Kalyk Akiev 66, Vesna Mall, 3rd floor, C47. Over 1,000 items in stock: laptops, printers, computers, monitors and accessories. Bishkek delivery in 1 day, same-day pickup available.",
+      "TomStore is one of Bishkek's leading electronics stores. Located at: Kalyk Akiev 66, Vesna Mall, 3rd floor, C47. In the catalog: laptops, printers, computers, monitors and accessories. Bishkek delivery in 1 day, same-day pickup available.",
     seoTextRu: [
       "Бишкек — столица и крупнейший город Кыргызстана с населением более 1 100 000 человек. Это главный IT-хаб страны, где сосредоточены технологические компании, университеты и учебные заведения. Спрос на электронику в Бишкеке — самый высокий в республике.",
       "TomStore обслуживает все районы Бишкека: Первомайский, Ленинский, Октябрьский и Свердловский. Доставка курьером в любую точку города за 1 рабочий день. Возможна оплата при получении — наличными или картой.",

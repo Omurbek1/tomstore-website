@@ -9,9 +9,9 @@ import Breadcrumbs from "@component/seo/Breadcrumbs";
 import cities, { getCityBySlug } from "@data/cities";
 import { CategoryCard } from "./CityPageStyles";
 
-import { SITE_URL } from "@lib/siteUrl";
-import { buildFallbackMetadata } from "@lib/seoMetadata";
-import { styled } from "styled-components";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { buildFallbackMetadata, pageTitle } from "@lib/seoMetadata";
+import { HeroSection, BadgeRow, Badge, FaqItem, DeliveryTable, CtaSection } from "./styles";
 import Card from "../../../../components/Card";
 
 type Props = { params: Promise<{ locale: string; city: string }> };
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${SITE_URL}/${locale}/dostavka/${citySlug}`;
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -62,119 +62,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ru: `${SITE_URL}/ru/dostavka/${citySlug}`,
         en: `${SITE_URL}/en/dostavka/${citySlug}`,
         ky: `${SITE_URL}/ky/dostavka/${citySlug}`,
+        "x-default": `${SITE_URL}/ru/dostavka/${citySlug}`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 
 // ─── Styled components ───────────────────────────────────────────────────────
-
-const HeroSection = styled.section`
-  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
-  border-radius: 16px;
-  padding: 2.5rem 2rem;
-  margin-bottom: 2.5rem;
-  color: #fff;
-
-  h1 { color: #fff; margin-bottom: 0.5rem; }
-  p  { color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.6; margin: 0; }
-`;
-
-const BadgeRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-`;
-
-const Badge = styled.div`
-  background: rgba(255,255,255,0.15);
-  border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 20px;
-  padding: 0.4rem 1rem;
-  font-size: 13px;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-`;
-
-const FaqItem = styled.details`
-  border: 1px solid ${({ theme }) => theme.colors.gray[200]};
-  border-radius: 10px;
-  padding: 0;
-  margin-bottom: 0.75rem;
-  overflow: hidden;
-
-  summary {
-    padding: 1rem 1.25rem;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    color: ${({ theme }) => theme.colors.text.primary};
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    user-select: none;
-
-    &::-webkit-details-marker { display: none; }
-    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.main}; }
-  }
-
-  &[open] summary::after { content: "−"; }
-
-  .answer {
-    padding: 0 1.25rem 1rem;
-    font-size: 14px;
-    line-height: 1.7;
-    color: ${({ theme }) => theme.colors.text.secondary};
-  }
-`;
-
-const DeliveryTable = styled.table`
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-
-  th, td {
-    padding: 0.75rem 1rem;
-    text-align: left;
-    border-bottom: 1px solid ${({ theme }) => theme.colors.gray[200]};
-  }
-
-  th {
-    font-weight: 700;
-    color: ${({ theme }) => theme.colors.text.primary};
-    background: ${({ theme }) => theme.colors.gray[100]};
-  }
-
-  td { color: ${({ theme }) => theme.colors.text.secondary}; }
-  tr:last-child td { border-bottom: none; }
-`;
-
-const CtaSection = styled.section`
-  background: ${({ theme }) => theme.colors.primary.light};
-  border-radius: 16px;
-  padding: 2rem;
-  text-align: center;
-  margin-top: 2.5rem;
-
-  a {
-    display: inline-block;
-    background: ${({ theme }) => theme.colors.primary.main};
-    color: #fff;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 0.75rem 2rem;
-    border-radius: 8px;
-    text-decoration: none;
-    margin-top: 1rem;
-    transition: opacity 150ms ease;
-    &:hover { opacity: 0.9; }
-  }
-`;
 
 // ─── Categories ──────────────────────────────────────────────────────────────
 
@@ -204,10 +99,10 @@ export default async function CityPage({ params }: Props) {
   const delivLabel = isEn ? "Delivery" : isKy ? "Жеткирүү"  : "Доставка";
 
   const h1 = isEn
-    ? `Buy Electronics in ${cityName} — TomStore`
+    ? `Buy Electronics in ${cityName}`
     : isKy
-    ? `${cityName}га электроника — TomStore`
-    : `Электроника ${inCity} — купить с доставкой | TomStore`;
+    ? `${cityName}га электроника`
+    : `Электроника ${inCity} — купить с доставкой`;
 
   const lead = isEn
     ? `TomStore is Kyrgyzstan's online electronics store. We deliver laptops, printers, computers and accessories to ${cityName} (${regionName}) in ${city.deliveryDays}. Official warranty, installment plans, and secure payment.`
@@ -460,10 +355,10 @@ export default async function CityPage({ params }: Props) {
           </H3>
           <Paragraph fontSize="14px" color="text.secondary">
             {isEn
-              ? "Over 500 products in stock. Warranty on all items."
+              ? "Warranty on all items."
               : isKy
-              ? "500дөн ашык буюм. Бардыгына кепилдик."
-              : "Более 500 товаров в наличии. Гарантия на всё."}
+              ? "Бардыгына кепилдик."
+              : "Гарантия на всё."}
           </Paragraph>
           <Link href={`/${locale}/catalog`}>
             {isEn ? "Go to catalog →" : isKy ? "Каталогго өтүү →" : "Перейти в каталог →"}

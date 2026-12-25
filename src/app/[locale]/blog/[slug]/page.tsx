@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { getBlogPost, getBlogSlugs, buildStorefrontImageUrl } from "@utils/__api__/storefront";
 import BlogPostPageClient from "./BlogPostPageClient";
 import { buildFallbackMetadata } from "@lib/seoMetadata";
 
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+
+export const revalidate = 60;
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -38,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ru: `${SITE_URL}/ru/blog/${slug}`,
         en: `${SITE_URL}/en/blog/${slug}`,
         ky: `${SITE_URL}/ky/blog/${slug}`,
+        "x-default": `${SITE_URL}/ru/blog/${slug}`,
       },
     },
     openGraph: {
@@ -47,13 +51,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       ...(post.coverImageUrl
         ? { images: [{ url: buildStorefrontImageUrl(post.coverImageUrl) }] }
-        : {}),
+        : { images: OG_IMAGES }),
     },
   };
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const post = await getBlogPost(slug);
   if (!post) notFound();
 

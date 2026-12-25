@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert, Button, Form, Input, Radio, Result, Select } from "antd";
 import { useTranslations } from "next-intl";
 
@@ -13,6 +13,7 @@ import useCurrency from "@hook/useCurrency";
 import { useStoreWhatsAppPhone } from "@hook/useStoreWhatsAppPhone";
 import { StorefrontRequestError, submitStorefrontRequest } from "@utils/__api__/storefront";
 import { formatKgPhone, isValidKgPhone, toKgE164 } from "@utils/phoneKg";
+import { track } from "@utils/analytics";
 import { buildCartWhatsAppOrderUrl } from "@utils/whatsappOrder";
 
 type CheckoutValues = {
@@ -59,6 +60,11 @@ export default function CheckoutForm() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<{ number: string } | null>(null);
 
+  // Кнопка «Заказать» внизу формы: без прокрутки «Заказ принят» остаётся выше экрана.
+  useEffect(() => {
+    if (done) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [done]);
+
   const canPickStore = branches.length > 1 && !locked;
   const whatsappOrderHref = buildCartWhatsAppOrderUrl({
     items: cart,
@@ -92,6 +98,15 @@ export default function CheckoutForm() {
         },
         { idempotencyKey },
       );
+      track("purchase", {
+        orderId: result.requestId,
+        items: cart.map((item) => ({
+          id: item.productId ?? item.id,
+          name: item.name,
+          price: item.price,
+          qty: item.qty,
+        })),
+      });
       clearCart();
       setDone({ number: result.requestId ? shortNumber(result.requestId) : "" });
       setIdempotencyKey(newIdempotencyKey());
@@ -109,7 +124,7 @@ export default function CheckoutForm() {
 
   if (done) {
     return (
-      <Card1>
+      <Card1 role="status">
         <Result
           status="success"
           title={t("successTitle")}

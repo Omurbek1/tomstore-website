@@ -5,13 +5,13 @@ import Box from "@component/Box";
 import Grid from "@component/grid/Grid";
 import { H1, H2, H3, Paragraph } from "@component/Typography";
 import Breadcrumbs from "@component/seo/Breadcrumbs";
-import { ALL_REGIONS, GEO_CATEGORIES, MAJOR_CITIES, getRegion, getDistrict, getGeoCategory, getMajorCity, isCategorySlug } from "@data/geo";
+import { ALL_REGIONS, GEO_CATEGORIES, MAJOR_CITIES, getRegion, getDistrict, getGeoCategory, getMajorCity, isCategorySlug, regionOblique } from "@data/geo";
 import { getProductFilter, getFiltersForCategory } from "@data/productFilters";
 import { CategoryCard, SettlementLink } from "./DistrictStyles";
-import styled from "styled-components";
-import { SITE_URL } from "@lib/siteUrl";
-import { buildFallbackMetadata } from "@lib/seoMetadata";
-import { Link } from "@i18n/navigation";
+import { DistrictHero, BadgeRow, Badge, FaqItem, FilterSeoBox, FilterHero, ProductGrid } from "./styles";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { buildFallbackMetadata, pageTitle } from "@lib/seoMetadata";
+import Link from "next/link";
 import { getSafeStorefrontCatalog, mapStorefrontProduct } from "@utils/__api__/storefront";
 import BranchPriceText from "@component/branch/BranchPriceText";
 import { CatalogBranchPriceSync } from "@component/branch/BranchPriceSync";
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         const title   = locale === "en" ? filter.titleEn : filter.titleRu;
         const description = locale === "en" ? filter.descriptionEn : filter.descriptionRu;
         return {
-          title,
+          title: pageTitle(title),
           description,
           alternates: {
             canonical: url,
@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
               "x-default": `${SITE_URL}/ru/${rSlug}/${dSlug}`,
             },
           },
-          openGraph: { title, description, url, type: "website" },
+          openGraph: { title, description, url, type: "website", images: OG_IMAGES },
         };
       }
       return buildFallbackMetadata({
@@ -88,7 +88,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale === "en" ? `Order ${cat.nameEn.toLowerCase()} online with delivery to ${city.nameEn} (${city.regionRu}). Delivery ${city.deliveryDays}. Warranty, installment.`
       : locale === "ky" ? `TomStore ${city.nameKy}га ${cat.nameKy.toLowerCase()} жеткирет. Кепилдик, бөлүп төлөө.`
       : `Заказать ${cat.nameRu.toLowerCase()} ${city.inRu} онлайн. Доставка ${city.deliveryDays}. ${city.regionRu}. Гарантия, рассрочка, большой выбор.`;
-    return { title, description, alternates: { canonical: url, languages: { ru: `${SITE_URL}/ru/${rSlug}/${dSlug}`, en: `${SITE_URL}/en/${rSlug}/${dSlug}`, ky: `${SITE_URL}/ky/${rSlug}/${dSlug}` } }, openGraph: { title, description, url, type: "website" } };
+    return { title: pageTitle(title), description, alternates: { canonical: url, languages: { ru: `${SITE_URL}/ru/${rSlug}/${dSlug}`, en: `${SITE_URL}/en/${rSlug}/${dSlug}`, ky: `${SITE_URL}/ky/${rSlug}/${dSlug}`, "x-default": `${SITE_URL}/ru/${rSlug}/${dSlug}` } }, openGraph: { title, description, url, type: "website", images: OG_IMAGES } };
   }
 
   // Pattern 1: /[region]/[district]
@@ -121,7 +121,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `TomStore доставляет ноутбуки, принтеры и компьютеры ${district.inRu} (${regionName}). Доставка ${district.deliveryDays}. ${district.distanceFromCapital}.`;
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -129,41 +129,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ru: `${SITE_URL}/ru/${rSlug}/${dSlug}`,
         en: `${SITE_URL}/en/${rSlug}/${dSlug}`,
         ky: `${SITE_URL}/ky/${rSlug}/${dSlug}`,
+        "x-default": `${SITE_URL}/ru/${rSlug}/${dSlug}`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 
 // ─── Styled ──────────────────────────────────────────────────────────────────
-
-const DistrictHero = styled.section`
-  background: linear-gradient(135deg, #1565c0 0%, #0277bd 100%);
-  border-radius: 16px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; color: #fff;
-  h1 { color: #fff; margin-bottom: 0.5rem; }
-  p  { color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.6; margin: 0; }
-`;
-const BadgeRow = styled.div`
-  display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;
-`;
-const Badge = styled.div`
-  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 20px; padding: 0.4rem 1rem; font-size: 13px; color: #fff;
-`;
-
-const FaqItem = styled.details`
-  border: 1px solid ${({ theme }) => theme.colors.gray[200]}; border-radius: 10px;
-  margin-bottom: 0.75rem; overflow: hidden;
-  summary {
-    padding: 1rem 1.25rem; font-size: 15px; font-weight: 600; cursor: pointer;
-    color: ${({ theme }) => theme.colors.text.primary}; list-style: none;
-    display: flex; justify-content: space-between; align-items: center;
-    &::-webkit-details-marker { display: none; }
-    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.main}; }
-  }
-  &[open] summary::after { content: "−"; }
-  .answer { padding: 0 1.25rem 1rem; font-size: 14px; line-height: 1.7; color: ${({ theme }) => theme.colors.text.secondary}; }
-`;
 
 export default async function DistrictPage({ params }: Props) {
   const { locale, region: rSlug, district: dSlug } = await params;
@@ -207,32 +180,6 @@ export default async function DistrictPage({ params }: Props) {
         acceptedAnswer: { "@type": "Answer", text: a },
       })),
     };
-
-    const FilterSeoBox = styled.section`
-      background: ${({ theme }) => theme.colors.gray[100]}; border-radius: 12px;
-      padding: 1.75rem; margin-bottom: 2rem;
-      h2 { font-size: 17px; font-weight: 700; margin-bottom: 0.75rem; }
-      p { font-size: 14px; line-height: 1.75; color: ${({ theme }) => theme.colors.text.secondary}; }
-    `;
-
-    const FilterHero = styled.section`
-      background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #1565c0 100%);
-      border-radius: 16px; padding: 2.5rem 2rem; margin-bottom: 2rem; color: #fff;
-      h1 { color: #fff; margin-bottom: 0.5rem; }
-      p { color: rgba(255,255,255,0.88); font-size: 15px; line-height: 1.6; margin: 0; }
-    `;
-
-    const BadgeRow = styled.div`display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem;`;
-    const Badge    = styled.div`background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 0.4rem 1rem; font-size: 13px; color: #fff;`;
-
-    const ProductGrid = styled.div`
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem;
-      a { display: block; border: 1px solid ${({ theme }) => theme.colors.gray[200]}; border-radius: 12px; padding: 0.75rem; text-decoration: none; color: inherit;
-        img { width: 100%; height: 140px; object-fit: contain; border-radius: 8px; margin-bottom: 0.5rem; }
-        .title { font-size: 12px; font-weight: 600; margin-bottom: 0.25rem; line-height: 1.4; }
-        .price { font-size: 14px; font-weight: 700; color: ${({ theme }) => theme.colors.primary.main}; }
-      }
-    `;
 
     return (
       <AppLayout>
@@ -357,8 +304,8 @@ export default async function DistrictPage({ params }: Props) {
     ] : [
       { q: `TomStore доставляет ${cat.nameRu.toLowerCase()} ${city.inRu}?`, a: `Да! Доставляем ${city.inRu} за ${city.deliveryDays}. Гарантия на все товары.` },
       { q: `Как заказать ${cat.accusRu} с доставкой ${city.inRu}?`, a: `Добавьте товар в корзину на сайте TomStore и укажите адрес ${city.inRu}. Курьер доставит за ${city.deliveryDays}.` },
-      { q: `Какие ${cat.nameRu.toLowerCase()} самые популярные ${city.inRu}?`, a: `Жители ${cityName} чаще выбирают ноутбуки для работы и учёбы, МФУ для дома и принтеры. Бренды: HP, Asus, Acer, Lenovo.` },
-      { q: `Есть ли рассрочка для жителей ${cityName}?`, a: `Да! Рассрочка от 3 до 12 месяцев — с банком и без банка — доступна в ${cityName}. Подробнее: +996-508-724-365.` },
+      { q: `Какие ${cat.nameRu.toLowerCase()} самые популярные ${city.inRu}?`, a: `${city.inRu.replace(/^в/, "В")} чаще выбирают ноутбуки для работы и учёбы, МФУ для дома и принтеры. Бренды: HP, Asus, Acer, Lenovo.` },
+      { q: `Есть ли рассрочка ${city.inRu}?`, a: `Да! Рассрочка от 3 до 12 месяцев — с банком и без банка — доступна ${city.inRu}. Подробнее: +996-508-724-365.` },
     ];
 
     const faqSchema = {
@@ -483,8 +430,8 @@ export default async function DistrictPage({ params }: Props) {
       a: `Выберите ноутбук в каталоге TomStore, добавьте в корзину и укажите адрес ${district.inRu}. Курьер доставит за ${district.deliveryDays}.`,
     },
     {
-      q: `Есть ли рассрочка для жителей ${dName}?`,
-      a: `Да! Рассрочка от 3 до 12 месяцев — с банком и без банка — для жителей ${dName} и всего ${rName}. Подробнее: +996-508-724-365.`,
+      q: `Есть ли рассрочка ${district.inRu}?`,
+      a: `Да! Рассрочка от 3 до 12 месяцев — с банком и без банка — доступна ${district.inRu} и по всей ${regionOblique(rName)}. Подробнее: +996-508-724-365.`,
     },
     {
       q: `Какие категории товаров доставляются ${district.inRu}?`,

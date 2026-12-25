@@ -3,6 +3,7 @@ import { useLocale } from "next-intl";
 import type { CardProduct } from "@component/product-card";
 import { useBranch } from "@context/BranchContext";
 import { TOMSTORE_CONTACTS } from "@data/contacts";
+import { track } from "@utils/analytics";
 import {
   ChatError,
   sendMessage,
@@ -70,6 +71,7 @@ export function useConsultant() {
     setAskPhone(null);
     try {
       const ids = await start();
+      track("ask_ai");
       setMessages((list) => [...list, question]);
       const answer = await sendMessage(ids, text, website, { lang, branchId: branchParam });
       setMessages((list) => [...withoutQuestion(list), ...answer.messages]);

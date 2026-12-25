@@ -27,6 +27,7 @@ import { useIsWishlisted, useToggleWishlist } from "@hook/useWishlist";
 import type Product from "@models/product.model";
 import type { ProductPhoto } from "@models/product.model";
 import { openChat } from "@utils/openChat";
+import { track } from "@utils/analytics";
 import { bonusFor } from "@utils/bonus";
 import type { StorefrontBonusTerms, StorefrontInstallment } from "@utils/__api__/storefront";
 import { buildProductWhatsAppOrderUrl } from "@utils/whatsappOrder";
@@ -88,6 +89,13 @@ export default function ProductPage({
   const product = payload?.product ?? serverProduct;
   const similar = payload?.relatedProducts ?? serverSimilar;
   const together = payload?.recommendedProducts ?? serverTogether;
+
+  // Страница пересоздаётся на каждый товар (key в page.tsx) — просмотр один.
+  useEffect(() => {
+    track("view_item", {
+      items: [{ id: serverProduct.id, name: serverProduct.title, price: serverProduct.price }],
+    });
+  }, [serverProduct.id, serverProduct.title, serverProduct.price]);
 
   const allBranchPrices = serverProduct.branchPrices ?? [];
   const branchPrices =

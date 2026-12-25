@@ -17,7 +17,7 @@ import { buildFallbackMetadata } from "@lib/seoMetadata";
 
 export const revalidate = 60;
 
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
 
 export async function generateStaticParams() {
   try {
@@ -86,7 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description,
         url,
         type: "website",
-        images: image ? [{ url: image, alt: name, width: 800, height: 600 }] : [],
+        images: image ? [{ url: image, alt: name }] : OG_IMAGES,
       },
       twitter: {
         card: "summary_large_image",

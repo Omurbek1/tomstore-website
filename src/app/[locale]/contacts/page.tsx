@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContactsPageClient from "./ContactsPageClient";
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { pageTitle } from "@lib/seoMetadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : "Контакты TomStore: телефон +996 508 724 365, WhatsApp, Instagram @tomstore.kg. Адрес: Калык Акиев 66, ТЦ Весна, 3-й этаж, С47, Бишкек. Работаем ежедневно, без выходных, 10:00–20:00.";
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -31,9 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ru: `${SITE_URL}/ru/contacts`,
         en: `${SITE_URL}/en/contacts`,
         ky: `${SITE_URL}/ky/contacts`,
+        "x-default": `${SITE_URL}/ru/contacts`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 

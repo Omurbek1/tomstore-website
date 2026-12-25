@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { track } from "@utils/analytics";
 
 export interface CartItem {
   qty: number;
@@ -85,10 +86,16 @@ function migratePersistedCart(persistedState: unknown): CartState {
 
 export const useCartStore = create<CartStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       cart: [],
 
       changeCartAmount: (item) => {
+        const before = get().cart.find((known) => known.id === item.id)?.qty ?? 0;
+        if (item.qty > before) {
+          track("add_to_cart", {
+            items: [{ id: item.productId ?? item.id, name: item.name, price: item.price, qty: item.qty - before }],
+          });
+        }
         set((state) => ({ cart: changeCartAmount(state.cart, item) }));
       },
 

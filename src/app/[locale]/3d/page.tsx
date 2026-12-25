@@ -6,7 +6,8 @@ import styles from "@component/catalog/Catalog.module.css";
 import Hall from "@component/hall/Hall";
 import { HALL_ZONES, pickForHall, zoneParams } from "@component/hall/zones";
 import Breadcrumbs from "@component/seo/Breadcrumbs";
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { pageTitle } from "@lib/seoMetadata";
 import { getSafeProducts } from "@utils/__api__/storefront";
 
 export const revalidate = 60;
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = t("metaTitle");
   const description = t("metaDescription");
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         "x-default": `${SITE_URL}/ru/3d`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 

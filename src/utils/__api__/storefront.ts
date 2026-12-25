@@ -384,8 +384,9 @@ const storefrontFetch = async <T>(path: string): Promise<T> => {
   });
 
   if (!response.ok) {
-    throw new Error(
+    throw new StorefrontRequestError(
       `Storefront backend request failed: ${response.status} ${response.statusText} (${path})`,
+      response.status,
     );
   }
 
@@ -1089,14 +1090,22 @@ export const getProductBySlug = async (slug: string) => {
   return getServerQueryClient().fetchQuery(storefrontProductQueryOptions(slug));
 };
 
+/**
+ * Записи нет — null (страница 404). Любой другой сбой бросаем дальше: Next
+ * покажет прошлую версию страницы, а поисковик не решит, что товар удалён.
+ */
+const nullIfMissing = (error: unknown): null => {
+  if (error instanceof StorefrontRequestError && [400, 404, 410].includes(error.status)) return null;
+  throw error;
+};
+
 export const getSafeProductBySlug = async (
   slug: string,
 ): Promise<StorefrontProductPayload | null> => {
   try {
     return await getProductBySlug(slug);
   } catch (error) {
-    console.error("[storefront] Failed to load product", { slug, error });
-    return null;
+    return nullIfMissing(error);
   }
 };
 
@@ -1312,8 +1321,8 @@ export const getBlogList = async (params?: {
 export const getBlogPost = async (slug: string): Promise<StorefrontBlogPostDetails | null> => {
   try {
     return await getServerQueryClient().fetchQuery(storefrontBlogPostQueryOptions(slug));
-  } catch {
-    return null;
+  } catch (error) {
+    return nullIfMissing(error);
   }
 };
 
@@ -1385,7 +1394,7 @@ export const getVacancies = async (): Promise<StorefrontVacanciesResponse> => {
 export const getVacancy = async (id: string): Promise<StorefrontVacancy | null> => {
   try {
     return await getServerQueryClient().fetchQuery(storefrontVacancyQueryOptions(id));
-  } catch {
-    return null;
+  } catch (error) {
+    return nullIfMissing(error);
   }
 };

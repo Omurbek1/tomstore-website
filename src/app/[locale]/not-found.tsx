@@ -46,7 +46,7 @@ export default function NotFound() {
           </Button>
         </Link>
 
-        <Link href="/products">
+        <Link href="/catalog">
           <Button variant="contained" color="primary" m="0.5rem">
             {t("catalog")}
           </Button>

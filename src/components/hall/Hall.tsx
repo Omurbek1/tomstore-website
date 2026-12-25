@@ -30,7 +30,7 @@ import useCurrency from "@hook/useCurrency";
 import { useSpecs } from "@hook/useSpecs";
 import { useStoreWhatsAppPhone } from "@hook/useStoreWhatsAppPhone";
 import type Product from "@models/product.model";
-import { TOMSTORE_CONTACTS } from "@data/contacts";
+import { resolveWhatsAppPhone } from "@lib/storeBrand";
 import { openChat } from "@utils/openChat";
 import { useBranchPricesStore } from "../../store/branchPrices.store";
 import { useThemeStore } from "../../store/themeStore";
@@ -334,7 +334,7 @@ function AskPanel({
       <div className={styles.actions}>
         <a
           className={styles.whatsapp}
-          href={`https://wa.me/${phone ?? TOMSTORE_CONTACTS.whatsapp}?text=${encodeURIComponent(message)}`}
+          href={`https://wa.me/${resolveWhatsAppPhone(phone)}?text=${encodeURIComponent(message)}`}
           target="_blank"
           rel="noopener noreferrer"
         >

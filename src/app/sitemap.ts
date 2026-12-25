@@ -9,6 +9,12 @@ import { NATIONAL_CITY_PAGES, NATIONAL_CATEGORY_PAGES } from "@data/nationalSeo"
 import { SITE_URL } from "@lib/siteUrl";
 const LOCALES = ["ru", "en", "ky"] as const;
 
+/** hreflang: все языки и x-default — русская версия. */
+const languages = (path: string) => ({
+  ...Object.fromEntries(LOCALES.map((locale) => [locale, `${SITE_URL}/${locale}${path}`])),
+  "x-default": `${SITE_URL}/ru${path}`,
+});
+
 const collectCatalogHrefs = () => {
   const hrefs = new Set<string>();
   for (const nav of navigations) {
@@ -28,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
   // Static pages
-  const staticPages = ["/", "/catalog", "/3d", "/shops", "/blog", "/dostavka", "/contacts", "/about"];
+  const staticPages = ["/", "/catalog", "/3d", "/blog", "/dostavka", "/contacts", "/about"];
   for (const page of staticPages) {
     entries.push({
       url: `${SITE_URL}/ru${page === "/" ? "" : page}`,
@@ -36,9 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: page === "/" ? "daily" : "weekly",
       priority: page === "/" ? 1 : 0.8,
       alternates: {
-        languages: Object.fromEntries(
-          LOCALES.map((locale) => [locale, `${SITE_URL}/${locale}${page === "/" ? "" : page}`]),
-        ),
+        languages: languages(`${page === "/" ? "" : page}`),
       },
     });
   }
@@ -52,9 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.7,
       alternates: {
-        languages: Object.fromEntries(
-          LOCALES.map((locale) => [locale, `${SITE_URL}/${locale}${href}`]),
-        ),
+        languages: languages(`${href}`),
       },
     });
   }
@@ -68,7 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.7,
       alternates: {
-        languages: Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}/${region.slug}`])),
+        languages: languages(`/${region.slug}`),
       },
     });
 
@@ -80,7 +82,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly",
         priority: 0.72,
         alternates: {
-          languages: Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}/${region.slug}/${district.slug}`])),
+          languages: languages(`/${region.slug}/${district.slug}`),
         },
       });
 
@@ -90,13 +92,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         entries.push({
           url: `${SITE_URL}/ru/${region.slug}/${district.slug}/${cat.slug}`,
           lastModified: now, changeFrequency: "weekly", priority: 0.78,
-          alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}/${region.slug}/${district.slug}/${cat.slug}`])) },
+          alternates: { languages: languages(`/${region.slug}/${district.slug}/${cat.slug}`) },
         });
         // New style: /noutbuki/chuy/kant
         entries.push({
           url: `${SITE_URL}/ru/${cat.slug}/${region.slug}/${district.slug}`,
           lastModified: now, changeFrequency: "weekly", priority: 0.80,
-          alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}/${cat.slug}/${region.slug}/${district.slug}`])) },
+          alternates: { languages: languages(`/${cat.slug}/${region.slug}/${district.slug}`) },
         });
       }
     }
@@ -108,7 +110,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push({
         url: `${SITE_URL}/ru/${cat.slug}/${city.slug}`,
         lastModified: now, changeFrequency: "weekly", priority: 0.82,
-        alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}/${cat.slug}/${city.slug}`])) },
+        alternates: { languages: languages(`/${cat.slug}/${city.slug}`) },
       });
     }
   }
@@ -123,9 +125,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "weekly",
         priority: 0.85,
         alternates: {
-          languages: Object.fromEntries(
-            LOCALES.map((l) => [l, `${SITE_URL}/${l}/${cat.slug}/${filter.slug}`]),
-          ),
+          languages: languages(`/${cat.slug}/${filter.slug}`),
         },
       });
     }
@@ -138,7 +138,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
     priority: 0.95,
     alternates: {
-      languages: Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}/kyrgyzstan`])),
+      languages: languages(`/kyrgyzstan`),
     },
   });
 
@@ -150,7 +150,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: cityPage.isCapital ? 0.92 : 0.88,
       alternates: {
-        languages: Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}/${cityPage.slug}`])),
+        languages: languages(`/${cityPage.slug}`),
       },
     });
   }
@@ -163,7 +163,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.90,
       alternates: {
-        languages: Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}/${catPage.slug}`])),
+        languages: languages(`/${catPage.slug}`),
       },
     });
   }
@@ -176,9 +176,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.75,
       alternates: {
-        languages: Object.fromEntries(
-          LOCALES.map((locale) => [locale, `${SITE_URL}/${locale}/dostavka/${city.slug}`]),
-        ),
+        languages: languages(`/dostavka/${city.slug}`),
       },
     });
   }
@@ -193,9 +191,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly",
         priority: 0.6,
         alternates: {
-          languages: Object.fromEntries(
-            LOCALES.map((locale) => [locale, `${SITE_URL}/${locale}/blog/${post.slug}`]),
-          ),
+          languages: languages(`/blog/${post.slug}`),
         },
       });
     }
@@ -213,9 +209,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "daily",
         priority: 0.9,
         alternates: {
-          languages: Object.fromEntries(
-            LOCALES.map((locale) => [locale, `${SITE_URL}/${locale}/product/${slug}`]),
-          ),
+          languages: languages(`/product/${slug}`),
         },
       });
     }

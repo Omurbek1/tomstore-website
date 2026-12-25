@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import AboutPageClient from "./AboutPageClient";
 
-import { SITE_URL } from "@lib/siteUrl";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { pageTitle } from "@lib/seoMetadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : "TomStore — ваш надёжный магазин электроники в Бишкеке. Ноутбуки, принтеры, ПК и аксессуары с официальной гарантией, рассрочкой и экспертной консультацией.";
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -32,9 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ru: `${SITE_URL}/ru/about`,
         en: `${SITE_URL}/en/about`,
         ky: `${SITE_URL}/ky/about`,
+        "x-default": `${SITE_URL}/ru/about`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 

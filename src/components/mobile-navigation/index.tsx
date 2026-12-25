@@ -18,10 +18,10 @@ const ITEMS = [
   { key: "home", href: "/", Icon: IconHome, ActiveIcon: IconHomeFilled, match: /^\/$/ },
   {
     key: "category",
-    href: "/mobile-category-nav",
+    href: "/catalog",
     Icon: IconLayoutGrid,
     ActiveIcon: IconLayoutGridFilled,
-    match: /^\/(mobile-category-nav|catalog|product)/,
+    match: /^\/(catalog|product)/,
   },
   { key: "cart", href: "/cart", Icon: IconShoppingBag, ActiveIcon: IconShoppingBag, match: /^\/(cart|checkout)/ },
   { key: "account", href: "/profile", Icon: IconUser, ActiveIcon: IconUserFilled, match: /^\/(profile|wish-list)/ },

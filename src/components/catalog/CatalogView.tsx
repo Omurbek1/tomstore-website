@@ -121,7 +121,10 @@ export default function CatalogView({ title, base, initialPage, chips = [] }: Pr
           <FilterPanel data={data} selected={selected} locked={sectionFilters} onChange={update} />
         </aside>
 
-        <section className={styles.results}>
+        <section className={styles.results} aria-labelledby="catalog-products">
+          <h2 id="catalog-products" className={styles.srOnly}>
+            {t("products")}
+          </h2>
           <div className={styles.toolbar}>
             <button type="button" className={styles.filterButton} onClick={() => sheet.current?.showModal()}>
               <IconAdjustmentsHorizontal size={20} aria-hidden />

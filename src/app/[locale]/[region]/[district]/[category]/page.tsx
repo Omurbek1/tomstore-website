@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import styled from "styled-components";
+import { GeoHero, BadgeRow, Badge, SeoTextBox, FaqItem, RelatedGrid } from "./styles";
 import AppLayout from "@component/layout/main-layout";
 import Box from "@component/Box";
 import Grid from "@component/grid/Grid";
@@ -22,8 +22,8 @@ import BranchPriceText from "@component/branch/BranchPriceText";
 import { CatalogBranchPriceSync } from "@component/branch/BranchPriceSync";
 import { ProductCard } from "./CategoryStyles";
 
-import { SITE_URL } from "@lib/siteUrl";
-import { buildFallbackMetadata } from "@lib/seoMetadata";
+import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
+import { buildFallbackMetadata, pageTitle } from "@lib/seoMetadata";
 
 type Props = {
   params: Promise<{ locale: string; region: string; district: string; category: string }>;
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? `TomStore delivers ${cat.nameEn.toLowerCase()} to ${district.nameEn} (${region.nameEn}). Delivery ${district.deliveryDays}. ${district.distanceFromCapital}.`
       : locale === "ky" ? `TomStore ${district.nameKy}га ${cat.nameKy.toLowerCase()} жеткирет. Жеткирүү ${district.deliveryDays}.`
       : `Купить ${cat.nameRu.toLowerCase()} ${district.inRu} (${region.nameRu}). Доставка ${district.deliveryDays}. ${district.distanceFromCapital}. Гарантия, рассрочка.`;
-    return { title, description, alternates: { canonical: url, languages: { ru: `${SITE_URL}/ru/${rSlug}/${dSlug}/${catSlug}`, en: `${SITE_URL}/en/${rSlug}/${dSlug}/${catSlug}`, ky: `${SITE_URL}/ky/${rSlug}/${dSlug}/${catSlug}` } }, openGraph: { title, description, url, type: "website" } };
+    return { title: pageTitle(title), description, alternates: { canonical: url, languages: { ru: `${SITE_URL}/ru/${rSlug}/${dSlug}/${catSlug}`, en: `${SITE_URL}/en/${rSlug}/${dSlug}/${catSlug}`, ky: `${SITE_URL}/ky/${rSlug}/${dSlug}/${catSlug}`, "x-default": `${SITE_URL}/ru/${rSlug}/${dSlug}/${catSlug}` } }, openGraph: { title, description, url, type: "website", images: OG_IMAGES } };
   }
 
   // Old style: /[region]/[district]/[category]
@@ -96,7 +96,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `Купить ${cat.nameRu.toLowerCase()} ${district.inRu} с доставкой ${district.deliveryDays}. ${district.distanceFromCapital}. Гарантия, рассрочка, большой выбор. TomStore — интернет-магазин электроники Кыргызстан.`;
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -104,56 +104,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ru: `${SITE_URL}/ru/${rSlug}/${dSlug}/${catSlug}`,
         en: `${SITE_URL}/en/${rSlug}/${dSlug}/${catSlug}`,
         ky: `${SITE_URL}/ky/${rSlug}/${dSlug}/${catSlug}`,
+        "x-default": `${SITE_URL}/ru/${rSlug}/${dSlug}/${catSlug}`,
       },
     },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { title, description, url, type: "website", images: OG_IMAGES },
   };
 }
 
 // ─── Styled ───────────────────────────────────────────────────────────────────
-
-const GeoHero = styled.section`
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #0277bd 100%);
-  border-radius: 16px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; color: #fff;
-  h1 { color: #fff; margin-bottom: 0.5rem; }
-  p  { color: rgba(255,255,255,0.88); font-size: 15px; line-height: 1.7; margin: 0; }
-`;
-const BadgeRow = styled.div`
-  display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;
-`;
-const Badge = styled.div`
-  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 20px; padding: 0.4rem 1rem; font-size: 13px; color: #fff;
-`;
-
-const SeoTextBox = styled.section`
-  background: ${({ theme }) => theme.colors.gray[100]}; border-radius: 12px;
-  padding: 1.75rem; margin-bottom: 2.5rem;
-  h2 { font-size: 17px; font-weight: 700; margin-bottom: 0.75rem; color: ${({ theme }) => theme.colors.text.primary}; }
-  p  { font-size: 14px; line-height: 1.75; color: ${({ theme }) => theme.colors.text.secondary}; margin-bottom: 0.75rem; }
-  p:last-child { margin-bottom: 0; }
-`;
-
-const FaqItem = styled.details`
-  border: 1px solid ${({ theme }) => theme.colors.gray[200]}; border-radius: 10px;
-  margin-bottom: 0.75rem; overflow: hidden;
-  summary {
-    padding: 1rem 1.25rem; font-size: 14px; font-weight: 600; cursor: pointer;
-    color: ${({ theme }) => theme.colors.text.primary}; list-style: none;
-    display: flex; justify-content: space-between; align-items: center;
-    &::-webkit-details-marker { display: none; }
-    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.main}; }
-  }
-  &[open] summary::after { content: "−"; }
-  .answer { padding: 0 1.25rem 1rem; font-size: 13px; line-height: 1.7; color: ${({ theme }) => theme.colors.text.secondary}; }
-`;
-
-const RelatedGrid = styled.div`
-  display: flex; flex-wrap: wrap; gap: 0.5rem;
-  a { font-size: 13px; color: #1565c0; text-decoration: none;
-    background: #e8f0fe; border-radius: 12px; padding: 4px 12px;
-    &:hover { background: #bbdefb; } }
-`;
 
 // ─── Content helpers ──────────────────────────────────────────────────────────
 

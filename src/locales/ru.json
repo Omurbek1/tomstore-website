@@ -750,6 +750,7 @@
     }
   },
   "catalogPage": {
+    "products": "Товары",
     "filters": "Фильтры",
     "reset": "Сбросить",
     "inStock": "В наличии",

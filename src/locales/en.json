@@ -750,6 +750,7 @@
     }
   },
   "catalogPage": {
+    "products": "Products",
     "filters": "Filters",
     "reset": "Reset",
     "inStock": "In stock",

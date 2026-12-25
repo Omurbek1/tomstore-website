@@ -24,7 +24,12 @@
   font-size: 12px;
   font-weight: 600;
 }
-.active {
+.link:hover {
+  color: var(--text-muted);
+}
+/* После касания телефон держит :hover — без этого правила antd красит вкладку в голубой. */
+.active,
+.active:hover {
   color: var(--link);
   font-weight: 800;
 }

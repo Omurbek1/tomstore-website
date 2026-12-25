@@ -2,6 +2,7 @@
 
 import { type FC, type PropsWithChildren, useState } from "react";
 import dynamic from "next/dynamic";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { App as AntdApp, ConfigProvider, theme as antdTheme } from "antd";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useDarkMode } from "@context/DarkModeContext";
@@ -33,7 +34,6 @@ const Provider: FC<PropsWithChildren> = ({ children }) => {
             staleTime: STOREFRONT_DEFAULT_STALE_TIME_MS,
             gcTime: STOREFRONT_DEFAULT_GC_TIME_MS,
             refetchOnWindowFocus: false,
-            experimental_prefetchInRender: true,
           },
         },
       }),
@@ -52,6 +52,7 @@ const AntdProvider: FC<PropsWithChildren> = ({ children }) => {
   const { isDark } = useDarkMode();
 
   return (
+    <AntdRegistry>
     <ConfigProvider
       theme={{
         algorithm: isDark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
@@ -162,6 +163,7 @@ const AntdProvider: FC<PropsWithChildren> = ({ children }) => {
     >
       <AntdApp>{children}</AntdApp>
     </ConfigProvider>
+    </AntdRegistry>
   );
 };
 

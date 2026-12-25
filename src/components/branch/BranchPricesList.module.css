@@ -51,7 +51,7 @@
 
 .inStock {
   font-size: 12px;
-  color: #1a9e4e;
+  color: var(--success);
 }
 
 :global([data-theme="dark"]) .inStock {
