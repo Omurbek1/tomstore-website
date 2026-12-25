@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import IntentLink from "@component/IntentLink";
 import styled from "styled-components";
 import { Fragment } from "react";
 
@@ -62,7 +62,7 @@ export default function Breadcrumbs({ items, locale }: Props) {
           <Fragment key={index}>
             {index > 0 && <span className="sep">/</span>}
             {item.href && index < items.length - 1 ? (
-              <Link href={`/${locale}${item.href}`}>{item.label}</Link>
+              <IntentLink href={item.href}>{item.label}</IntentLink>
             ) : (
               <span aria-current={index === items.length - 1 ? "page" : undefined}>
                 {item.label}

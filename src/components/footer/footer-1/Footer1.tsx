@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { IconBrandInstagram, IconBrandWhatsapp, IconPhone } from "@tabler/icons-react";
-import { Link } from "@i18n/navigation";
+import IntentLink from "@component/IntentLink";
 import { TOMSTORE_CONTACTS } from "@data/contacts";
 import styles from "./Footer1.module.css";
 
@@ -27,9 +27,9 @@ export default function Footer1() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div>
-          <Link href="/" aria-label={h("home")}>
+          <IntentLink href="/" aria-label={h("home")}>
             <Image src="/assets/images/logo-no-bg.svg" alt="" width={120} height={80} unoptimized className={styles.logo} />
-          </Link>
+          </IntentLink>
           <p>{t("description")}</p>
         </div>
         <nav aria-labelledby="footer-catalog">
@@ -37,7 +37,7 @@ export default function Footer1() {
           <ul>
             {CATALOG.map((key) => (
               <li key={key}>
-                <Link href={`/catalog/${key}` as never}>{home(`cat.${key}`)}</Link>
+                <IntentLink href={`/catalog/${key}`}>{home(`cat.${key}`)}</IntentLink>
               </li>
             ))}
           </ul>
@@ -47,7 +47,7 @@ export default function Footer1() {
           <ul>
             {INFO.map(({ href, key }) => (
               <li key={key}>
-                <Link href={href as never}>{h(key)}</Link>
+                <IntentLink href={href}>{h(key)}</IntentLink>
               </li>
             ))}
           </ul>

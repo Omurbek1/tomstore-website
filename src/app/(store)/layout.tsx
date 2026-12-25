@@ -3,7 +3,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import StyledComponentsRegistry from "@lib/registry";
 import { ThemeProvider } from "theme";
-import { Provider, AntdProvider } from "@lib/Provider";
+import { Provider } from "@lib/Provider";
+import AntdProvider from "@lib/LazyAntdProvider";
 import ThemeInitializer from "@component/ThemeInitializer";
 import AppLayout from "@component/layout/main-layout";
 

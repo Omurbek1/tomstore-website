@@ -2,7 +2,8 @@
 
 import { PropsWithChildren } from "react";
 import SiteHeader from "@component/site-header";
-import { Footer1 } from "@component/footer";
+// Не из общего index: он тянет старый подвал и 60 иконок на каждую страницу.
+import Footer1 from "@component/footer/footer-1/Footer1";
 import MobileNavigationBar from "@component/mobile-navigation";
 
 /** Каркас витрины: шапка, контент, подвал, нижняя панель телефона. */

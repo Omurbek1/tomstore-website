@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { IconAdjustmentsHorizontal, IconBrandWhatsapp, IconSparkles, IconX } from "@tabler/icons-react";
-import { Link } from "@i18n/navigation";
+import IntentLink from "@component/IntentLink";
 import ProductCard from "@component/product-card";
 import { useBranch } from "@context/BranchContext";
 import { TOMSTORE_CONTACTS } from "@data/contacts";
@@ -104,14 +104,14 @@ export default function CatalogView({ title, base, initialPage, chips = [] }: Pr
       {chips.length > 0 && (
         <nav className={styles.chips} aria-label={t("sections")}>
           {chips.map((chip) => (
-            <Link
+            <IntentLink
               key={chip.href}
-              href={chip.href as never}
+              href={chip.href}
               className={styles.chip}
               aria-current={chip.active ? "page" : undefined}
             >
               {chip.label} <em>{chip.count}</em>
-            </Link>
+            </IntentLink>
           ))}
         </nav>
       )}

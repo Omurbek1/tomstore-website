@@ -1,4 +1,3 @@
-import merge from "lodash-es/merge";
 import shadows from "./shadows";
 import { colors } from "./colors";
 import { deviceSize } from "@utils/constants";
@@ -46,7 +45,7 @@ const themesOptions = {
     breakpoints,
     colors: {
       ...colors,
-      primary: merge({}, colors.primary, colors.blue)
+      primary: { ...colors.primary, ...colors.blue }
     }
   },
   [THEMES.GIFT]: {

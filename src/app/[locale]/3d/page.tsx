@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { type Locale, NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import AppLayout from "@component/layout/layout-1";
 import { CatalogBranchPriceSync } from "@component/branch/BranchPriceSync";
 import styles from "@component/catalog/Catalog.module.css";
@@ -57,7 +58,10 @@ export default async function HallPage({ params }: Props) {
           <CatalogBranchPriceSync key={zone.key} params={zoneParams(zone.params)} />
         ))}
         <Breadcrumbs items={[{ label: homeLabel, href: "/" }, { label: t("title") }]} locale={locale} />
-        <Hall zones={zones} />
+        {/* Тексты зала нужны только здесь — в общих их нет. */}
+        <NextIntlClientProvider locale={locale as Locale} messages={await getMessages({ locale: locale as Locale })}>
+          <Hall zones={zones} />
+        </NextIntlClientProvider>
       </main>
     </AppLayout>
   );
