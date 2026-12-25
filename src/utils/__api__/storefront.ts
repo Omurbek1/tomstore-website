@@ -434,6 +434,7 @@ export const mapStorefrontProduct = (
     shortDescription: product.shortDescription || undefined,
     availabilityLabel: product.availability?.label,
     isInStock: product.availability?.isInStock,
+    quantity: product.availability?.quantity ?? product.quantity,
     labels: product.labels || [],
     categories: product.category ? [safeDecode(product.category)] : [],
     published: true,
@@ -561,6 +562,7 @@ export const mapStorefrontCategory = (
   image: buildStorefrontImageUrl(category.image),
   parent: [],
   description: `${category.totalProducts} товаров`,
+  totalProducts: Number(category.totalProducts) || 0,
 });
 
 const mapStorefrontBrand = (

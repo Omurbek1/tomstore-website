@@ -49,6 +49,8 @@ interface Product {
   fullDescription?: string;
   availabilityLabel?: string;
   isInStock?: boolean;
+  /** Остаток из CRM. undefined — не знаем (например, избранное). */
+  quantity?: number;
   labels?: string[];
   attributes?: Array<{ name: string; value: string }>;
   variants?: ProductVariant[];

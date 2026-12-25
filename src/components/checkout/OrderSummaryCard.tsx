@@ -2,7 +2,7 @@
 
 import { Button, Card, Divider, Input, List, Space, Typography } from "antd";
 import { useLocale } from "next-intl";
-import { formatWithSpaceGroups } from "@utils/utils";
+import { currency } from "@utils/utils";
 
 type OrderLineItem = {
   name: string;
@@ -36,21 +36,8 @@ export default function OrderSummaryCard({
   voucher
 }: Props) {
   const locale = useLocale();
-  const currencyMap: Record<string, { intlLocale: string; currency: string }> = {
-    en: { intlLocale: "en-US", currency: "KGS" },
-    ru: { intlLocale: "ru-KG", currency: "KGS" },
-    ky: { intlLocale: "ky-KG", currency: "KGS" }
-  };
-  const { intlLocale, currency: currencyCode } = currencyMap[locale] ?? currencyMap.ru;
-  const formatter = new Intl.NumberFormat(intlLocale, {
-    style: "currency",
-    currency: currencyCode,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-
   const formatPrice = (value: number | null) =>
-    value == null ? "-" : formatWithSpaceGroups(formatter, value);
+    value == null ? "-" : currency(value, 2, locale);
 
   return (
     <Card variant='borderless' styles={{ body: { padding: 24 } }} style={{ borderRadius: 12 }}>

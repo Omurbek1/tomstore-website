@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
-import { ProductGridCard } from "@component/product-cards";
+import ProductCard from "@component/product-card";
 import Product from "@models/product.model";
 import useWindowSize from "@hook/useWindowSize";
 
@@ -80,19 +80,7 @@ export default function ProductGridView({ products }: Props) {
               }}
             >
               {rows[virtualRow.index].map((product) => (
-                <ProductGridCard
-                  key={product.id}
-                  id={product.id}
-                  slug={product.slug}
-                  price={product.price}
-                  title={product.title}
-                  off={product.discount}
-                  oldPrice={product.oldPrice}
-                  images={product.images ?? []}
-                  imgUrl={product.thumbnail}
-                  rating={product.rating}
-                  priority={virtualRow.index < 2}
-                />
+                <ProductCard key={product.id} product={product} priority={virtualRow.index < 1} />
               ))}
             </div>
           </div>

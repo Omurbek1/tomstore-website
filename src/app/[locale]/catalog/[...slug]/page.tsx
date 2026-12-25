@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import AppLayout from "@component/layout/main-layout";
 import Box from "@component/Box";
+import { CATALOG_TARGETS } from "@data/catalogTargets";
+import type { StorefrontCatalogParams } from "@utils/__api__/storefront";
 import SearchResult from "../../product/search/[slug]/SearchResult";
 import Breadcrumbs from "@component/seo/Breadcrumbs";
 import CategorySeo from "@component/seo/CategorySeo";
@@ -155,11 +157,13 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
   const { locale, slug } = await params;
   const fallbackQuery = normalizeCatalogQuery(slug);
   const { displayQuery, categorySlug, candidates } = await resolveCatalogQuery(locale, slug);
-  const catalogParams = categorySlug
+  // Адреса меню → категории CRM (иначе разделы пустые).
+  const target = CATALOG_TARGETS[normalizeCatalogPath(slug)];
+  const catalogParams: StorefrontCatalogParams = target ?? (categorySlug
     ? { category: categorySlug }
     : candidates[0]
       ? { q: candidates[0] }
-      : { q: fallbackQuery };
+      : { q: fallbackQuery });
   const [catalog, t] = await Promise.all([
     getSafeStorefrontCatalog({ ...catalogParams, pageSize: 24, sort: "popular" }),
     getTranslations({ locale }),

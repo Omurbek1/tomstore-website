@@ -17,10 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : "Контакты — TomStore Бишкек";
 
   const description = isEn
-    ? "TomStore contacts: phone +996 508 724 365, WhatsApp, Instagram @tomstore.kg. Address: Kalyk Akiev 66, Vesna Mall, 3rd floor, C47, Bishkek. Open every day, no days off, 09:00–19:00."
+    ? "TomStore contacts: phone +996 508 724 365, WhatsApp, Instagram @tomstore.kg. Address: Kalyk Akiev 66, Vesna Mall, 3rd floor, C47, Bishkek. Open every day, no days off, 10:00–20:00."
     : isKy
-    ? "TomStore байланышы: телефон +996 508 724 365, WhatsApp, Instagram @tomstore.kg. Дарек: Калык Акиев 66, ТЦ Весна, 3-кабат, С47, Бишкек. Иш убактысы: күн сайын, дем алыш күнсүз, 09:00–19:00."
-    : "Контакты TomStore: телефон +996 508 724 365, WhatsApp, Instagram @tomstore.kg. Адрес: Калык Акиев 66, ТЦ Весна, 3-й этаж, С47, Бишкек. Работаем ежедневно, без выходных, 09:00–19:00.";
+    ? "TomStore байланышы: телефон +996 508 724 365, WhatsApp, Instagram @tomstore.kg. Дарек: Калык Акиев 66, ТЦ Весна, 3-кабат, С47, Бишкек. Иш убактысы: күн сайын, дем алыш күнсүз, 10:00–20:00."
+    : "Контакты TomStore: телефон +996 508 724 365, WhatsApp, Instagram @tomstore.kg. Адрес: Калык Акиев 66, ТЦ Весна, 3-й этаж, С47, Бишкек. Работаем ежедневно, без выходных, 10:00–20:00.";
 
   return {
     title,

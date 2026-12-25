@@ -7,7 +7,7 @@ import Grid from "@component/grid/Grid";
 import FlexBox from "@component/FlexBox";
 import Pagination from "@component/pagination";
 import { SemiSpan } from "@component/Typography";
-import { ProductGridCard } from "@component/product-cards";
+import ProductCard from "@component/product-card";
 import { renderProductCount } from "@utils/utils";
 import Product from "@models/product.model";
 import { Meta } from "interfaces";
@@ -27,18 +27,8 @@ export default function SaleProducts({ products, meta }: Props) {
     <Fragment>
       <Grid container spacing={6}>
         {products.map((item: Product, ind: number) => (
-          <Grid item lg={3} md={4} sm={6} xs={12} key={ind}>
-            <ProductGridCard
-              id={item.id}
-              slug={item.slug}
-              price={item.price}
-              title={item.title}
-              off={item.discount}
-              oldPrice={item.oldPrice}
-              images={item.images}
-              imgUrl={item.thumbnail}
-              rating={item.rating || 4}
-            />
+          <Grid item lg={3} md={4} sm={6} xs={6} key={ind}>
+            <ProductCard product={item} />
           </Grid>
         ))}
       </Grid>

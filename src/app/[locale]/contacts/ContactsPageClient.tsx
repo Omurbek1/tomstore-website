@@ -372,10 +372,10 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
       ];
 
   const hours = isEn
-    ? [{ day: "Every day, no days off", time: "09:00 – 19:00" }]
+    ? [{ day: "Every day, no days off", time: "10:00 – 20:00" }]
     : isKy
-    ? [{ day: "Күн сайын, дем алыш күнсүз", time: "09:00 – 19:00" }]
-    : [{ day: "Ежедневно, без выходных", time: "09:00 – 19:00" }];
+    ? [{ day: "Күн сайын, дем алыш күнсүз", time: "10:00 – 20:00" }]
+    : [{ day: "Ежедневно, без выходных", time: "10:00 – 20:00" }];
 
   const faqs = isEn
     ? [

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import navigations from "@data/navigations";
 import localizeNavigations from "@utils/localizeNavigations";
+import { useNavCounts } from "@hook/useNavCounts";
 import { storefrontCategoriesQueryOptions } from "@utils/__api__/storefront";
 import { Link } from "@i18n/navigation";
 import BranchPicker from "@component/branch/BranchPicker";
@@ -21,13 +22,23 @@ const INFO_LINKS = [
 export default function CatalogMenu({ onNavigate }: { onNavigate: () => void }) {
   const t = useTranslations("siteHeader");
   const allT = useTranslations();
-  const groups = useMemo(
-    () => localizeNavigations(navigations, allT).filter((n) => n.menuData?.categories?.length),
-    [allT],
-  );
+  const counts = useNavCounts();
+  // Разделы без товаров не показываем (адреса при этом работают).
+  const groups = useMemo(() => {
+    const visible = (href: string) => !counts || (counts[href] ?? 0) > 0;
+    return localizeNavigations(navigations, allT)
+      .filter((n) => n.menuData?.categories?.length && visible(n.href))
+      .map((n) => ({
+        ...n,
+        columns: (n.menuData?.categories ?? [])
+          .map((c) => ({ ...c, subCategories: c.subCategories?.filter((s) => visible(s.href)) }))
+          .filter((c) => visible(c.href) || c.subCategories?.length),
+      }));
+  }, [allT, counts]);
   const [activeId, setActiveId] = useState(groups[0]?.id);
   const active = groups.find((g) => g.id === activeId) ?? groups[0];
-  const { data: live = [] } = useQuery(storefrontCategoriesQueryOptions());
+  const { data: categories = [] } = useQuery(storefrontCategoriesQueryOptions());
+  const live = categories.filter((c) => c.totalProducts);
 
   return (
     <div
@@ -58,7 +69,7 @@ export default function CatalogMenu({ onNavigate }: { onNavigate: () => void }) 
         </ul>
 
         <div className={styles.menuColumns}>
-          {active?.menuData?.categories?.map((category) => (
+          {active?.columns.map((category) => (
             <div key={category.href}>
               <Link href={category.href as never} className={styles.menuTitle}>
                 {category.title}

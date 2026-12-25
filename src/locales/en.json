@@ -647,5 +647,79 @@
     "whatsapp": "Message on WhatsApp",
     "call": "Call",
     "address": "Bishkek, 66 Kalyk Akiev St, Vesna Mall, 3rd floor, boutique C47"
+  },
+  "homePage": {
+    "eyebrow": "TomStore · Bishkek",
+    "title": "Tech for home, office and study",
+    "subtitle": "Laptops, printers, supplies and accessories",
+    "cta": "Open catalog",
+    "pickTitle": "We’ll pick one in 5 minutes",
+    "pickText": "Message us on WhatsApp",
+    "pickMessage": "Hello! Please help me choose (tomstore.kg)",
+    "askTitle": "Ask a consultant",
+    "askText": "Prices and availability",
+    "visitTitle": "Store in Vesna Mall",
+    "visitText": "3rd floor, boutique C47",
+    "categories": "Catalog",
+    "tasks": "Shop by task",
+    "saleTitle": "Recommended on sale",
+    "allSale": "All deals",
+    "newTitle": "New arrivals",
+    "popularTitle": "Popular",
+    "seeAll": "All",
+    "count": "{count, plural, one {# item} other {# items}}",
+    "cat": {
+      "laptops": "Laptops",
+      "computers": "Computers",
+      "printers": "Printers",
+      "supplies": "Supplies",
+      "monitors": "Monitors",
+      "components": "Components",
+      "accessories": "Accessories",
+      "network": "Network",
+      "projectors": "Projectors"
+    },
+    "task": {
+      "study": "Study",
+      "office": "Office",
+      "gaming": "Gaming",
+      "design": "Design and editing",
+      "print": "Home printing"
+    },
+    "taskHint": {
+      "study": "Laptops up to 45 000 som",
+      "office": "Printers, MFPs, laminators",
+      "gaming": "Laptops with RTX",
+      "design": "Laptops with 16 GB RAM",
+      "print": "Ink tank MFPs up to 25 000 som"
+    },
+    "why": "Why TomStore",
+    "adv": {
+      "delivery": "Delivery across Kyrgyzstan",
+      "deliveryText": "Bishkek and regions",
+      "pickup": "Pickup",
+      "pickupText": "Vesna Mall, every day",
+      "help": "Help choosing",
+      "helpText": "Chat and WhatsApp",
+      "order": "Order without signing up",
+      "orderText": "On the site or WhatsApp"
+    },
+    "where": "Where to find us",
+    "route": "Get directions",
+    "hours": "Every day, 10:00–20:00",
+    "map": "Map: Vesna Mall, Bishkek"
+  },
+  "card": {
+    "addToCart": "Add to cart",
+    "inCart": "In cart: {count}",
+    "plus": "Add one more",
+    "minus": "Remove one",
+    "last": "Last one",
+    "left": "{count} left",
+    "order": "On order",
+    "none": "Out of stock",
+    "fav": "Add to wishlist",
+    "unfav": "Remove from wishlist",
+    "ask": "Ask"
   }
 }
