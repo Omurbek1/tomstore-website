@@ -86,20 +86,13 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
+      // Для /_next/static правило не нужно: в проде Next сам ставит immutable, а в dev
+      // имена чанков без хеша — год кэша давал «Cannot read properties of undefined (reading 'call')».
       {
         // Корневые статик-файлы из /public (favicon, иконки, логотипы, manifest)
         // — раньше без долгого кэша → Lighthouse «эффективный период хранения
         // кеша». Матч строго одного сегмента: не задевает /assets и /_next
-        // (у них свои immutable-правила выше). Пути не хешированы → 30 дней.
+        // (у них свой immutable-кэш). Пути не хешированы → 30 дней.
         source:
           "/:file(.+\\.(?:ico|png|jpg|jpeg|gif|svg|webp|avif|woff|woff2|ttf|otf|xml|webmanifest))",
         headers: [
