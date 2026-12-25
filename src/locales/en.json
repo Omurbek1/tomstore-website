@@ -809,28 +809,7 @@
     "goToCart": "In cart",
     "options": "Options",
     "bonus": "+{sum} {count, plural, one {bonus} other {bonuses}} for this purchase",
-    "installment": "0% installments",
-    "months": "{count} mo",
-    "perMonth": "{sum} per month",
-    "total": "No markup. {sum} in total, arranged via {name}",
-    "partner": "Partner",
-    "installmentCta": "Apply for installments",
-    "offerCta": "Name your price",
-    "offerHint": "Tell us your price and phone number. A manager will say if it works",
-    "requestPrice": "Your price, KGS",
-    "requestPriceHint": "Now {sum}",
-    "requestPhone": "Phone",
-    "requestSend": "Send request",
-    "requestSending": "Sending…",
-    "requestDoneTitle": "Request sent",
-    "offerDone": "A manager will reply about your price.",
-    "installmentDone": "A manager will contact you to arrange the installments.",
-    "requestErrors": {
-      "price": "Enter a whole number below {sum}",
-      "phone": "Enter the full number: +996 and 9 more digits",
-      "tooMany": "Too many requests. Try again in a minute",
-      "failed": "Could not send. Try again or message us on WhatsApp"
-    }
+    "priceNote": "Price may change — please check with a manager"
   },
   "chat": {
     "title": "Assistant",

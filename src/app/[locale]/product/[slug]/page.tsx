@@ -146,7 +146,6 @@ export default async function ProductDetails({ params }: Props) {
         together={productPayload.recommendedProducts}
         warranty={config?.warrantyText ?? null}
         bonus={config?.bonus ?? null}
-        installments={config?.installments ?? []}
       />
     </main>
   );

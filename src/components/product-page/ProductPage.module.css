@@ -275,6 +275,7 @@ button.slide {
   font-size: 14px;
   font-weight: 700;
 }
+.priceNote,
 .branch {
   margin: 4px 0 0;
   color: var(--text-muted);
