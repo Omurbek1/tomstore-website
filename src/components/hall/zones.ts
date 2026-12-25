@@ -37,4 +37,6 @@ export const pickForHall = (products: Product[], kinds: readonly string[] | null
         !p.thumbnail.includes(NO_PHOTO) &&
         (!kinds || kinds.includes(p.specs?.kind ?? "")),
     )
+    // Снятые по кругу — первыми: их видно по-настоящему.
+    .sort((a, b) => Number(!!b.hasSpin) - Number(!!a.hasSpin))
     .slice(0, ZONE_SIZE);

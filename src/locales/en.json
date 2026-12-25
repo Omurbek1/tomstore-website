@@ -809,7 +809,9 @@
     "goToCart": "In cart",
     "options": "Options",
     "bonus": "+{sum} {count, plural, one {bonus} other {bonuses}} for this purchase",
-    "priceNote": "Price may change — please check with a manager"
+    "priceNote": "Price may change — please check with a manager",
+    "spin": "View in 3D",
+    "spinClose": "Back to photos"
   },
   "chat": {
     "title": "Assistant",
@@ -918,5 +920,11 @@
     "price": "Price",
     "homeTitle": "3D showroom",
     "homeText": "Walk through the store right in your browser"
+  },
+  "spin": {
+    "label": "Rotate the product: {title}",
+    "angle": "{angle}°",
+    "hint": "Drag to rotate",
+    "loading": "Loading 3D…"
   }
 }

@@ -32,6 +32,10 @@ interface Product {
   earnsBonus?: boolean;
   specs?: ProductSpecs;
   photos?: ProductPhoto[];
+  /** Товар снят по кругу — на странице товара его можно покрутить. */
+  hasSpin?: boolean;
+  /** Кадры съёмки по кругу, по порядку (только на странице товара). */
+  spinPhotos?: string[];
   /** Принтер ↔ расходники к нему. */
   compatibleProducts?: Product[];
   unit?: any;

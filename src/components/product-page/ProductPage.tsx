@@ -207,7 +207,7 @@ export default function ProductPage({
   return (
     <div className={styles.root}>
       <div className={styles.top}>
-        <Gallery key={photos[0]?.thumb ?? "none"} photos={photos.length ? photos : asPhotos([FALLBACK])} title={title} videoUrl={product.videoUrl} percent={percent} />
+        <Gallery key={photos[0]?.thumb ?? "none"} photos={photos.length ? photos : asPhotos([FALLBACK])} title={title} videoUrl={product.videoUrl} spin={product.spinPhotos} percent={percent} />
 
         <div className={styles.info}>
           <div className={styles.titleRow}>
