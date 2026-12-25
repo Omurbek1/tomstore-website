@@ -10,9 +10,8 @@ import { pageTitle } from "@lib/seoMetadata";
 import { ALL_REGIONS, MAJOR_CITIES } from "@data/geo";
 import { getNationalCategoryPage } from "@data/nationalSeo";
 import { getSafeStorefrontCatalog, mapStorefrontProduct } from "@utils/__api__/storefront";
-import BranchPriceText from "@component/branch/BranchPriceText";
-import { CatalogBranchPriceSync } from "@component/branch/BranchPriceSync";
-import { NatHero, BadgeRow, Badge, ProductGrid, SeoBox, FaqItem } from "./styles";
+import StoreProducts from "@component/branch/StoreProducts";
+import { NatHero, BadgeRow, Badge, SeoBox, FaqItem } from "./styles";
 
 export const revalidate = 3600;
 
@@ -54,9 +53,9 @@ export default async function PrinteryKyrgyzstanPage({ params }: Props) {
   const seoText = isEn ? page.seoTextEn : page.seoTextRu;
   const faqItems = isEn ? page.faqEn : page.faqRu;
 
-  const branchSyncParams = { q: page.apiQuery, pageSize: 12 };
+  const listParams = { q: page.apiQuery, pageSize: 12 };
 
-  const catalog = await getSafeStorefrontCatalog(branchSyncParams);
+  const catalog = await getSafeStorefrontCatalog(listParams);
   const products = (catalog?.items ?? []).map(mapStorefrontProduct);
 
   const faqSchema = {
@@ -96,31 +95,14 @@ export default async function PrinteryKyrgyzstanPage({ params }: Props) {
         </NatHero>
 
         {/* Products */}
-        {products.length > 0 && (
-          <Box mb="2.5rem">
-            <H2 fontSize="18px" mb="1rem">
-              {isEn ? "Printers Available Now" : "Принтеры в наличии"}
-            </H2>
-            <CatalogBranchPriceSync params={branchSyncParams} />
-            <ProductGrid>
-              {products.slice(0, 12).map((p: any) => (
-                <Link key={p.id} href={`/${locale}/product/${p.slug}`}>
-                  {p.imgUrl && <img src={p.imgUrl} alt={`${p.title} — купить в Кыргызстане`} loading="lazy" />}
-                  <div className="title">{p.title}</div>
-                  <div className="price"><BranchPriceText id={p.id} price={p.price} oldPrice={p.oldPrice} /></div>
-                </Link>
-              ))}
-            </ProductGrid>
-            <Box textAlign="center">
-              <Link
-                href={`/${locale}${page.catalogPath}`}
-                style={{ fontSize: 14, color: "#00897b", fontWeight: 600, textDecoration: "none" }}
-              >
-                {isEn ? "View all printers →" : "Смотреть все принтеры →"}
-              </Link>
-            </Box>
-          </Box>
-        )}
+        <StoreProducts
+          heading={isEn ? "Printers Available Now" : "Принтеры в наличии"}
+          params={listParams}
+          products={products}
+          limit={12}
+          altSuffix="— купить в Кыргызстане"
+          more={{ href: `/${locale}${page.catalogPath}`, label: isEn ? "View all printers →" : "Смотреть все принтеры →" }}
+        />
 
         {/* SEO text */}
         <SeoBox>

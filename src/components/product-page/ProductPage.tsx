@@ -23,6 +23,7 @@ import ProductShareButton from "@component/products/ProductShareButton";
 import { useBranch } from "@context/BranchContext";
 import { useCartItemById, useChangeCartAmount } from "@hook/useCart";
 import useCurrency from "@hook/useCurrency";
+import { useStoreContacts } from "@hook/useStoreContacts";
 import { useBranchStorefrontProduct } from "@hook/useStorefrontCatalog";
 import { useIsWishlisted, useToggleWishlist } from "@hook/useWishlist";
 import type Product from "@models/product.model";
@@ -78,15 +79,20 @@ export default function ProductPage({
   const tChat = useTranslations("chat");
   const tBranch = useTranslations("branch");
   const formatCurrency = useCurrency();
-  const { branchParam, branches, defaultBranch, activeBranch, locked } = useBranch();
+  const { whatsapp: storePhone } = useStoreContacts();
+  const { branchParam, branches, defaultBranch, activeBranch, locked, resolved, selectBranch } = useBranch();
 
   // Страница статическая, с ценами магазина по умолчанию. Выбран другой —
   // догружаем товар с ?branch= и подменяем цены.
   const branchQuery = useBranchStorefrontProduct(serverProduct.slug);
   const payload = branchParam && branchQuery.data && !branchQuery.isPlaceholderData ? branchQuery.data : null;
   const product = payload?.product ?? serverProduct;
-  const similar = payload?.relatedProducts ?? serverSimilar;
-  const together = payload?.recommendedProducts ?? serverTogether;
+  // Данные выбранного магазина ещё едут: покупать по чужим нельзя.
+  const waiting = !resolved || (!!branchParam && !payload && !branchQuery.isError);
+  const similar = payload?.relatedProducts ?? (waiting ? [] : serverSimilar);
+  const together = payload?.recommendedProducts ?? (waiting ? [] : serverTogether);
+  // В выбранном магазине товара нет — цена и остаток того, где он есть.
+  const away = !waiting && product.soldInBranch === false;
 
   // Страница пересоздаётся на каждый товар (key в page.tsx) — просмотр один.
   useEffect(() => {
@@ -98,7 +104,7 @@ export default function ProductPage({
   const allBranchPrices = serverProduct.branchPrices ?? [];
   const branchPrices =
     locked && activeBranch ? allBranchPrices.filter((row) => row.branchId === activeBranch.id) : allBranchPrices;
-  const shownBranchId = (payload ? branchParam : (defaultBranch?.id ?? serverProduct.priceBranchId)) ?? null;
+  const shownBranchId = (away ? product.priceBranchId : payload ? branchParam : (defaultBranch?.id ?? serverProduct.priceBranchId)) ?? null;
   const branchName =
     branches.find((b) => b.id === shownBranchId)?.name ??
     branchPrices.find((row) => row.branchId === shownBranchId)?.branchName;
@@ -150,9 +156,10 @@ export default function ProductPage({
     priceLabel: formatCurrency(price, 0),
     slug: product.slug,
     branchName: showBranch ? branchName : undefined,
+    phone: storePhone,
   });
 
-  const installmentUrl = buildInstallmentWhatsAppUrl({ title, priceLabel: formatCurrency(price, 0), slug: product.slug });
+  const installmentUrl = buildInstallmentWhatsAppUrl({ title, priceLabel: formatCurrency(price, 0), slug: product.slug, phone: storePhone });
 
   const variantAttributes = variant?.attributes?.length ? variant.attributes : undefined;
   const { specs, notes } = productContent(product.title, [...(variantAttributes ?? []), ...(product.attributes ?? [])]);
@@ -182,8 +189,15 @@ export default function ProductPage({
           ? t("inStock")
           : null;
 
+  const sellers = away && !locked ? branchPrices.filter((row) => branches.some((b) => b.id === row.branchId)) : [];
+
   const cartControl: ReactNode =
-    stock === "none" ? (
+    sellers.length > 0 ? (
+      <button type="button" className={styles.primary} onClick={() => selectBranch(sellers[0].branchId)}>
+        <IconMapPin size={22} stroke={1.8} aria-hidden />
+        {tBranch("buyIn", { store: sellers[0].branchName })}
+      </button>
+    ) : stock === "none" || away ? (
       <button type="button" className={styles.primary} onClick={() => openChat(tChat("about", { title }))}>
         <IconSparkles size={20} aria-hidden />
         {t("ask")}
@@ -196,12 +210,12 @@ export default function ProductPage({
         <Link href={"/cart" as never}>
           {t("goToCart")}: <span aria-live="polite">{qty}</span>
         </Link>
-        <button type="button" aria-label={card("plus")} disabled={!canAdd} onClick={() => setQty(qty + 1)}>
+        <button type="button" aria-label={card("plus")} disabled={!canAdd || waiting} onClick={() => setQty(qty + 1)}>
           <IconPlus size={20} />
         </button>
       </div>
     ) : (
-      <button type="button" className={styles.primary} onClick={() => setQty(1)}>
+      <button type="button" className={styles.primary} disabled={waiting} onClick={() => setQty(1)}>
         <IconShoppingBagPlus size={22} stroke={1.8} aria-hidden />
         {card("addToCart")}
       </button>
@@ -231,7 +245,8 @@ export default function ProductPage({
             </button>
           </div>
 
-          {stockText && <p className={stock === "none" ? `${styles.stock} ${styles.stockNone}` : styles.stock}>{stockText}</p>}
+          {away && activeBranch && <p className={`${styles.stock} ${styles.stockNone}`}>{tBranch("notInStore", { store: activeBranch.name })}</p>}
+          {stockText && !away && <p className={stock === "none" ? `${styles.stock} ${styles.stockNone}` : styles.stock}>{stockText}</p>}
 
           <p className={styles.price}>
             <b>{formatCurrency(price, 0)}</b>
@@ -272,7 +287,7 @@ export default function ProductPage({
               <IconMapPin size={24} stroke={1.7} aria-hidden />
               <span>
                 <b>{t("pickup")}</b>
-                {t("pickupText")}
+                {branchParam ? (activeBranch?.address || tBranch("pickupText")) : t("pickupText")}
               </span>
             </li>
             <li>
@@ -304,7 +319,7 @@ export default function ProductPage({
               </li>
             )}
           </ul>
-          {branchPrices.length > 1 && <BranchPricesList branchPrices={branchPrices} variantId={variant?.id} />}
+          {(branchPrices.length > 1 || away) && <BranchPricesList branchPrices={branchPrices} variantId={variant?.id} />}
         </div>
       </div>
 

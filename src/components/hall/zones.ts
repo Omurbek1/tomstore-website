@@ -27,6 +27,12 @@ export const zoneParams = (params: StorefrontCatalogParams): StorefrontCatalogPa
   sort: "popular",
 });
 
+/** products — товары отделов в порядке HALL_ZONES. */
+export const buildZones = (products: Product[][]): HallZone[] =>
+  HALL_ZONES.map(({ key, model, href, kinds }, i) => ({ key, model, href, products: pickForHall(products[i], kinds) })).filter(
+    (zone, i) => zone.products.length > 0 || HALL_ZONES[i].always,
+  );
+
 /** В зал — только то, что можно купить, и с фото. Прежний бэкенд не знает kind — сверяем сами. */
 export const pickForHall = (products: Product[], kinds: readonly string[] | null): Product[] =>
   products

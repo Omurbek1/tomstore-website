@@ -24,8 +24,6 @@ export const getCatalogFirstPage = async (base: StorefrontCatalogParams): Promis
   };
 };
 
-const MAX_CHIPS = 14;
-
 /** Адрес меню, который показывает ровно эту категорию CRM (/catalog/laptops). */
 export const menuPath = (slug: string) =>
   Object.keys(CATALOG_TARGETS).find((path) => {
@@ -34,8 +32,9 @@ export const menuPath = (slug: string) =>
   }) ?? `/catalog/${slug}`;
 
 /**
- * Чипы подразделов: у раздела меню — его подборки, иначе категории CRM. Пустые,
- * повторяющие весь раздел и бренды (они есть в фильтре) не показываем.
+ * Чипы подразделов: у раздела меню — его подборки, иначе категории CRM; бренды
+ * не берём, они есть в фильтре. Отдаём все с числом товаров основного магазина:
+ * пустые прячет CatalogView, потому что в другом магазине пусты другие.
  */
 export const getCatalogChips = async (path: string, t: (key: string) => string): Promise<CatalogChip[]> => {
   const section = navigations.find((nav) => path === nav.href || path.startsWith(`${nav.href}/`));
@@ -48,18 +47,26 @@ export const getCatalogChips = async (path: string, t: (key: string) => string):
     const counts = await getNavCounts([section.href, ...unique.map((link) => link.href)]);
     const total = counts[section.href] ?? 0;
     return unique
-      .filter(({ href }) => href !== section.href && (href === path || ((counts[href] ?? 0) > 0 && counts[href] !== total)))
-      .slice(0, MAX_CHIPS)
-      .map(({ href, titleKey }) => ({ href, label: t(titleKey), count: counts[href] ?? 0, active: href === path }));
+      .filter(({ href }) => href !== section.href)
+      .map(({ href, titleKey }) => ({
+        href,
+        label: t(titleKey),
+        count: counts[href] ?? 0,
+        active: href === path,
+        section: section.href,
+        sectionCount: total,
+      }));
   }
 
   const categories = await getCategories().catch((): Category[] => []);
-  return categories
-    .filter((category) => (category.totalProducts ?? 0) > 0)
-    .sort((a, b) => (b.totalProducts ?? 0) - (a.totalProducts ?? 0))
-    .slice(0, MAX_CHIPS)
-    .map((category) => {
-      const href = menuPath(category.slug);
-      return { href, label: category.name, count: category.totalProducts ?? 0, active: href === path || path === `/catalog/${category.slug}` };
-    });
+  return categories.map((category) => {
+    const href = menuPath(category.slug);
+    return {
+      href,
+      label: category.name,
+      count: category.totalProducts ?? 0,
+      active: href === path || path === `/catalog/${category.slug}`,
+      category: category.slug,
+    };
+  });
 };

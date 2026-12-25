@@ -16,7 +16,7 @@ import { H1, H2, H3, SemiSpan } from "@component/Typography";
 import { useCartItemByIdOrSlug, useChangeCartAmount } from "@hook/useCart";
 import useCurrency from "@hook/useCurrency";
 import { buildProductWhatsAppOrderUrl } from "@utils/whatsappOrder";
-import { useStoreWhatsAppPhone } from "@hook/useStoreWhatsAppPhone";
+import { useStoreContacts } from "@hook/useStoreContacts";
 import Product, { ProductVariant } from "@models/product.model";
 import ProductShareButton from "./ProductShareButton";
 import ProductVariantSelector from "./ProductVariantSelector";
@@ -240,7 +240,7 @@ export default function ProductIntro({
   const cartItem = useCartItemByIdOrSlug(cartId, routerId);
   const shareSlug = slug || routerId;
   const shareText = `${displayTitle}. ${formatCurrency(displayPrice)}`;
-  const whatsappPhone = useStoreWhatsAppPhone();
+  const { whatsapp: whatsappPhone } = useStoreContacts();
   const whatsappOrderHref = buildProductWhatsAppOrderUrl({
     title: displayTitle,
     qty: cartItem?.qty || 1,

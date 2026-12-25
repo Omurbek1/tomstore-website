@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { IconX } from "@tabler/icons-react";
 import { Link } from "@i18n/navigation";
 import NextImage from "@component/NextImage";
-import { useBranchPrice } from "@context/BranchContext";
 import useCurrency from "@hook/useCurrency";
 import { useSpecs } from "@hook/useSpecs";
 import type Product from "@models/product.model";
@@ -16,7 +15,7 @@ const ROWS = ["cpu", "ram", "ssd", "gpu", "screen", "print", "color", "wifi", "c
 
 function Price({ product }: { product: Product }) {
   const formatCurrency = useCurrency();
-  return <b>{formatCurrency(useBranchPrice(product.id, product.price, product.oldPrice).price, 0)}</b>;
+  return <b>{formatCurrency(product.price, 0)}</b>;
 }
 
 /** Сравнение 2–3 товаров по данным CRM. Чего в карточке нет — прочерк. */

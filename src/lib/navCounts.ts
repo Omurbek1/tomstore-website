@@ -8,9 +8,10 @@ const BACKEND_URL = (
 ).replace(/\/+$/, "");
 
 /** Сколько товаров по адресу меню. null — бэкенд не ответил. Кэш — час. */
-const countTarget = async (target: CatalogTarget): Promise<number | null> => {
+const countTarget = async (target: CatalogTarget, branch?: string): Promise<number | null> => {
   const query = new URLSearchParams({ pageSize: "1" });
   for (const [key, value] of Object.entries(target)) query.set(key, String(value));
+  if (branch) query.set("branch", branch);
   try {
     const res = await fetch(`${BACKEND_URL}/storefront/catalog?${query}`, {
       headers: getStorefrontProxyHeaders(),
@@ -22,15 +23,16 @@ const countTarget = async (target: CatalogTarget): Promise<number | null> => {
   }
 };
 
-/** Счётчики для меню и плиток. Неизвестные (сбой) не попадают в ответ. */
+/** Счётчики для меню и плиток, branch — id магазина. Неизвестные (сбой) не попадают в ответ. */
 export const getNavCounts = async (
   paths: string[] = Object.keys(CATALOG_TARGETS),
+  branch?: string,
 ): Promise<Record<string, number>> => {
   const queue = paths.filter((path) => CATALOG_TARGETS[path]);
   const counts: Record<string, number> = {};
   const worker = async () => {
     for (let path = queue.shift(); path; path = queue.shift()) {
-      const count = await countTarget(CATALOG_TARGETS[path]);
+      const count = await countTarget(CATALOG_TARGETS[path], branch);
       if (count !== null) counts[path] = count;
     }
   };

@@ -1,14 +1,17 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useBranch } from "@context/BranchContext";
 
-/** Счётчики разделов меню. Пока не загрузились — null (показываем всё). */
-export const useNavCounts = () => {
+/** Счётчики разделов выбранного магазина. Пока не загрузились — null (показываем всё). */
+export const useNavCounts = (enabled = true) => {
+  const { branchParam } = useBranch();
   const { data } = useQuery<Record<string, number>>({
-    queryKey: ["nav-counts"],
+    queryKey: ["nav-counts", branchParam ?? ""],
+    enabled,
     staleTime: 30 * 60_000,
     queryFn: async () => {
-      const res = await fetch("/api/nav-counts");
+      const res = await fetch(branchParam ? `/api/nav-counts/${branchParam}` : "/api/nav-counts");
       if (!res.ok) throw new Error(`nav-counts ${res.status}`);
       return res.json();
     },

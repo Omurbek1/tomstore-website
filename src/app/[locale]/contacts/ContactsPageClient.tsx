@@ -8,6 +8,7 @@ import { H1, H2, H3, Paragraph } from "@component/Typography";
 import Breadcrumbs from "@component/seo/Breadcrumbs";
 import styled from "styled-components";
 
+import { useStoreContacts } from "@hook/useStoreContacts";
 import { SITE_URL } from "@lib/siteUrl";
 
 // ── Styled Components ────────────────────────────────────────────────────
@@ -243,6 +244,7 @@ function ContactSchema({ locale }: { locale: string }) {
 // ── Page ──────────────────────────────────────────────────────────────────
 
 export default function ContactsPageClient({ locale }: { locale: string }) {
+  const store = useStoreContacts();
 
   const isEn = locale === "en";
   const isKy = locale === "ky";
@@ -272,21 +274,25 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
 
   const faqTitle = isEn ? "Frequently Asked Questions" : isKy ? "Көп берилүүчү суроолор" : "Часто задаваемые вопросы";
 
+  const address = store.name
+    ? [store.name, store.address].filter(Boolean).join(", ")
+    : isEn ? "Kalyk Akiev 66, Vesna Mall, 3rd floor, C47, Bishkek" : isKy ? "Калык Акиев 66, Весна СБ, 3-кабат, С47, Бишкек" : "Калык Акиев 66, ТЦ Весна, 3-й этаж, С47, Бишкек";
+
   const contacts = isEn
     ? [
         {
           icon: "📞",
           color: "linear-gradient(135deg, #2563eb, #1d4ed8)",
           label: "Phone",
-          value: "0508 724 365",
-          href: "tel:+996508724365",
+          value: store.phoneLabel,
+          href: `tel:${store.phone}`,
         },
         {
           icon: "💬",
           color: "linear-gradient(135deg, #25d366, #128c7e)",
           label: "WhatsApp",
           value: "Write to us",
-          href: "https://api.whatsapp.com/send?phone=996508724365",
+          href: `https://api.whatsapp.com/send?phone=${store.whatsapp}`,
           target: "_blank",
         },
         {
@@ -311,15 +317,15 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
           icon: "📞",
           color: "linear-gradient(135deg, #2563eb, #1d4ed8)",
           label: "Телефон",
-          value: "0508 724 365",
-          href: "tel:+996508724365",
+          value: store.phoneLabel,
+          href: `tel:${store.phone}`,
         },
         {
           icon: "💬",
           color: "linear-gradient(135deg, #25d366, #128c7e)",
           label: "WhatsApp",
           value: "Жазыңыз",
-          href: "https://api.whatsapp.com/send?phone=996508724365",
+          href: `https://api.whatsapp.com/send?phone=${store.whatsapp}`,
           target: "_blank",
         },
         {
@@ -343,15 +349,15 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
           icon: "📞",
           color: "linear-gradient(135deg, #2563eb, #1d4ed8)",
           label: "Телефон",
-          value: "0508 724 365",
-          href: "tel:+996508724365",
+          value: store.phoneLabel,
+          href: `tel:${store.phone}`,
         },
         {
           icon: "💬",
           color: "linear-gradient(135deg, #25d366, #128c7e)",
           label: "WhatsApp",
           value: "Написать нам",
-          href: "https://api.whatsapp.com/send?phone=996508724365",
+          href: `https://api.whatsapp.com/send?phone=${store.whatsapp}`,
           target: "_blank",
         },
         {
@@ -385,7 +391,7 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
         },
         {
           q: "Can I visit the store to get advice?",
-          a: "Yes! Our consultants are happy to help you in person at Kalyk Akiev 66, Vesna Mall, 3rd floor, C47, Bishkek.",
+          a: `Yes! Our consultants are happy to help you in person: ${address}.`,
         },
         {
           q: "Do you offer corporate or bulk purchasing support?",
@@ -400,7 +406,7 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
         },
         {
           q: "Дүкөнгө барып кеңеш ала аламбы?",
-          a: "Ооба! Биздин кеңешчилер Калык Акиев 66, Весна СБ, 3-кабат, С47, Бишкекте сизге жардам берүүгө даяр.",
+          a: `Ооба! Биздин кеңешчилер сизге жардам берүүгө даяр: ${address}.`,
         },
         {
           q: "Корпоративдик же чоң жуп сатып алуу боюнча жардам бересизби?",
@@ -414,7 +420,7 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
         },
         {
           q: "Можно ли приехать в магазин и получить консультацию?",
-          a: "Конечно! Наши консультанты с радостью помогут вам лично: Калык Акиев 66, ТЦ Весна, 3-й этаж, С47, Бишкек.",
+          a: `Конечно! Наши консультанты с радостью помогут вам лично: ${address}.`,
         },
         {
           q: "Есть ли поддержка корпоративных и оптовых заказов?",
@@ -459,16 +465,16 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
 
         {/* Working Hours */}
         <Box mb="2.5rem">
-          <SectionTitle>{hoursTitle}</SectionTitle>
+          <SectionTitle>{store.name ? (isEn ? "Store Address" : isKy ? "Дүкөндүн дареги" : "Адрес магазина") : hoursTitle}</SectionTitle>
           <HoursTable>
-            <thead>
+            {!store.name && <thead>
               <tr>
                 <th>{isEn ? "Day" : isKy ? "Күн" : "День"}</th>
                 <th>{isEn ? "Hours" : isKy ? "Убакыт" : "Время"}</th>
               </tr>
-            </thead>
+            </thead>}
             <tbody>
-              {hours.map((h) => (
+              {!store.name && hours.map((h) => (
                 <tr key={h.day}>
                   <td>{h.day}</td>
                   <td>{h.time}</td>
@@ -481,24 +487,20 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
                   </strong>
                 </td>
                 <td>
-                  {isEn
-                    ? "Kalyk Akiev 66, Vesna Mall, 3rd floor, C47, Bishkek"
-                    : isKy
-                    ? "Калык Акиев 66, Весна СБ, 3-кабат, С47, Бишкек"
-                    : "Калык Акиев 66, ТЦ Весна, 3-й этаж, С47, Бишкек"}
+                  {address}
                 </td>
               </tr>
             </tbody>
           </HoursTable>
         </Box>
 
-        {/* Map */}
-        <Box mb="2.5rem">
+        {/* Часы и карта — основного магазина: по другим в CRM их нет. */}
+        {!store.name && <Box mb="2.5rem">
           <SectionTitle>{mapTitle}</SectionTitle>
           <MapWrapper>
             <LazyMap title={mapTitle} />
           </MapWrapper>
-        </Box>
+        </Box>}
 
         {/* FAQ */}
         <Box mb="2.5rem">

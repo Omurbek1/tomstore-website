@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { IconHeart, IconHeartFilled, IconMinus, IconPlus, IconShoppingBagPlus, IconSparkles } from "@tabler/icons-react";
 import { Link } from "@i18n/navigation";
 import NextImage from "@component/NextImage";
-import { useBranch, useBranchPrice } from "@context/BranchContext";
+import { useBranch } from "@context/BranchContext";
 import { useCartItemById, useChangeCartAmount } from "@hook/useCart";
 import { useIsWishlisted, useToggleWishlist } from "@hook/useWishlist";
 import useCurrency from "@hook/useCurrency";
@@ -17,7 +17,7 @@ const FALLBACK = "/assets/images/products/no-photo.webp";
 const LOW_STOCK = 5;
 
 export type CardProduct = Pick<Product, "id" | "slug" | "title" | "price" | "thumbnail"> &
-  Partial<Pick<Product, "oldPrice" | "quantity" | "availabilityLabel" | "specs">>;
+  Partial<Pick<Product, "oldPrice" | "quantity" | "availabilityLabel" | "specs" | "soldInBranch">>;
 
 type Props = {
   product: CardProduct;
@@ -42,9 +42,10 @@ export default function ProductCard({ product, priority = false, sizes }: Props)
   const { id, slug, title, thumbnail } = product;
   const t = useTranslations("card");
   const tChat = useTranslations("chat");
+  const tBranch = useTranslations("branch");
   const formatCurrency = useCurrency();
   const { activeBranch } = useBranch();
-  const { price, oldPrice } = useBranchPrice(id, product.price, product.oldPrice);
+  const { price, oldPrice } = product;
   const cartItem = useCartItemById(id);
   const changeCartAmount = useChangeCartAmount();
   const toggleWishlist = useToggleWishlist();
@@ -53,6 +54,8 @@ export default function ProductCard({ product, priority = false, sizes }: Props)
   const hasOld = !!oldPrice && oldPrice > price;
   const percent = hasOld ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
   const stock = getStockState(product);
+  // Избранное хранит и товары других магазинов: здесь их не купить.
+  const away = product.soldInBranch === false;
   const { summary } = useSpecs();
   const specLine = summary(product.specs);
   const qty = cartItem?.qty ?? 0;
@@ -70,8 +73,9 @@ export default function ProductCard({ product, priority = false, sizes }: Props)
       branchId: activeBranch?.id ?? null,
     });
 
-  const stockText =
-    stock === "left"
+  const stockText = away
+    ? tBranch("notHere")
+    : stock === "left"
       ? t("left", { count: product.quantity as number })
       : stock === "last" || stock === "order" || stock === "none"
         ? t(stock)
@@ -114,10 +118,14 @@ export default function ProductCard({ product, priority = false, sizes }: Props)
 
       {specLine && <p className={styles.specs}>{specLine}</p>}
 
-      <p className={stock === "none" ? `${styles.stock} ${styles.stockNone}` : styles.stock}>{stockText}</p>
+      <p className={away || stock === "none" ? `${styles.stock} ${styles.stockNone}` : styles.stock}>{stockText}</p>
 
       <div className={styles.actions}>
-        {stock === "none" ? (
+        {away ? (
+          <Link href={`/product/${slug}` as never} className={styles.askButton} aria-label={`${tBranch("whereToBuy")}: ${title}`}>
+            {tBranch("whereToBuy")}
+          </Link>
+        ) : stock === "none" ? (
           <button type="button" className={styles.askButton} onClick={() => openChat(tChat("similar", { title }))} aria-label={`${t("ask")}: ${title}`}>
             <IconSparkles size={18} aria-hidden />
             {t("ask")}

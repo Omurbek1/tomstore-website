@@ -12,10 +12,11 @@ import FlexBox from "@component/FlexBox";
 import { Button, IconButton } from "@component/buttons";
 import Typography, { H5, Paragraph, Tiny } from "@component/Typography";
 import { IconX } from "@tabler/icons-react";
-import { useCartItems, useCartTotal, useChangeCartAmount } from "@hook/useCart";
+import CartMissing from "@component/branch/CartMissing";
+import { useCartTotal, useChangeCartAmount, useStoreCart } from "@hook/useCart";
 import useCurrency from "@hook/useCurrency";
 import { buildCartWhatsAppOrderUrl } from "@utils/whatsappOrder";
-import { useStoreWhatsAppPhone } from "@hook/useStoreWhatsAppPhone";
+import { useStoreContacts } from "@hook/useStoreContacts";
 import { useBranch } from "@context/BranchContext";
 // STYLED COMPONENT
 import { StyledMiniCart } from "./styles";
@@ -25,7 +26,7 @@ type MiniCartProps = { toggleSidenav?: () => void };
 // ==============================================================
 
 export default function MiniCart({ toggleSidenav = () => {} }: MiniCartProps) {
-  const cart = useCartItems();
+  const { cart, items } = useStoreCart();
   const cartTotal = useCartTotal();
   const changeCartAmount = useChangeCartAmount();
   const formatCurrency = useCurrency();
@@ -33,9 +34,9 @@ export default function MiniCart({ toggleSidenav = () => {} }: MiniCartProps) {
   const tBranch = useTranslations("branch");
   const { activeBranch, branches } = useBranch();
   const branchName = branches.length > 1 ? activeBranch?.name : undefined;
-  const whatsappPhone = useStoreWhatsAppPhone();
+  const { whatsapp: whatsappPhone } = useStoreContacts();
   const whatsappOrderHref = buildCartWhatsAppOrderUrl({
-    items: cart,
+    items,
     totalLabel: formatCurrency(cartTotal),
     branchName,
     phone: whatsappPhone,
@@ -80,7 +81,13 @@ export default function MiniCart({ toggleSidenav = () => {} }: MiniCartProps) {
           </FlexBox>
         )}
 
-        {cart.map((item) => (
+        {cart.length > items.length && (
+          <div style={{ padding: "16px 16px 0" }}>
+            <CartMissing />
+          </div>
+        )}
+
+        {items.map((item) => (
           <Fragment key={item.id}>
             <div className="cart-item">
               <FlexBox alignItems="center" flexDirection="column">
@@ -154,7 +161,7 @@ export default function MiniCart({ toggleSidenav = () => {} }: MiniCartProps) {
         ))}
       </div>
 
-      {cart.length > 0 && (
+      {items.length > 0 && (
         <div className="actions">
           {branchName ? (
             <Typography fontSize="13px" color="text.muted" mb="0.75rem">

@@ -8,7 +8,7 @@ import styled, { useTheme } from "styled-components";
 import { IconEye, IconHeart, IconHeartFilled, IconPlus, IconMinus } from "@tabler/icons-react";
 
 import { useCartItemById, useChangeCartAmount } from "@hook/useCart";
-import { useBranch, useBranchPrice } from "@context/BranchContext";
+import { useBranch } from "@context/BranchContext";
 import { useIsWishlisted, useToggleWishlist } from "@hook/useWishlist";
 
 import Box from "@component/Box";
@@ -167,10 +167,10 @@ interface ProductGridCardProps extends CardProps {
 export default function ProductGridCard({
   id,
   off,
-  oldPrice: baseOldPrice,
+  oldPrice,
   slug,
   title,
-  price: basePrice,
+  price,
   imgUrl,
   images,
   rating = 0,
@@ -189,9 +189,7 @@ export default function ProductGridCard({
   const [open, setOpen] = useState(false);
   const cartItem = useCartItemById(id);
   const productHref = `/${locale}/product/${slug}`;
-  // Цена выбранного магазина (если он не основной и цены уже пришли).
   const { activeBranch } = useBranch();
-  const { price, oldPrice } = useBranchPrice(id, basePrice, baseOldPrice);
   // `price` — уже цена продажи (со скидкой), повторно скидку НЕ вычитаем.
   const hasOldPrice = !!oldPrice && oldPrice > price;
   const discountPercent = hasOldPrice

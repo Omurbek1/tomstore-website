@@ -28,6 +28,19 @@
   color: var(--text-muted);
   font-size: 14px;
 }
+/* Имя магазина длинное: на телефоне — своей строкой, целиком. */
+.head .store {
+  display: flex;
+  flex-basis: 100%;
+  min-height: 44px;
+}
+.head .store button {
+  max-width: 100%;
+  margin-left: 0;
+}
+.head .store span {
+  color: inherit;
+}
 .chips {
   display: flex;
   gap: 8px;
@@ -441,6 +454,10 @@
 @media (min-width: 1025px) {
   .head h1 {
     font-size: 34px;
+  }
+  .head .store {
+    flex-basis: auto;
+    margin-left: auto;
   }
   .chips {
     flex-wrap: wrap;

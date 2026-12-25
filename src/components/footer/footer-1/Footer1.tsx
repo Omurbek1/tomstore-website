@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { IconBrandInstagram, IconBrandWhatsapp, IconPhone } from "@tabler/icons-react";
 import IntentLink from "@component/IntentLink";
 import { TOMSTORE_CONTACTS } from "@data/contacts";
+import { useStoreContacts } from "@hook/useStoreContacts";
 import styles from "./Footer1.module.css";
 
 const CATALOG = ["laptops", "printers", "supplies", "accessories", "components"] as const;
@@ -22,6 +23,7 @@ export default function Footer1() {
   const t = useTranslations("footer");
   const h = useTranslations("siteHeader");
   const home = useTranslations("homePage");
+  const store = useStoreContacts();
 
   return (
     <footer className={styles.footer}>
@@ -54,13 +56,13 @@ export default function Footer1() {
         </nav>
         <div className={styles.contacts}>
           <h2>{h("contacts")}</h2>
-          <p>{h("address")}</p>
-          <p>{home("hours")}</p>
-          <a href={`tel:${TOMSTORE_CONTACTS.phone}`}>
+          <p>{store.name ? [store.name, store.address].filter(Boolean).join(", ") : h("address")}</p>
+          {!store.name && <p>{home("hours")}</p>}
+          <a href={`tel:${store.phone}`}>
             <IconPhone size={18} aria-hidden />
-            {TOMSTORE_CONTACTS.phoneLabel}
+            {store.phoneLabel}
           </a>
-          <a href={`https://wa.me/${TOMSTORE_CONTACTS.whatsapp}`} target="_blank" rel="noreferrer">
+          <a href={`https://wa.me/${store.whatsapp}`} target="_blank" rel="noreferrer">
             <IconBrandWhatsapp size={18} aria-hidden />
             WhatsApp
           </a>

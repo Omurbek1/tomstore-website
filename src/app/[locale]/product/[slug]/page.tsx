@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type Category from "@models/category.model";
 import {
+  ALL_STORES,
   getCategories,
   getProductBySlug,
   getSafeProductBySlug,
@@ -117,7 +118,7 @@ export default async function ProductDetails({ params }: Props) {
   const [productPayload, config, categories] = await Promise.all([
     getSafeProductBySlug(slug),
     getStorefrontConfig().catch(() => null),
-    getCategories().catch((): Category[] => []),
+    getCategories(ALL_STORES).catch((): Category[] => []),
   ]);
 
   if (!productPayload) {

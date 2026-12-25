@@ -1,7 +1,21 @@
+import { useMemo } from "react";
 import { useCartStore } from "../store/cart.store";
 
 export function useCartItems() {
   return useCartStore((state) => state.cart);
+}
+
+/** Корзина для заказа: items — есть в выбранном магазине, missing — нет. */
+export function useStoreCart() {
+  const cart = useCartItems();
+  return useMemo(
+    () => ({
+      cart,
+      items: cart.filter((item) => !item.missing),
+      missing: cart.filter((item) => item.missing),
+    }),
+    [cart],
+  );
 }
 
 export function useCartCount() {
@@ -10,7 +24,7 @@ export function useCartCount() {
 
 export function useCartTotal() {
   return useCartStore((state) =>
-    state.cart.reduce((total, item) => total + item.price * item.qty, 0),
+    state.cart.reduce((total, item) => total + (item.missing ? 0 : item.price * item.qty), 0),
   );
 }
 

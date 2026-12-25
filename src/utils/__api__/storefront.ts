@@ -60,6 +60,8 @@ export type StorefrontBranch = {
   name: string;
   address?: string | null;
   phone?: string | null;
+  /** WhatsApp магазина, только цифры; null — своего номера нет. */
+  whatsappPhone?: string | null;
   isDefault?: boolean;
 };
 
@@ -76,6 +78,8 @@ export type StorefrontBranchPrice = {
 export type StorefrontPriceRange = { low: number; high: number };
 
 type StorefrontProductDetails = StorefrontProductCard & {
+  /** false — в выбранном магазине товара нет (прежний бэкенд не отдаёт). */
+  soldInBranch?: boolean;
   fullDescription?: string;
   attributes?: Array<{ name: string; value: string }>;
   variants?: StorefrontProductVariant[];
@@ -343,7 +347,10 @@ export const storefrontQueryKeys = {
       : ([...storefrontQueryKeys.all, "home"] as const),
   branches: () => [...storefrontQueryKeys.all, "branches"] as const,
   config: () => [...storefrontQueryKeys.all, "config"] as const,
-  categories: () => [...storefrontQueryKeys.all, "categories"] as const,
+  categories: (branch?: string) =>
+    branch
+      ? ([...storefrontQueryKeys.all, "categories", { branch }] as const)
+      : ([...storefrontQueryKeys.all, "categories"] as const),
   catalog: (params: Record<string, string | number | undefined> = {}) =>
     [...storefrontQueryKeys.all, "catalog", normalizeQueryParams(params)] as const,
   product: (slug: string, branch?: string) =>
@@ -515,6 +522,7 @@ const mapStorefrontProductDetails = (
   fullDescription: realText(product.fullDescription),
   attributes: product.attributes || [],
   variants: mapStorefrontProductVariants(product),
+  soldInBranch: product.soldInBranch !== false,
   videoUrl: product.videoUrl || null,
   photos: product.photos?.length ? product.photos : undefined,
   spinPhotos: product.spinPhotos?.length ? product.spinPhotos : undefined,
@@ -646,20 +654,6 @@ export const storefrontHomeQueryOptions = (branch?: string) =>
       storefrontFetch<StorefrontHomeResponse>(withBranch("/storefront/home", branch)),
   });
 
-/** Все товары главной одним списком (для подмены цен филиала). */
-export const collectStorefrontHomeProducts = (
-  home: StorefrontHomeResponse | undefined,
-): Product[] =>
-  home
-    ? [
-        ...(home.popularProducts || []),
-        ...(home.recommendedProducts || []),
-        ...(home.hitProducts || []),
-        ...(home.saleProducts || []),
-        ...(home.newProducts || []),
-      ].map(mapStorefrontProduct)
-    : [];
-
 const BRANCHES_STALE_TIME_MS = 10 * 60 * 1000;
 
 // Пока бэкенд не отдаёт филиалы (старый деплой / 404) — пустой список:
@@ -676,9 +670,11 @@ export const storefrontBranchesQueryOptions = () =>
           .filter((row) => row && row.id && row.name)
           .map((row) => ({
             id: String(row.id),
+            code: row.code || null,
             name: String(row.name),
             address: row.address || null,
             phone: row.phone || null,
+            whatsappPhone: row.whatsappPhone || null,
             isDefault: Boolean(row.isDefault),
           }));
       } catch {
@@ -846,13 +842,16 @@ export const storefrontProductPageQueryOptions = (
     },
   });
 
-export const storefrontCategoriesQueryOptions = () =>
+/** Товары всех магазинов сразу: карта сайта, адреса категорий. */
+export const ALL_STORES = "all";
+
+export const storefrontCategoriesQueryOptions = (branch?: string) =>
   queryOptions({
-    queryKey: storefrontQueryKeys.categories(),
+    queryKey: storefrontQueryKeys.categories(branch),
     staleTime: CATEGORY_STALE_TIME_MS,
     gcTime: STOREFRONT_CATEGORY_GC_TIME_MS,
     queryFn: () =>
-      storefrontFetch<StorefrontCategory[]>("/storefront/categories").then(
+      storefrontFetch<StorefrontCategory[]>(withBranch("/storefront/categories", branch)).then(
         (categories) => categories.map(mapStorefrontCategory),
       ),
   });
@@ -882,7 +881,7 @@ const SLUGS_CONCURRENCY = 6;
 
 const fetchSlugPage = (page: number) =>
   storefrontFetch<StorefrontCatalogResponse>(
-    buildCatalogPath({ pageSize: SLUGS_PAGE_SIZE, page }),
+    buildCatalogPath({ pageSize: SLUGS_PAGE_SIZE, page, branch: ALL_STORES }),
   );
 
 const fetchAllProductSlugs = async (): Promise<{ slug: string }[]> => {
@@ -1077,8 +1076,8 @@ export const getSafeProducts = async (
   }
 };
 
-export const getCategories = async () => {
-  return getServerQueryClient().fetchQuery(storefrontCategoriesQueryOptions());
+export const getCategories = async (branch?: string) => {
+  return getServerQueryClient().fetchQuery(storefrontCategoriesQueryOptions(branch));
 };
 
 export const getBrands = async () => {

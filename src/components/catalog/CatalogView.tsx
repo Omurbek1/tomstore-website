@@ -2,15 +2,18 @@
 
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { IconAdjustmentsHorizontal, IconBrandWhatsapp, IconSparkles, IconX } from "@tabler/icons-react";
 import IntentLink from "@component/IntentLink";
+import BranchPicker from "@component/branch/BranchPicker";
 import ProductCard from "@component/product-card";
 import { useBranch } from "@context/BranchContext";
-import { TOMSTORE_CONTACTS } from "@data/contacts";
+import { useNavCounts } from "@hook/useNavCounts";
+import { useStoreContacts } from "@hook/useStoreContacts";
 import { useSpecs } from "@hook/useSpecs";
 import { openChat } from "@utils/openChat";
 import {
+  storefrontCategoriesQueryOptions,
   storefrontInfiniteCatalogQueryOptions,
   type StorefrontCatalogParams,
   type StorefrontInfinitePage,
@@ -26,7 +29,42 @@ import {
 } from "./useCatalogFilters";
 import styles from "./Catalog.module.css";
 
-export type CatalogChip = { href: string; label: string; count: number; active?: boolean };
+export type CatalogChip = {
+  href: string;
+  label: string;
+  /** Товаров в основном магазине; в другом считаем заново. */
+  count: number;
+  active?: boolean;
+  /** Чип-категория CRM: её слаг. */
+  category?: string;
+  /** Чип-подборка: раздел меню и сколько в нём товаров. */
+  section?: string;
+  sectionCount?: number;
+};
+
+const MAX_CHIPS = 14;
+
+/** Чипы выбранного магазина: без пустых и без повторяющих весь раздел. */
+function useStoreChips(chips: CatalogChip[]): CatalogChip[] {
+  const { branchParam } = useBranch();
+  const counts = useNavCounts(!!branchParam && chips.length > 0);
+  const byCategory = chips.some((chip) => chip.category);
+  const { data: categories } = useQuery({
+    ...storefrontCategoriesQueryOptions(branchParam),
+    enabled: !!branchParam && byCategory,
+  });
+  const own = !branchParam
+    ? chips
+    : chips.map((chip) => ({
+        ...chip,
+        count: chip.category
+          ? (categories?.find((c) => c.slug === chip.category)?.totalProducts ?? 0)
+          : (counts?.[chip.href] ?? 0),
+        sectionCount: chip.section ? counts?.[chip.section] : undefined,
+      }));
+  const shown = own.filter((chip) => (chip.active && !chip.category) || (chip.count > 0 && chip.count !== chip.sectionCount));
+  return (byCategory ? shown.sort((a, b) => b.count - a.count) : shown).slice(0, MAX_CHIPS);
+}
 
 type Props = {
   title: string;
@@ -47,6 +85,8 @@ export default function CatalogView({ title, base, initialPage, chips = [] }: Pr
   const { branchParam, resolved } = useBranch();
   const { filters, sort, update, reset } = useCatalogFilters();
   const sheet = useRef<HTMLDialogElement>(null);
+  const storeChips = useStoreChips(chips);
+  const store = useStoreContacts();
 
   const untouched = !Object.keys(filters).length && sort === "popular";
   const query = useInfiniteQuery({
@@ -99,11 +139,14 @@ export default function CatalogView({ title, base, initialPage, chips = [] }: Pr
       <header className={styles.head}>
         <h1>{title}</h1>
         <span aria-live="polite">{home("count", { count: total })}</span>
+        <div className={styles.store}>
+          <BranchPicker />
+        </div>
       </header>
 
-      {chips.length > 0 && (
+      {storeChips.length > 0 && (
         <nav className={styles.chips} aria-label={t("sections")}>
-          {chips.map((chip) => (
+          {storeChips.map((chip) => (
             <IntentLink
               key={chip.href}
               href={chip.href}
@@ -212,7 +255,7 @@ export default function CatalogView({ title, base, initialPage, chips = [] }: Pr
               <IconSparkles size={20} aria-hidden />
               {t("ask")}
             </button>
-            <a href={`https://wa.me/${TOMSTORE_CONTACTS.whatsapp}`} target="_blank" rel="noreferrer">
+            <a href={`https://wa.me/${store.whatsapp}`} target="_blank" rel="noreferrer">
               <IconBrandWhatsapp size={20} aria-hidden />
               WhatsApp
             </a>

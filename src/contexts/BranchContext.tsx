@@ -2,7 +2,6 @@
 
 import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -19,7 +18,6 @@ import {
 } from "@utils/__api__/storefront";
 import { useCartStore, type CartItem, type CartRepriceUpdate } from "../store/cart.store";
 import { useBranchCookie, writeBranchCookie } from "@lib/branch/branchCookie";
-import { useBranchPricesStore, type BranchPriceEntry } from "../store/branchPrices.store";
 
 type BranchContextValue = {
   branches: StorefrontBranch[];
@@ -182,7 +180,8 @@ const MAX_REPRICE_SLUGS = 30;
 /**
  * Корзина хранит цену и магазин каждой позиции. Сменился магазин (или позиция
  * добавлена без магазина) → переоцениваем по API (тот же запрос товара с
- * ?branch=, что и на странице товара; кэш react-query/прокси). Итоговую цену
+ * ?branch=, что и на странице товара; кэш react-query/прокси). Товара в новом
+ * магазине нет → помечаем missing: в заказ он не войдёт. Итоговую цену
  * заказа всё равно пересчитывает сервер.
  */
 function CartBranchSync() {
@@ -203,7 +202,7 @@ function CartBranchSync() {
     const stale = cart.filter(
       (item) =>
         item.slug &&
-        (item.branchId ?? defaultId) !== activeId &&
+        (item.missing === undefined || (item.branchId ?? defaultId) !== activeId) &&
         !attemptedRef.current.has(attemptKey(item)),
     );
     if (!stale.length) return;
@@ -231,6 +230,10 @@ function CartBranchSync() {
         const payload = bySlug.get(item.slug as string);
         if (!payload) continue;
         const { product } = payload;
+        if (product.soldInBranch === false) {
+          updates.push({ id: item.id, price: item.price, branchId: activeId, missing: true });
+          continue;
+        }
         const variant = product.variants?.find((v) => String(v.id) === String(item.id));
         const price =
           String(product.id) === String(item.id)
@@ -241,7 +244,7 @@ function CartBranchSync() {
                 ? null
                 : product.price;
         if (price === null || !Number.isFinite(price)) continue;
-        updates.push({ id: item.id, price, branchId: activeId });
+        updates.push({ id: item.id, price, branchId: activeId, missing: false });
       }
 
       repriceItems(updates);
@@ -258,28 +261,3 @@ function CartBranchSync() {
 }
 
 export const useBranch = () => useContext(BranchContext);
-
-/**
- * Цена товара для выбранного филиала. Если товар уже пришёл с ценой этого
- * филиала (priceBranchId) или цены филиала ещё нет — возвращает исходную.
- */
-export function useBranchPrice(
-  productId: string | number | undefined,
-  price: number,
-  oldPrice?: number | null,
-): BranchPriceEntry & { isBranchPrice: boolean } {
-  const { branchParam } = useBranch();
-  const entry = useBranchPricesStore(
-    useCallback(
-      (state) =>
-        branchParam && productId !== undefined
-          ? state.prices[branchParam]?.[String(productId)]
-          : undefined,
-      [branchParam, productId],
-    ),
-  );
-
-  return entry
-    ? { ...entry, isBranchPrice: true }
-    : { price, oldPrice: oldPrice ?? null, isBranchPrice: false };
-}

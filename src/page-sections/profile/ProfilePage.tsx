@@ -14,6 +14,7 @@ import { Link } from "@i18n/navigation";
 import ThemeToggle from "@component/ThemeToggle";
 import BranchPicker from "@component/branch/BranchPicker";
 import { TOMSTORE_CONTACTS } from "@data/contacts";
+import { useStoreContacts } from "@hook/useStoreContacts";
 import { useCartCount } from "@hook/useCart";
 import { useWishlistCount } from "@hook/useWishlist";
 import type { StorefrontBonusTerms } from "@utils/__api__/storefront";
@@ -27,6 +28,7 @@ const LANGUAGES = [
 
 /** То, что хранится на этом устройстве, настройки сайта и бонусы по номеру телефона. */
 export default function ProfilePage({ bonus }: { bonus: StorefrontBonusTerms | null }) {
+  const store = useStoreContacts();
   const t = useTranslations("siteHeader");
   const locale = useLocale();
   const wishlistCount = useWishlistCount();
@@ -82,14 +84,14 @@ export default function ProfilePage({ bonus }: { bonus: StorefrontBonusTerms | n
 
         <section className={styles.card}>
           <h2>{t("contacts")}</h2>
-          <a className={styles.row} href={`https://wa.me/${TOMSTORE_CONTACTS.whatsapp}`} target="_blank" rel="noreferrer">
+          <a className={styles.row} href={`https://wa.me/${store.whatsapp}`} target="_blank" rel="noreferrer">
             <IconBrandWhatsapp size={22} aria-hidden />
             <span>{t("whatsapp")}</span>
             <IconChevronRight size={18} aria-hidden />
           </a>
-          <a className={styles.row} href={`tel:${TOMSTORE_CONTACTS.phone}`}>
+          <a className={styles.row} href={`tel:${store.phone}`}>
             <IconPhone size={22} aria-hidden />
-            <span>{TOMSTORE_CONTACTS.phoneLabel}</span>
+            <span>{store.phoneLabel}</span>
             <IconChevronRight size={18} aria-hidden />
           </a>
           <a className={styles.row} href={TOMSTORE_CONTACTS.instagram} target="_blank" rel="noreferrer">
