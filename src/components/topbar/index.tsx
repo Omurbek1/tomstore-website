@@ -116,7 +116,7 @@ const DropCard = styled.div`
 `;
 
 const DropHeader = styled.div`
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  background: linear-gradient(135deg, #1c0a8c 0%, #1c0a8c 100%);
   padding: 12px 14px 10px;
   display: flex;
   align-items: flex-start;

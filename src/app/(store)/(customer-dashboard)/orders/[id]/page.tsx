@@ -78,7 +78,7 @@ export default async function OrderDetails({ params }: IDParams) {
 
         <Box py="0.5rem">
           {order.items.map((item, ind) => (
-            <WriteReview item={item} />
+            <WriteReview key={ind} item={item} />
           ))}
         </Box>
       </Card>

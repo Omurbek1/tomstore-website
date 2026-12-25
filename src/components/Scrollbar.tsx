@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import SimpleBar, { Props } from "simplebar-react";
 import styled, { CSSProperties } from "styled-components";
 
-// @ts-ignore
+// @ts-ignore -- у пакета нет типов для css
 import "simplebar-react/dist/simplebar.min.css";
 
 // STYLED COMPONENT

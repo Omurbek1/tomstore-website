@@ -17,13 +17,13 @@
 
 .trigger:hover,
 .trigger:focus-visible {
-  border-color: var(--color-primary, #c81e3a);
+  border-color: var(--color-primary, #0f006e);
 }
 
 .trigger:focus-visible,
 .close:focus-visible,
 .item:focus-visible {
-  outline: 2px solid var(--color-primary, #c81e3a);
+  outline: 2px solid var(--color-primary, #0f006e);
   outline-offset: 2px;
 }
 
@@ -115,7 +115,7 @@
 }
 
 .close:hover {
-  color: var(--color-primary, #c81e3a);
+  color: var(--color-primary, #0f006e);
 }
 
 .list {
@@ -146,11 +146,11 @@
 
 .item:hover,
 .item:focus-visible {
-  border-color: var(--color-primary, #c81e3a);
+  border-color: var(--color-primary, #0f006e);
 }
 
 .itemSelected {
-  border-color: var(--color-primary, #c81e3a);
+  border-color: var(--color-primary, #0f006e);
   background: var(--surface-muted, #f6f9fc);
 }
 
@@ -189,7 +189,7 @@
 
 .check {
   flex-shrink: 0;
-  color: var(--color-primary, #c81e3a);
+  color: var(--color-primary, #0f006e);
 }
 
 @media (max-width: 900px) {

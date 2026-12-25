@@ -34,7 +34,7 @@ const FooterRoot = styled.footer`
   background: ${({ theme }) =>
     theme.isDark
       ? `linear-gradient(160deg, ${theme.colors.secondary[100]} 0%, ${theme.colors.body.default} 100%)`
-      : "#0F3460"};
+      : "#0f006e"};
 `;
 
 const FooterHeading = styled.p`

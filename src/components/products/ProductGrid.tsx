@@ -90,7 +90,7 @@ export default function ProductGridView({ products }: Props) {
                   oldPrice={product.oldPrice}
                   images={product.images ?? []}
                   imgUrl={product.thumbnail}
-                  rating={product.rating || 4}
+                  rating={product.rating}
                   priority={virtualRow.index < 2}
                 />
               ))}

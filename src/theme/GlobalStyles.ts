@@ -99,7 +99,7 @@ const GlobalStyles = createGlobalStyle`
 
       .ant-cascader-menu-item-active,
       .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
-        background-color: rgba(200,30,58,0.20) !important;
+        background-color: rgba(111, 97, 238,0.20) !important;
         color: #eaf0ff !important;
         font-weight: 600;
       }
@@ -136,8 +136,8 @@ const GlobalStyles = createGlobalStyle`
     .ant-input:focus,
     .ant-input-affix-wrapper:focus,
     .ant-input-affix-wrapper-focused {
-      border-color: #C81E3A !important;
-      box-shadow: 0 0 0 2px rgba(200,30,58,0.18) !important;
+      border-color: #6f61ee !important;
+      box-shadow: 0 0 0 2px rgba(111, 97, 238,0.18) !important;
     }
     .ant-input-prefix, .ant-input-suffix { color: #6e7fa0 !important; }
 
@@ -148,8 +148,8 @@ const GlobalStyles = createGlobalStyle`
       color: #eaf0ff !important;
     }
     .ant-select-focused .ant-select-selector {
-      border-color: #C81E3A !important;
-      box-shadow: 0 0 0 2px rgba(200,30,58,0.18) !important;
+      border-color: #6f61ee !important;
+      box-shadow: 0 0 0 2px rgba(111, 97, 238,0.18) !important;
     }
     .ant-select-arrow { color: #6e7fa0 !important; }
     .ant-select-clear { background: #141c30 !important; color: #6e7fa0 !important; }
@@ -160,8 +160,8 @@ const GlobalStyles = createGlobalStyle`
       border-color: #252e46 !important;
     }
     .ant-checkbox-checked .ant-checkbox-inner {
-      background-color: #C81E3A !important;
-      border-color: #C81E3A !important;
+      background-color: #6f61ee !important;
+      border-color: #6f61ee !important;
     }
     .ant-checkbox-wrapper { color: #eaf0ff !important; }
 
@@ -179,8 +179,8 @@ const GlobalStyles = createGlobalStyle`
     /* ── Pagination ── */
     .ant-pagination-item { background: #141c30 !important; border-color: #252e46 !important; }
     .ant-pagination-item a { color: #eaf0ff !important; }
-    .ant-pagination-item-active { background: rgba(200,30,58,0.18) !important; border-color: #C81E3A !important; }
-    .ant-pagination-item-active a { color: #C81E3A !important; }
+    .ant-pagination-item-active { background: rgba(111, 97, 238,0.18) !important; border-color: #6f61ee !important; }
+    .ant-pagination-item-active a { color: #6f61ee !important; }
     .ant-pagination-prev .ant-pagination-item-link,
     .ant-pagination-next .ant-pagination-item-link {
       background: #141c30 !important;
@@ -199,7 +199,7 @@ const GlobalStyles = createGlobalStyle`
     .ant-divider { border-color: #1c2338 !important; }
 
     /* ── Spin ── */
-    .ant-spin-dot-item { background-color: #C81E3A !important; }
+    .ant-spin-dot-item { background-color: #6f61ee !important; }
 
     /* ── Tooltip ── */
     .ant-tooltip-inner { background: #141c30 !important; color: #eaf0ff !important; }
@@ -225,8 +225,8 @@ const GlobalStyles = createGlobalStyle`
       background-color: #141c30 !important;
       border-color: #252e46 !important;
     }
-    .ant-radio-checked .ant-radio-inner { border-color: #C81E3A !important; }
-    .ant-radio-checked .ant-radio-inner::after { background-color: #C81E3A !important; }
+    .ant-radio-checked .ant-radio-inner { border-color: #6f61ee !important; }
+    .ant-radio-checked .ant-radio-inner::after { background-color: #6f61ee !important; }
     .ant-radio-wrapper { color: #eaf0ff !important; }
 
     /* ── DatePicker ── */

@@ -53,7 +53,7 @@ export default function WishList() {
                 title={item.title}
                 imgUrl={item.imgUrl}
                 images={[item.imgUrl]}
-                rating={4}
+                rating={0}
               />
             </Grid>
           ))}

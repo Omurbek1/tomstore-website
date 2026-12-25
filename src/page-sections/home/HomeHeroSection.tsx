@@ -14,7 +14,7 @@ const HeroWrapper = styled.section`
   background: ${({ theme }) =>
     theme.isDark
       ? `
-        radial-gradient(ellipse at 68% 45%, rgba(200, 30, 58, 0.08) 0%, transparent 55%),
+        radial-gradient(ellipse at 68% 45%, rgba(15, 0, 110, 0.08) 0%, transparent 55%),
         linear-gradient(160deg,
           ${theme.colors.body.default} 0%,
           ${theme.colors.secondary[100]} 55%,

@@ -221,14 +221,14 @@
   },
   "mobileNav": {
     "home": "Home",
-    "category": "Category",
+    "category": "Catalog",
     "cart": "Cart",
-    "account": "Account"
+    "account": "Profile"
   },
   "home": {
     "flashDeals": "Flash Deals",
     "topCategories": "Top Categories",
-    "topRatings": "Top Ratings",
+    "topRatings": "Popular products",
     "featuredBrands": "Featured Brands",
     "newArrivals": "New Arrivals",
     "bigDiscounts": "Big Discounts",
@@ -614,5 +614,38 @@
     "pickStore": "Select",
     "store": "Store",
     "cartPrices": "Prices of store: {branch}"
+  },
+  "siteHeader": {
+    "catalog": "Catalog",
+    "allProducts": "All products",
+    "searchPlaceholder": "Search products",
+    "clear": "Clear",
+    "ask": "Ask",
+    "askLabel": "Ask a consultant",
+    "wishlist": "Wishlist",
+    "cart": "Cart",
+    "profile": "Profile",
+    "language": "Language",
+    "home": "TomStore — home",
+    "nothing": "Nothing found. Ask a consultant and we will help you choose.",
+    "showAll": "Show all results",
+    "delivery": "Delivery",
+    "contacts": "Contacts",
+    "about": "About us",
+    "blog": "Blog",
+    "vacancies": "Careers",
+    "inStockCount": "{count} items",
+    "categoriesInStock": "On sale now",
+    "theme": "Dark theme",
+    "openCatalog": "Open catalog",
+    "closeCatalog": "Close catalog",
+    "store": "Store",
+    "skip": "Skip to content",
+    "profileIntro": "Wishlist, cart and site settings on this device",
+    "settings": "Settings",
+    "help": "Help",
+    "whatsapp": "Message on WhatsApp",
+    "call": "Call",
+    "address": "Bishkek, 66 Kalyk Akiev St, Vesna Mall, 3rd floor, boutique C47"
   }
 }

@@ -1,0 +1,86 @@
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  color: var(--text-primary);
+}
+.page h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+.intro {
+  margin: 4px 0 20px;
+  color: var(--text-muted);
+}
+.grid {
+  display: grid;
+  gap: 12px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px 20px;
+  border-radius: var(--radius-card);
+  background: var(--surface-paper);
+}
+.card h2 {
+  margin: 8px 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.row,
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 0;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.row > span,
+.setting > span {
+  flex: 1 1 0;
+}
+.row svg {
+  flex: none;
+  color: var(--link);
+}
+.row svg:last-child {
+  color: var(--text-muted);
+}
+.row:hover {
+  color: var(--link);
+}
+.segment {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-button);
+  background: var(--surface-muted);
+}
+.segment a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+.segment a[aria-current] {
+  background: var(--action-bg);
+  color: var(--action-text);
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+.card > button {
+  align-self: flex-start;
+  min-height: 44px;
+  margin: 8px 0;
+}

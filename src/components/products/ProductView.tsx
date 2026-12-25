@@ -13,9 +13,8 @@ import FrequentlyBought from "@component/products/FrequentlyBought";
 import ProductDescription from "@component/products/ProductDescription";
 import Product, { ProductVariant } from "@models/product.model";
 
-// Вкладки «Отзывы» и «Характеристики варианта» видны только после клика /
-// выбора вида — их код (formik + yup) грузим по требованию, не в первом бандле.
-const ProductReview = dynamic(() => import("@component/products/ProductReview"));
+// «Отзывов» нет: в API их нет, а вкладка показывала выдуманные. Вернуть, когда
+// появятся настоящие. «Характеристики варианта» — код по требованию.
 const ProductVariantDetails = dynamic(() => import("@component/products/ProductVariantDetails"));
 
 // ==============================================================
@@ -86,12 +85,6 @@ export default function ProductView({
         children: <ProductVariantDetails variant={selectedVariant} />,
       });
     }
-
-    items.push({
-      key: "review",
-      label: t("reviewTab", { count: 3 }),
-      children: <ProductReview />,
-    });
 
     return items;
   }, [product, selectedVariant, t]);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import Signup from "@sections/auth/Signup";
+import { redirect } from "@i18n/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -12,6 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function SignUpPage() {
-  return <Signup />;
+// Настоящего входа ещё нет (будет по телефону с кодом): прежняя форма пускала
+// с любым паролем. Адрес сохраняем, ведём в профиль.
+export default async function Page() {
+  redirect({ href: "/profile" as never, locale: await getLocale() });
 }

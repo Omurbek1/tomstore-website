@@ -117,7 +117,7 @@ export default function CheckoutForm2() {
                         hoverable
                         styles={{ body: { padding: 16 } }}
                         style={{
-                          borderColor: selected ? "#E94560" : "transparent",
+                          borderColor: selected ? "#0f006e" : "transparent",
                           background: "#F6F9FC"
                         }}
                         onClick={() => form.setFieldValue("address", item.address)}>
@@ -158,7 +158,7 @@ export default function CheckoutForm2() {
                         hoverable
                         styles={{ body: { padding: 16 } }}
                         style={{
-                          borderColor: selected ? "#E94560" : "transparent",
+                          borderColor: selected ? "#0f006e" : "transparent",
                           background: "#F6F9FC"
                         }}
                         onClick={() => form.setFieldValue("contact", item.contact)}>
@@ -199,7 +199,7 @@ export default function CheckoutForm2() {
                         hoverable
                         styles={{ body: { padding: 16 } }}
                         style={{
-                          borderColor: selected ? "#E94560" : "transparent",
+                          borderColor: selected ? "#0f006e" : "transparent",
                           background: "#F6F9FC"
                         }}
                         onClick={() => form.setFieldValue("card", item.last4Digits)}>

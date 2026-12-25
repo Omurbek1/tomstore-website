@@ -29,7 +29,7 @@ export default function RelatedProducts({ products }: Props) {
               oldPrice={item.oldPrice}
               images={item.images || []}
               imgUrl={item.thumbnail}
-              rating={item.rating || 4}
+              rating={item.rating}
             />
           </Grid>
         ))}

@@ -20,30 +20,32 @@ const textColor = {
 };
 
 const bodyColor = {
-  default: "#f5f6f9",
+  default: "#f2f3f5",
   paper: gray["white"],
   text: textColor.primary
 };
 
+// Бренд — цвета логотипа: синий #0F006E и оранжевый #EF8121.
+// На оранжевом фоне текст синий (белый — 2,7:1, не проходит AA).
 const primaryColor = {
-  light: "#FFE1E6",
-  main: "#C81E3A",
-  dark: "#4F4CB6",
+  light: "#ECEBF6",
+  main: "#0f006e",
+  dark: "#0A004D",
   text: "#ffffff",
-  100: "#FCE9EC",
-  200: "#F8C7CF",
-  300: "#F07D90",
-  400: "#EC6178",
-  500: "#D23F57",
-  600: "#E63E58",
-  700: "#E3364E",
-  800: "#DF2E44",
-  900: "#D91F33"
+  100: "#F3F2FA",
+  200: "#E0DDF2",
+  300: "#A9A3D6",
+  400: "#6B61B5",
+  500: "#0f006e",
+  600: "#0D0061",
+  700: "#0B0055",
+  800: "#0A004D",
+  900: "#08003D"
 };
 
 const secondaryColor = {
-  light: "rgba(15, 52, 96, 0.2)",
-  main: "rgba(15, 52, 96, 1)",
+  light: "rgba(15, 0, 110, 0.2)",
+  main: "rgba(15, 0, 110, 1)",
   dark: "#303A47",
   text: "#ffffff",
   900: "#041533",
@@ -58,8 +60,8 @@ const warningColor = {
 };
 
 const errorColor = {
-  main: "#E94560",
-  light: "#FFE1E6",
+  main: "#d92d20",
+  light: "#FDECEA",
   text: textColor.primary
 };
 
@@ -150,9 +152,13 @@ export const darkColors: typeof colors = {
   },
   primary: {
     ...primaryColor,
-    light:  "rgba(200, 30, 58, 0.20)",
-    100:    "rgba(200, 30, 58, 0.10)",
-    200:    "rgba(200, 30, 58, 0.16)",
+    main:   "#6f61ee", // тот же синий, осветлён: белый текст 4,6:1
+    500:    "#6f61ee",
+    600:    "#8479f2",
+    dark:   "#5a4bdc",
+    light:  "rgba(111, 97, 238, 0.20)",
+    100:    "rgba(111, 97, 238, 0.10)",
+    200:    "rgba(111, 97, 238, 0.16)",
   },
   secondary: {
     light: "rgba(5, 8, 20, 0.55)",

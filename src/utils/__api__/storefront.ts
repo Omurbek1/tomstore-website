@@ -424,7 +424,8 @@ export const mapStorefrontProduct = (
       Number(product.price || 0),
       Number(product.oldPrice || 0) || null,
     ),
-    rating: 4,
+    // Отзывов в API нет: 0 = «рейтинга нет», звёзды и aggregateRating не выводим.
+    rating: 0,
     thumbnail,
     imageSizes,
     images: productImages.length ? productImages : [PLACEHOLDER_IMAGE],

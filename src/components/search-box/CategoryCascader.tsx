@@ -26,7 +26,7 @@ const filterCatalogOptions = (inputValue: string, path: CatalogOption[]): boolea
 // Собственный ConfigProvider нужен, т.к. глобальный убран из layout витрины.
 export default function CategoryCascader({ options, value, ariaLabel, onChange }: Props) {
   return (
-    <ConfigProvider theme={{ token: { colorPrimary: "#C81E3A", borderRadius: 10 } }}>
+    <ConfigProvider theme={{ token: { colorPrimary: "#0f006e", borderRadius: 10 } }}>
       <Cascader
         allowClear={false}
         aria-label={ariaLabel}

@@ -1,3 +1,8 @@
+import { SITE_URL } from "@lib/siteUrl";
+import { TOMSTORE_CONTACTS } from "@data/contacts";
+
+const IS_TOMSTORE_SITE = /^https:\/\/(www\.)?tomstore\.kg$/.test(SITE_URL);
+
 /**
  * Бренд компании сайта из /storefront/config. Сайт может стоять на домене
  * любой компании — «TomStore» только когда это сайт TomStore (или бэкенд
@@ -18,7 +23,12 @@ const ENV_WHATSAPP_PHONE =
   process.env.NEXT_PUBLIC_STOREFRONT_WHATSAPP_PHONE ||
   "";
 
-/** WhatsApp для заказа: номер компании из config, иначе — из env сайта. */
+/**
+ * WhatsApp для заказа. Сайт TomStore — номер из src/data/contacts.ts (решение
+ * владельца 25.12.2026: в CRM стоит старый). Сайты других компаний — номер из
+ * config, иначе из env.
+ */
 export const resolveWhatsAppPhone = (configPhone?: string | null): string =>
+  (IS_TOMSTORE_SITE ? TOMSTORE_CONTACTS.whatsapp : "") ||
   String(configPhone || "").replace(/\D/g, "") ||
   ENV_WHATSAPP_PHONE.replace(/\D/g, "");

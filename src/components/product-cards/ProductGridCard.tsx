@@ -173,7 +173,7 @@ export default function ProductGridCard({
   price: basePrice,
   imgUrl,
   images,
-  rating = 4,
+  rating = 0,
   priority = false,
   ...props
 }: ProductGridCardProps) {
@@ -313,7 +313,7 @@ export default function ProductGridCard({
                 </H3>
               </Link>
 
-              <Rating value={rating || 0} outof={5} color="warn" readOnly />
+              {rating > 0 && <Rating value={rating} outof={5} color="warn" readOnly />}
 
               <FlexBox alignItems="center" mt="10px">
                 <SemiSpan pr="0.5rem" fontWeight="600" color="primary.main">

@@ -221,14 +221,14 @@
   },
   "mobileNav": {
     "home": "Башкы бет",
-    "category": "Категориялар",
+    "category": "Каталог",
     "cart": "Себет",
-    "account": "Аккаунт"
+    "account": "Профиль"
   },
   "home": {
     "flashDeals": "Ысык арзандатуулар",
     "topCategories": "Популярдуу категориялар",
-    "topRatings": "Рейтинг боюнча топ",
+    "topRatings": "Популярдуу товарлар",
     "featuredBrands": "Сунушталган брендтер",
     "newArrivals": "Жаңы келгендер",
     "bigDiscounts": "Чоң арзандатуулар",
@@ -614,5 +614,38 @@
     "pickStore": "Тандоо",
     "store": "Дүкөн",
     "cartPrices": "Дүкөндүн баалары: {branch}"
+  },
+  "siteHeader": {
+    "catalog": "Каталог",
+    "allProducts": "Бардык товарлар",
+    "searchPlaceholder": "Техника издөө",
+    "clear": "Тазалоо",
+    "ask": "Суроо",
+    "askLabel": "Консультанттан суроо",
+    "wishlist": "Тандалгандар",
+    "cart": "Себет",
+    "profile": "Профиль",
+    "language": "Тил",
+    "home": "TomStore — башкы бетке",
+    "nothing": "Эч нерсе табылган жок. Консультанттан сураңыз — тандап беребиз.",
+    "showAll": "Бардык жыйынтыктарды көрсөтүү",
+    "delivery": "Жеткирүү",
+    "contacts": "Байланыш",
+    "about": "Компания жөнүндө",
+    "blog": "Блог",
+    "vacancies": "Вакансиялар",
+    "inStockCount": "{count} даана",
+    "categoriesInStock": "Азыр сатыкта",
+    "theme": "Караңгы тема",
+    "openCatalog": "Каталогду ачуу",
+    "closeCatalog": "Каталогду жабуу",
+    "store": "Дүкөн",
+    "skip": "Мазмунга өтүү",
+    "profileIntro": "Тандалгандар, себет жана ушул түзмөктөгү сайттын жөндөөлөрү",
+    "settings": "Жөндөөлөр",
+    "help": "Жардам",
+    "whatsapp": "WhatsApp’ка жазуу",
+    "call": "Чалуу",
+    "address": "Бишкек, Калык Акиев көч. 66, «Весна» СБ, 3-кабат, С47 бутиги"
   }
 }

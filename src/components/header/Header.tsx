@@ -22,7 +22,6 @@ import Logo from "./Logo";
 
 // Heavy components only needed on interaction — load on demand
 const MiniCart = dynamic(() => import("@component/mini-cart"), { ssr: false });
-const Login = dynamic(() => import("@sections/auth/Login"), { ssr: false });
 
 // ====================================================================
 type HeaderProps = { isFixed?: boolean; className?: string };

@@ -221,14 +221,14 @@
   },
   "mobileNav": {
     "home": "Главная",
-    "category": "Категории",
+    "category": "Каталог",
     "cart": "Корзина",
-    "account": "Аккаунт"
+    "account": "Профиль"
   },
   "home": {
     "flashDeals": "Горячие скидки",
     "topCategories": "Популярные категории",
-    "topRatings": "Топ по рейтингу",
+    "topRatings": "Популярные товары",
     "featuredBrands": "Избранные бренды",
     "newArrivals": "Новые поступления",
     "bigDiscounts": "Большие скидки",
@@ -614,5 +614,38 @@
     "pickStore": "Выбрать",
     "store": "Магазин",
     "cartPrices": "Цены магазина: {branch}"
+  },
+  "siteHeader": {
+    "catalog": "Каталог",
+    "allProducts": "Все товары",
+    "searchPlaceholder": "Поиск техники",
+    "clear": "Очистить",
+    "ask": "Спросить",
+    "askLabel": "Спросить консультанта",
+    "wishlist": "Избранное",
+    "cart": "Корзина",
+    "profile": "Профиль",
+    "language": "Язык",
+    "home": "TomStore — на главную",
+    "nothing": "Ничего не нашли. Спросите консультанта — подберём.",
+    "showAll": "Показать все результаты",
+    "delivery": "Доставка",
+    "contacts": "Контакты",
+    "about": "О компании",
+    "blog": "Блог",
+    "vacancies": "Вакансии",
+    "inStockCount": "{count} шт",
+    "categoriesInStock": "Сейчас в продаже",
+    "theme": "Тёмная тема",
+    "openCatalog": "Открыть каталог",
+    "closeCatalog": "Закрыть каталог",
+    "store": "Магазин",
+    "skip": "К содержанию",
+    "profileIntro": "Избранное, корзина и настройки сайта на этом устройстве",
+    "settings": "Настройки",
+    "help": "Помощь",
+    "whatsapp": "Написать в WhatsApp",
+    "call": "Позвонить",
+    "address": "Бишкек, ул. Калыка Акиева 66, ТЦ «Весна», 3 этаж, бутик С47"
   }
 }

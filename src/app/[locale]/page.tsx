@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import AppLayout from "@component/layout/layout-1";
-import Navbar from "@component/navbar/Navbar";
 import HomePage from "@sections/home/HomePage";
 import WebSiteJsonLd from "@component/seo/WebSiteJsonLd";
 import { SITE_URL } from "@lib/siteUrl";
@@ -41,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function Home() {
   return (
-    <AppLayout navbar={<Navbar />}>
+    <AppLayout>
       {/* OrganizationJsonLd теперь рендерится глобально в корневом app/layout.tsx */}
       <WebSiteJsonLd />
       <HomePage />

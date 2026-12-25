@@ -105,7 +105,7 @@ const buttonStyles = ({ theme }: any) => ({
   padding: "1rem 1.5rem",
   borderRadius: "0.5rem",
   color: "#FFFFFF",
-  backgroundColor: theme?.colors?.primary?.main || "#C81E3A",
+  backgroundColor: theme?.colors?.primary?.main || "#0f006e",
   fontSize: 14,
   fontWeight: 600,
   lineHeight: 1,

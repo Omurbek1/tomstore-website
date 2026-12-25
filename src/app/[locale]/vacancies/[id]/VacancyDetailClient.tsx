@@ -30,7 +30,7 @@ const Banner = styled.div<{ $img?: string | null }>`
   background: ${({ $img }) =>
     $img
       ? `url(${$img}) center/cover no-repeat`
-      : "linear-gradient(135deg, #0f3460 0%, #1a1a5e 50%, #16213e 100%)"};
+      : "linear-gradient(135deg, #0f006e 0%, #1c0a8c 50%, #1c0a8c 100%)"};
 
   &::after {
     content: "";

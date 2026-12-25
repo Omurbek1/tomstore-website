@@ -1,41 +1,18 @@
 "use client";
 
-import { PropsWithChildren, ReactElement } from "react";
-import Topbar from "@component/topbar";
-import Sticky from "@component/sticky";
-import { Header } from "@component/header";
+import { PropsWithChildren } from "react";
+import SiteHeader from "@component/site-header";
 import { Footer1 } from "@component/footer";
 import MobileNavigationBar from "@component/mobile-navigation";
-import { StyledRoot } from "./styles";
 
-// ===============================================================================
-interface Props {
-  title?: string;
-  navbar?: ReactElement;
-}
-// ===============================================================================
-
-export default function ShopLayout({ navbar, children }: PropsWithChildren<Props>) {
+/** Каркас витрины: шапка, контент, подвал, нижняя панель телефона. */
+export default function ShopLayout({ children }: PropsWithChildren) {
   return (
-    <StyledRoot>
-      <Topbar />
-
-      <Sticky fixedOn={0} scrollDistance={300}>
-        <Header />
-      </Sticky>
-
-      {navbar ? (
-        <>
-          <div className="section-after-sticky">{navbar}</div>
-          {children}
-        </>
-      ) : (
-        <div className="section-after-sticky">{children}</div>
-      )}
-
-      <MobileNavigationBar />
-
+    <>
+      <SiteHeader />
+      <div id="content">{children}</div>
       <Footer1 />
-    </StyledRoot>
+      <MobileNavigationBar />
+    </>
   );
 }

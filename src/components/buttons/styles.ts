@@ -7,7 +7,7 @@ const FALLBACK_COLORS = {
   text: "#2B3445",
   hint: "#7D879C",
   disabled: "#DAE1E7",
-  primaryMain: "#E94560",
+  primaryMain: "#0f006e",
   primaryLight: "#FFE1E6",
   primaryText: "#FFFFFF",
   hover: "#F6F9FC",

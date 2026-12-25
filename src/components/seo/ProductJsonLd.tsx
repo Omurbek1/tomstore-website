@@ -115,12 +115,13 @@ export default async function ProductJsonLd({ product, slug, locale = "ru" }: Pr
       },
       ...(aggregateOffer ? [aggregateOffer] : []),
     ],
-    ...(product.rating && product.rating > 0
+    // Только реальные отзывы: и оценка, и их число.
+    ...(product.rating > 0 && product.reviewCount
       ? {
           aggregateRating: {
             "@type": "AggregateRating",
             ratingValue: product.rating,
-            reviewCount: product.reviewCount || 1,
+            reviewCount: product.reviewCount,
             bestRating: 5,
             worstRating: 1,
           },

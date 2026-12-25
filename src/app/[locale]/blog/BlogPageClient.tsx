@@ -52,7 +52,7 @@ const PostCard = styled(Link)`
   .cover-placeholder {
     width: 100%;
     height: 190px;
-    background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+    background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -209,7 +209,7 @@ const ActiveFilter = styled.div`
 
 const ComingHero = styled.section`
   position: relative;
-  background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
   border-radius: 20px;
   padding: 4rem 2rem 3.5rem;
   text-align: center;
@@ -296,7 +296,7 @@ const TopicPill = styled.span<{ $i: number }>`
 const CatalogBtn = styled(Link)`
   display: inline-block;
   background: ${({ theme }) => theme.colors.body.paper};
-  color: #0f3460;
+  color: #0f006e;
   font-weight: 700;
   font-size: 15px;
   padding: 0.9rem 2.5rem;

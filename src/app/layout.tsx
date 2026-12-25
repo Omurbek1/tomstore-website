@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Manrope } from "next/font/google";
 import "./tokens.css";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import GoogleAnalytics from "@component/GoogleAnalytics";
 import OrganizationJsonLd from "@component/seo/OrganizationJsonLd";
 
 import { SITE_URL } from "@lib/siteUrl";
+
+// Шрифт сайта. cyrillic-ext — кыргызские ң, ө, ү. Раньше font-family не был
+// задан нигде, и браузер показывал Times.
+const manrope = Manrope({
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  display: "swap",
+  variable: "--font-manrope",
+});
+
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
 const SITE_DESCRIPTION =
@@ -56,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   })();
 
   return (
-    <html lang="ru" suppressHydrationWarning>
+    <html lang="ru" className={manrope.variable} suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: "@view-transition{navigation:auto}" }} />
         {backendOrigin && <link rel="preconnect" href={backendOrigin} />}

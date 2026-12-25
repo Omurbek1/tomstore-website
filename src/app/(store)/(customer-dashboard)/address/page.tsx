@@ -28,7 +28,7 @@ export default async function AddressList() {
       />
 
       {addressList.map((item) => (
-        <AddressItem item={item} />
+        <AddressItem key={String(item.id)} item={item} />
       ))}
 
       <AddressPagination addressList={addressList} />

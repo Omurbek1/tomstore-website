@@ -1,0 +1,58 @@
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+  padding: 0 8px env(safe-area-inset-bottom, 0px);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--surface-paper);
+  box-shadow: 0 -4px 24px rgba(15, 0, 110, 0.08);
+}
+.link {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 44px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.active {
+  color: var(--link);
+  font-weight: 800;
+}
+.link:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: -4px;
+}
+.count {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 6px);
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-orange);
+  color: var(--on-orange);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+}
+/* Место под панель — чтобы она не закрывала конец страницы. */
+.spacer {
+  height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 901px) {
+  .bar,
+  .spacer {
+    display: none;
+  }
+}

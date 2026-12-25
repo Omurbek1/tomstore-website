@@ -12,7 +12,7 @@ import { SITE_URL } from "@lib/siteUrl";
 // ── Styled Components ────────────────────────────────────────────────────
 
 const HeroSection = styled.section`
-  background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
   border-radius: 16px;
   padding: 3.5rem 2rem;
   color: #fff;
@@ -123,7 +123,7 @@ const WhyText = styled.p`
 `;
 
 const CtaSection = styled.section`
-  background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
   border-radius: 16px;
   padding: 3rem 2rem;
   text-align: center;
@@ -146,7 +146,7 @@ const CtaSubtitle = styled.p`
 const CtaButton = styled(Link)`
   display: inline-block;
   background: ${({ theme }) => theme.colors.body.paper};
-  color: #0f3460;
+  color: #0f006e;
   font-weight: 700;
   font-size: 15px;
   padding: 0.9rem 2.5rem;

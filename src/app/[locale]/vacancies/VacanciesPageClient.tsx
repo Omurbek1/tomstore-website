@@ -19,7 +19,7 @@ const fadeUp = keyframes`
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
 const HeroSection = styled.section`
-  background: linear-gradient(135deg, #0f3460 0%, #1a1a5e 50%, #16213e 100%);
+  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 50%, #1c0a8c 100%);
   border-radius: 20px;
   padding: 3.5rem 2rem 3rem;
   color: #fff;
