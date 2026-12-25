@@ -246,7 +246,7 @@ export default function AboutPageClient({ locale }: { locale: string }) {
         {
           icon: "💳",
           title: "Installment Plans",
-          desc: "Buy now, pay later — flexible installment options from 3 to 24 months with no hidden fees.",
+          desc: "From 3 to 12 months: Zero, MPlus, Tumar MKK, Optima. Message a manager for details.",
         },
         {
           icon: "🚚",
@@ -269,7 +269,7 @@ export default function AboutPageClient({ locale }: { locale: string }) {
         {
           icon: "💳",
           title: "Бөлүп төлөө",
-          desc: "Азыр сатып алыңыз, кийин төлөңүз — 3 дөн 24 айга чейин ийкемдүү бөлүп төлөө планы.",
+          desc: "3 айдан 12 айга чейин: Зеро, МПлюс, Тумар МКК, Оптима. Тактоо үчүн менеджерге жазыңыз.",
         },
         {
           icon: "🚚",
@@ -291,7 +291,7 @@ export default function AboutPageClient({ locale }: { locale: string }) {
         {
           icon: "💳",
           title: "Рассрочка",
-          desc: "Купите сейчас, платите потом — гибкие условия рассрочки от 3 до 24 месяцев без скрытых комиссий.",
+          desc: "От 3 до 12 месяцев: Зеро, МПлюс, Тумар МКК, Оптима. Для уточнения напишите менеджеру.",
         },
         {
           icon: "🚚",
