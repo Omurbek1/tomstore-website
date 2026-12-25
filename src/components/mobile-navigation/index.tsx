@@ -10,7 +10,8 @@ import {
   IconUser,
   IconUserFilled,
 } from "@tabler/icons-react";
-import { Link, usePathname } from "@i18n/navigation";
+import { usePathname } from "@i18n/navigation";
+import IntentLink from "@component/IntentLink";
 import { useCartCount } from "@hook/useCart";
 import styles from "./MobileNavigation.module.css";
 
@@ -41,16 +42,16 @@ export default function MobileNavigationBar() {
           const active = match.test(pathname);
           const Glyph = active ? ActiveIcon : Icon;
           return (
-            <Link
+            <IntentLink
               key={key}
-              href={href as never}
+              href={href}
               className={active ? `${styles.link} ${styles.active}` : styles.link}
               aria-current={active ? "page" : undefined}
             >
               <Glyph size={24} stroke={1.8} aria-hidden />
               {t(key)}
               {key === "cart" && cartCount > 0 && <span className={styles.count}>{cartCount}</span>}
-            </Link>
+            </IntentLink>
           );
         })}
       </nav>

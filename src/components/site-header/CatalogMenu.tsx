@@ -7,7 +7,7 @@ import navigations from "@data/navigations";
 import localizeNavigations from "@utils/localizeNavigations";
 import { useNavCounts } from "@hook/useNavCounts";
 import { storefrontCategoriesQueryOptions } from "@utils/__api__/storefront";
-import { Link } from "@i18n/navigation";
+import IntentLink from "@component/IntentLink";
 import BranchPicker from "@component/branch/BranchPicker";
 import styles from "./SiteHeader.module.css";
 
@@ -51,33 +51,33 @@ export default function CatalogMenu({ onNavigate }: { onNavigate: () => void }) 
         <ul className={styles.menuGroups}>
           {groups.map((group) => (
             <li key={group.id}>
-              <Link
-                href={group.href as never}
+              <IntentLink
+                href={group.href}
                 className={group.id === active?.id ? styles.menuGroupActive : undefined}
                 onPointerEnter={() => setActiveId(group.id)}
                 onFocus={() => setActiveId(group.id)}
               >
                 {group.title}
-              </Link>
+              </IntentLink>
             </li>
           ))}
           <li>
-            <Link href={"/catalog" as never} className={styles.menuAll}>
+            <IntentLink href={"/catalog"} className={styles.menuAll}>
               {t("allProducts")}
-            </Link>
+            </IntentLink>
           </li>
         </ul>
 
         <div className={styles.menuColumns}>
           {active?.columns.map((category) => (
             <div key={category.href}>
-              <Link href={category.href as never} className={styles.menuTitle}>
+              <IntentLink href={category.href} className={styles.menuTitle}>
                 {category.title}
-              </Link>
+              </IntentLink>
               {category.subCategories?.map((sub) => (
-                <Link key={sub.href + sub.title} href={sub.href as never}>
+                <IntentLink key={sub.href + sub.title} href={sub.href}>
                   {sub.title}
-                </Link>
+                </IntentLink>
               ))}
             </div>
           ))}
@@ -88,9 +88,9 @@ export default function CatalogMenu({ onNavigate }: { onNavigate: () => void }) 
             <p>{t("categoriesInStock")}</p>
             <div>
               {live.map((c) => (
-                <Link key={String(c.id)} href={`/catalog/${c.slug}` as never}>
+                <IntentLink key={String(c.id)} href={`/catalog/${c.slug}`}>
                   {c.name}
-                </Link>
+                </IntentLink>
               ))}
             </div>
           </div>
@@ -98,9 +98,9 @@ export default function CatalogMenu({ onNavigate }: { onNavigate: () => void }) 
 
         <div className={styles.menuFooter}>
           {INFO_LINKS.map((link) => (
-            <Link key={link.href} href={link.href as never}>
+            <IntentLink key={link.href} href={link.href}>
               {t(link.key)}
-            </Link>
+            </IntentLink>
           ))}
           <span className={styles.menuBranch}>
             <BranchPicker />

@@ -10,6 +10,7 @@ import StyledComponentsRegistry from "@lib/registry";
 import { ThemeProvider } from "theme";
 import NProgressBar from "@component/NProgress";
 import { routing } from "@i18n/routing";
+import { shellMessages } from "@i18n/clientMessages";
 import { Provider } from "@lib/Provider";
 import ThemeInitializer from "@component/ThemeInitializer";
 import ChatLauncher from "@component/chat/ChatLauncher";
@@ -95,7 +96,7 @@ export default async function LocaleLayout({
 
   return (
     <div lang={locale}>
-      <NextIntlClientProvider locale={locale} messages={messages}>
+      <NextIntlClientProvider locale={locale} messages={shellMessages(messages)}>
         <StyledComponentsRegistry>
           <ThemeInitializer />
           <Provider>

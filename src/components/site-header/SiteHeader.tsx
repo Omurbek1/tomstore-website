@@ -5,7 +5,8 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { IconHeart, IconLayoutGrid, IconShoppingBag, IconUser, IconX } from "@tabler/icons-react";
-import { Link, usePathname } from "@i18n/navigation";
+import { usePathname } from "@i18n/navigation";
+import IntentLink from "@component/IntentLink";
 import Sidenav from "@component/sidenav/Sidenav";
 import { useCartCount } from "@hook/useCart";
 import { useWishlistCount } from "@hook/useWishlist";
@@ -51,9 +52,9 @@ export default function SiteHeader() {
           {t("skip")}
         </a>
         <div className={styles.row}>
-          <Link href="/" className={styles.logo} aria-label={t("home")}>
+          <IntentLink href="/" className={styles.logo} aria-label={t("home")}>
             <Image src="/assets/images/logo-no-bg.svg" alt="" width={102} height={68} priority unoptimized />
-          </Link>
+          </IntentLink>
 
           <button
             ref={menuButton}
@@ -71,11 +72,11 @@ export default function SiteHeader() {
 
           <nav className={styles.actions} aria-label="TomStore">
             <LanguageSwitch className={styles.action} />
-            <Link href={"/wish-list" as never} className={`${styles.action} ${styles.desktop}`}>
+            <IntentLink href={"/wish-list"} className={`${styles.action} ${styles.desktop}`}>
               <IconHeart size={22} stroke={1.8} aria-hidden />
               <span>{t("wishlist")}</span>
               <Count value={wishlistCount} />
-            </Link>
+            </IntentLink>
             <button
               type="button"
               className={`${styles.action} ${styles.desktop}`}
@@ -86,14 +87,14 @@ export default function SiteHeader() {
               <span>{t("cart")}</span>
               <Count value={cartCount} />
             </button>
-            <Link
-              href={"/profile" as never}
+            <IntentLink
+              href={"/profile"}
               className={`${styles.profile} ${styles.desktop}`}
               aria-current={pathname === "/profile" ? "page" : undefined}
             >
               <IconUser size={20} stroke={1.8} aria-hidden />
               {t("profile")}
-            </Link>
+            </IntentLink>
           </nav>
         </div>
         {menuOpen && <CatalogMenu onNavigate={closeMenu} />}
