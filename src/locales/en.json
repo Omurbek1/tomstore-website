@@ -810,6 +810,9 @@
     "options": "Options",
     "bonus": "+{sum} {count, plural, one {bonus} other {bonuses}} for this purchase",
     "priceNote": "Price may change — please check with a manager",
+    "installment": "Instalments",
+    "installmentText": "From 3 to 12 months: Zero, MPlus, Tumar MKK, Optima. For details,",
+    "installmentLink": "message a manager",
     "spin": "View in 3D",
     "spinClose": "Back to photos"
   },

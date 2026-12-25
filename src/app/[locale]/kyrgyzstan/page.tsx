@@ -129,7 +129,7 @@ export default async function KyrgyzstanPage({ params }: Props) {
     : "Купить электронику в Кыргызстане — TomStore, доставка по всей стране";
 
   const lead = isEn
-    ? "TomStore.kg is Kyrgyzstan's trusted online electronics store. We deliver laptops, printers, computers, monitors and accessories to all 7 regions. Official warranty, interest-free installment, cash on delivery."
+    ? "TomStore.kg is Kyrgyzstan's trusted online electronics store. We deliver laptops, printers, computers, monitors and accessories to all 7 regions. Official warranty, installment from 3 to 12 months, cash on delivery."
     : isKy
     ? "TomStore.kg — Кыргызстандын ишенимдүү электроника интернет-дүкөнү. Бардык 7 облуска ноутбук, принтер, компьютер жеткиребиз. Кепилдик, бөлүп төлөө."
     : "TomStore.kg — надёжный интернет-магазин электроники Кыргызстана. Доставляем ноутбуки, принтеры, компьютеры, мониторы и аксессуары во все 7 областей. Официальная гарантия, рассрочка 3–12 мес. с банком и без банка, оплата при получении.";

@@ -62,6 +62,21 @@ export const buildProductWhatsAppOrderUrl = ({
   return buildWhatsAppOrderUrl(message, phone);
 };
 
+/** Вопрос менеджеру о рассрочке на товар. */
+export const buildInstallmentWhatsAppUrl = ({ title, priceLabel, slug, phone }: ProductOrderInput) => {
+  const productLink = buildProductLink(slug);
+  const message = [
+    "Здравствуйте! Хочу купить в рассрочку, подскажите условия.",
+    `Товар: ${title}`,
+    `Цена: ${priceLabel}`,
+    productLink ? `Ссылка: ${productLink}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return buildWhatsAppOrderUrl(message, phone);
+};
+
 export const buildCartWhatsAppOrderUrl = ({
   items,
   totalLabel,

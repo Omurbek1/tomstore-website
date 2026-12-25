@@ -161,7 +161,7 @@ function buildFaqItems(locale: string, district: ReturnType<typeof getDistrict>,
     },
     {
       q: `Is installment available in ${district.nameEn}?`,
-      a: `Yes, installment is available for all regions of Kyrgyzstan including ${district.nameEn}. Interest-free options available.`,
+      a: `Yes, installment is available for all regions of Kyrgyzstan including ${district.nameEn}. From 3 to 12 months, message a manager for details.`,
     },
   ];
 

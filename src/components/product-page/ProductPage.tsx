@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import {
   IconBrandWhatsapp,
   IconCoin,
+  IconCreditCard,
   IconHeart,
   IconHeartFilled,
   IconMapPin,
@@ -30,7 +31,7 @@ import { openChat } from "@utils/openChat";
 import { track } from "@utils/analytics";
 import { bonusFor } from "@utils/bonus";
 import type { StorefrontBonusTerms } from "@utils/__api__/storefront";
-import { buildProductWhatsAppOrderUrl } from "@utils/whatsappOrder";
+import { buildInstallmentWhatsAppUrl, buildProductWhatsAppOrderUrl } from "@utils/whatsappOrder";
 import { productContent } from "./content";
 import Gallery from "./Gallery";
 import VariantPicker from "./VariantPicker";
@@ -150,6 +151,8 @@ export default function ProductPage({
     slug: product.slug,
     branchName: showBranch ? branchName : undefined,
   });
+
+  const installmentUrl = buildInstallmentWhatsAppUrl({ title, priceLabel: formatCurrency(price, 0), slug: product.slug });
 
   const variantAttributes = variant?.attributes?.length ? variant.attributes : undefined;
   const { specs, notes } = productContent(product.title, [...(variantAttributes ?? []), ...(product.attributes ?? [])]);
@@ -279,6 +282,18 @@ export default function ProductPage({
                 {t("deliveryText")}. <Link href={"/dostavka" as never}>{t("deliveryLink")}</Link>
               </span>
             </li>
+            {stock !== "none" && price > 0 && (
+              <li>
+                <IconCreditCard size={24} stroke={1.7} aria-hidden />
+                <span>
+                  <b>{t("installment")}</b>
+                  {t("installmentText")}{" "}
+                  <a href={installmentUrl} target="_blank" rel="noopener noreferrer">
+                    {t("installmentLink")}
+                  </a>
+                </span>
+              </li>
+            )}
             {warranty && (
               <li>
                 <IconShieldCheck size={24} stroke={1.7} aria-hidden />
