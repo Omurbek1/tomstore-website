@@ -36,6 +36,8 @@ interface Product {
   hasSpin?: boolean;
   /** Кадры съёмки по кругу, по порядку (только на странице товара). */
   spinPhotos?: string[];
+  /** Адрес 3D-модели от ИИ (только на странице товара). */
+  model3d?: string | null;
   /** Принтер ↔ расходники к нему. */
   compatibleProducts?: Product[];
   unit?: any;

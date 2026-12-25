@@ -1,3 +1,4 @@
+import { modelSrc } from "@component/model3d/modelName";
 import { cache } from "react";
 import { QueryClient, queryOptions, infiniteQueryOptions } from "@tanstack/react-query";
 
@@ -85,6 +86,8 @@ type StorefrontProductDetails = StorefrontProductCard & {
   priceRange?: StorefrontPriceRange | null;
   photos?: ProductPhoto[];
   spinPhotos?: string[];
+  /** 3D-модель от ИИ (.glb), одобренная сотрудником. */
+  model3dUrl?: string | null;
   compatibleProducts?: StorefrontProductCard[];
 };
 
@@ -515,6 +518,7 @@ const mapStorefrontProductDetails = (
   videoUrl: product.videoUrl || null,
   photos: product.photos?.length ? product.photos : undefined,
   spinPhotos: product.spinPhotos?.length ? product.spinPhotos : undefined,
+  model3d: modelSrc(product.model3dUrl),
   compatibleProducts: (product.compatibleProducts || []).map(mapStorefrontProduct),
   branchPrices: mapBranchPrices(product.branchPrices),
   priceRange:

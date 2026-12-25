@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { IconChevronLeft, IconChevronRight, IconPlayerPlayFilled, IconRotate360, IconX, IconZoomIn } from "@tabler/icons-react";
 import NextImage from "@component/NextImage";
+import Model3d from "@component/model3d/Model3d";
 import Spin from "@component/spin/Spin";
 import type { ProductPhoto } from "@models/product.model";
 import { resolveVideoEmbed } from "./videoEmbed";
@@ -11,10 +12,10 @@ import styles from "./ProductPage.module.css";
 
 const FALLBACK = "/assets/images/products/no-photo.webp";
 
-type Props = { photos: ProductPhoto[]; title: string; videoUrl?: string | null; spin?: string[]; percent: number };
+type Props = { photos: ProductPhoto[]; title: string; videoUrl?: string | null; spin?: string[]; model3d?: string | null; percent: number };
 
 /** Галерея: лента листается пальцем, по нажатию — крупное фото. */
-export default function Gallery({ photos, title, videoUrl, spin, percent }: Props) {
+export default function Gallery({ photos, title, videoUrl, spin, model3d, percent }: Props) {
   const t = useTranslations("productPage");
   const track = useRef<HTMLDivElement>(null);
   const zoom = useRef<HTMLDialogElement>(null);
@@ -94,7 +95,9 @@ export default function Gallery({ photos, title, videoUrl, spin, percent }: Prop
         </div>
         {/* Кадры грузим только по нажатию: 24 фото — лишний трафик остальным. */}
         {spin && spinning && <Spin frames={spin} title={title} poster={photos[0]?.medium} />}
-        {spin && (
+        {/* Своя съёмка — настоящий товар, она важнее модели от ИИ. */}
+        {!spin && model3d && spinning && <Model3d src={model3d} title={title} />}
+        {(spin || model3d) && (
           <button type="button" className={styles.spinToggle} aria-pressed={spinning} onClick={() => setSpinning((s) => !s)}>
             {spinning ? <IconX size={20} aria-hidden /> : <IconRotate360 size={20} aria-hidden />}
             {t(spinning ? "spinClose" : "spin")}
