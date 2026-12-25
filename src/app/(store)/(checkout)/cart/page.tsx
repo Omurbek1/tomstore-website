@@ -14,10 +14,11 @@ import { Button } from "@component/buttons";
 import Typography, { Paragraph } from "@component/Typography";
 import { CartProductRow } from "@component/product-cards";
 // CUSTOM HOOK
-import { useCartItems, useCartTotal } from "@hook/useCart";
+import CartMissing from "@component/branch/CartMissing";
+import { useCartTotal, useStoreCart } from "@hook/useCart";
 import useCurrency from "@hook/useCurrency";
 import { buildCartWhatsAppOrderUrl } from "@utils/whatsappOrder";
-import { useStoreWhatsAppPhone } from "@hook/useStoreWhatsAppPhone";
+import { useStoreContacts } from "@hook/useStoreContacts";
 import { useBranch } from "@context/BranchContext";
 import { Link } from "@i18n/navigation";
 
@@ -37,7 +38,7 @@ const MobileStickyBar = styled.div`
 `;
 
 export default function Cart() {
-  const cart = useCartItems();
+  const { cart, items } = useStoreCart();
   const cartTotal = useCartTotal();
   const t = useTranslations("checkout.cart");
   const tOrder = useTranslations("checkout.order");
@@ -46,9 +47,9 @@ export default function Cart() {
   const tBranch = useTranslations("branch");
   const { activeBranch, branches } = useBranch();
   const branchName = branches.length > 1 ? activeBranch?.name : undefined;
-  const whatsappPhone = useStoreWhatsAppPhone();
+  const { whatsapp: whatsappPhone } = useStoreContacts();
   const whatsappOrderHref = buildCartWhatsAppOrderUrl({
-    items: cart,
+    items,
     totalLabel: formatCurrency(cartTotal),
     comment,
     branchName,
@@ -77,8 +78,9 @@ export default function Cart() {
 
   return (
     <Fragment>
+      <CartMissing />
       {/* Mobile sticky checkout bar */}
-      <MobileStickyBar>
+      {items.length > 0 && <MobileStickyBar>
         <FlexBox justifyContent="space-between" alignItems="center" mb="0.5rem">
           <Typography fontWeight="600">{t("total")}</Typography>
           <Typography fontSize="18px" fontWeight="700" color="primary.main">
@@ -104,11 +106,11 @@ export default function Cart() {
             WhatsApp
           </Button>
         </FlexBox>
-      </MobileStickyBar>
+      </MobileStickyBar>}
 
-      <Grid container spacing={6}>
+      {items.length > 0 && <Grid container spacing={6}>
         <Grid item lg={8} md={8} xs={12}>
-          {cart.map((item) => (
+          {items.map((item) => (
             <CartProductRow
               mb="1.5rem"
               id={item.id}
@@ -180,7 +182,7 @@ export default function Cart() {
             </Button>
           </Card1>
         </Grid>
-      </Grid>
+      </Grid>}
     </Fragment>
   );
 }

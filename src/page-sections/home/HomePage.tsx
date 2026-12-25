@@ -1,72 +1,39 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { HomeBranchPriceSync } from "@component/branch/BranchPriceSync";
 import { getNavCounts } from "@lib/navCounts";
-import type Product from "@models/product.model";
-import {
-  getCategories,
-  getSafeStorefrontHome,
-  mapStorefrontProduct,
-  type StorefrontHomeResponse,
-} from "@utils/__api__/storefront";
-import {
-  Advantages,
-  Bento,
-  CategoryTiles,
-  HallBanner,
-  ProductRow,
-  SaleStrip,
-  StoreMap,
-  Tasks,
-  TASKS,
-} from "./v2/blocks";
+import { getCategories, getSafeStorefrontHome } from "@utils/__api__/storefront";
+import { Advantages, Bento, HallBanner } from "./v2/blocks";
+import { homeRows, TASK_HREFS } from "./v2/homeRows";
+import { CategoryTiles, ProductRow, SaleStrip, StoreMap, Tasks } from "./v2/storeBlocks";
 import styles from "./v2/Home.module.css";
 
-const ROW_SIZE = 10;
-const ROW_COLUMNS = 5;
-
-/** Товары для главной: только с фото, без повторов и без нулевого остатка. */
-const pick = (raw: StorefrontHomeResponse["newProducts"] | undefined, used: Set<string>): Product[] => {
-  const out: Product[] = [];
-  for (const item of raw ?? []) {
-    if (!item.mainImage || used.has(item.id) || out.length >= ROW_SIZE) continue;
-    const product = mapStorefrontProduct(item);
-    if (product.quantity === 0 && product.availabilityLabel !== "Под заказ") continue;
-    out.push(product);
-  }
-  // На компьютере в ряду пять карточек: неполный второй ряд не показываем.
-  const full = out.length > ROW_COLUMNS ? out.slice(0, out.length - (out.length % ROW_COLUMNS)) : out;
-  full.forEach((product) => used.add(String(product.id)));
-  return full;
-};
-
-/** Главная. Порядок блоков — ТЗ владельца; блок без данных не показывается. */
+/**
+ * Главная. Порядок блоков — ТЗ владельца; блок без данных не показывается.
+ * Страница статическая, с товарами основного магазина; блоки из storeBlocks
+ * подменяют их, когда покупатель выбрал другой магазин.
+ */
 export default async function HomePage() {
   const [home, categories, counts, locale, t] = await Promise.all([
     getSafeStorefrontHome(),
     getCategories().catch(() => []),
-    getNavCounts([...TASKS.map((task) => task.href), "/catalog/printers"]),
+    getNavCounts([...Object.values(TASK_HREFS), "/catalog/printers"]),
     getLocale(),
     getTranslations("homePage"),
   ]);
 
-  const used = new Set<string>();
-  const sale = pick(home.saleProducts, used);
-  const fresh = pick(home.newProducts, used);
-  const popular = pick([...(home.popularProducts ?? []), ...(home.recommendedProducts ?? [])], used);
+  const rows = homeRows(home);
 
   return (
     <main className={styles.page}>
-      <HomeBranchPriceSync />
-      <SaleStrip products={sale} locale={locale} />
+      <SaleStrip rows={rows} />
       <div className={styles.container}>
         {/* Заголовок из CRM — на русском; для ky/en берём перевод. */}
         <Bento title={locale === "ru" ? home.hero?.title : undefined} />
         <CategoryTiles categories={categories} counts={counts} />
         <HallBanner />
         <Tasks counts={counts} />
-        <ProductRow id="home-sale" title={t("saleTitle")} href="/catalog/sale" products={sale} />
-        <ProductRow id="home-new" title={t("newTitle")} href="/catalog?sort=newest" products={fresh} />
-        <ProductRow id="home-popular" title={t("popularTitle")} href="/catalog" products={popular} />
+        <ProductRow id="home-sale" title={t("saleTitle")} href="/catalog/sale" row="sale" rows={rows} />
+        <ProductRow id="home-new" title={t("newTitle")} href="/catalog?sort=newest" row="fresh" rows={rows} />
+        <ProductRow id="home-popular" title={t("popularTitle")} href="/catalog" row="popular" rows={rows} />
         <Advantages />
         <StoreMap />
       </div>

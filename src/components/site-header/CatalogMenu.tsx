@@ -8,6 +8,7 @@ import localizeNavigations from "@utils/localizeNavigations";
 import { useNavCounts } from "@hook/useNavCounts";
 import { storefrontCategoriesQueryOptions } from "@utils/__api__/storefront";
 import IntentLink from "@component/IntentLink";
+import { useBranch } from "@context/BranchContext";
 import BranchPicker from "@component/branch/BranchPicker";
 import styles from "./SiteHeader.module.css";
 
@@ -37,7 +38,8 @@ export default function CatalogMenu({ onNavigate }: { onNavigate: () => void }) 
   }, [allT, counts]);
   const [activeId, setActiveId] = useState(groups[0]?.id);
   const active = groups.find((g) => g.id === activeId) ?? groups[0];
-  const { data: categories = [] } = useQuery(storefrontCategoriesQueryOptions());
+  const { branchParam } = useBranch();
+  const { data: categories = [] } = useQuery(storefrontCategoriesQueryOptions(branchParam));
   const live = categories.filter((c) => c.totalProducts);
 
   return (

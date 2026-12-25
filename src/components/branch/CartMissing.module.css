@@ -1,0 +1,30 @@
+.root {
+  margin: 0 0 1.5rem;
+  padding: 16px;
+  border: 1px solid var(--border-color, #e3e9ef);
+  border-left: 4px solid #ef8121;
+  border-radius: 12px;
+  background: var(--surface-paper, #fff);
+  color: var(--text-primary, #2b3445);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.root p {
+  margin: 0;
+}
+.root ul {
+  margin: 8px 0;
+  padding-left: 18px;
+}
+.remove {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--link, #0f006e);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

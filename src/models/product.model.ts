@@ -89,6 +89,8 @@ interface Product {
     /** Цены видов в этом магазине: вид → цена (у товара с видами). */
     variantPrices?: Record<string, { price: number; oldPrice: number | null }>;
   }>;
+  /** false — в выбранном магазине товара нет, цена — магазина priceBranchId. */
+  soldInBranch?: boolean;
   priceRange?: { low: number; high: number } | null;
 }
 

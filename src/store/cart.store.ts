@@ -20,6 +20,11 @@ export interface CartItem {
   productId?: string;
   /** Вид товара (цвет/память) — заказ уходит с ним. */
   variantId?: string | null;
+  /**
+   * true — в выбранном магазине товара нет: в заказ и сумму не входит.
+   * Нет значения — ещё не проверяли (CartBranchSync проверит).
+   */
+  missing?: boolean;
 }
 
 export interface CartState {
@@ -30,6 +35,7 @@ export type CartRepriceUpdate = {
   id: string | number;
   price: number;
   branchId: string | null;
+  missing: boolean;
 };
 
 interface CartStore extends CartState {
@@ -50,7 +56,8 @@ function changeCartAmount(cart: CartItem[], updatedItem: CartItem) {
   const itemExists = cart.some((item) => item.id === updatedItem.id);
 
   if (!itemExists) {
-    return [...cart, updatedItem];
+    // Магазин известен — товар взяли из его каталога, проверять нечего.
+    return [...cart, updatedItem.branchId ? { missing: false, ...updatedItem } : updatedItem];
   }
 
   return cart.map((item) =>
@@ -108,7 +115,7 @@ export const useCartStore = create<CartStore>()(
           cart: state.cart.map((item) => {
             const update = byId.get(String(item.id));
             return update
-              ? { ...item, price: update.price, branchId: update.branchId }
+              ? { ...item, price: update.price, branchId: update.branchId, missing: update.missing }
               : item;
           }),
         }));

@@ -9,7 +9,7 @@ type ProductOrderInput = {
   slug?: string;
   /** Магазин, по цене которого оформляется заказ. */
   branchName?: string;
-  /** WhatsApp компании из /storefront/config; нет — номер из env сайта. */
+  /** WhatsApp выбранного магазина (useStoreContacts); нет — номер сайта. */
   phone?: string | null;
 };
 
@@ -27,8 +27,8 @@ const buildProductLink = (slug?: string) => {
   return SITE_URL ? `${SITE_URL}${path}` : path;
 };
 
-export const buildWhatsAppOrderUrl = (message: string, configPhone?: string | null) => {
-  const phone = resolveWhatsAppPhone(configPhone);
+export const buildWhatsAppOrderUrl = (message: string, storePhone?: string | null) => {
+  const phone = String(storePhone || "").replace(/\D/g, "") || resolveWhatsAppPhone();
   const encodedMessage = encodeURIComponent(message);
 
   return phone

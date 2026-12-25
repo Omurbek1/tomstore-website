@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import OrderSummaryCard from "@component/checkout/OrderSummaryCard";
-import { useCartItems, useCartTotal } from "@hook/useCart";
+import { useStoreCart, useCartTotal } from "@hook/useCart";
 
 /**
  * Состав заказа по ценам выбранного магазина (корзина переоценивается при
@@ -11,7 +11,7 @@ import { useCartItems, useCartTotal } from "@hook/useCart";
  */
 export default function CheckoutSummary() {
   const t = useTranslations("checkout.order");
-  const cart = useCartItems();
+  const cart = useStoreCart().items;
   const total = useCartTotal();
 
   if (!cart.length) return null;

@@ -8,13 +8,12 @@ import Breadcrumbs from "@component/seo/Breadcrumbs";
 import { ALL_REGIONS, GEO_CATEGORIES, MAJOR_CITIES, getRegion, getDistrict, getGeoCategory, getMajorCity, isCategorySlug, regionOblique } from "@data/geo";
 import { getProductFilter, getFiltersForCategory } from "@data/productFilters";
 import { CategoryCard, SettlementLink } from "./DistrictStyles";
-import { DistrictHero, BadgeRow, Badge, FaqItem, FilterSeoBox, FilterHero, ProductGrid } from "./styles";
+import { DistrictHero, BadgeRow, Badge, FaqItem, FilterSeoBox, FilterHero } from "./styles";
 import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
 import { buildFallbackMetadata, pageTitle } from "@lib/seoMetadata";
 import Link from "next/link";
 import { getSafeStorefrontCatalog, mapStorefrontProduct } from "@utils/__api__/storefront";
-import BranchPriceText from "@component/branch/BranchPriceText";
-import { CatalogBranchPriceSync } from "@component/branch/BranchPriceSync";
+import StoreProducts from "@component/branch/StoreProducts";
 type Props = { params: Promise<{ locale: string; region: string; district: string }> };
 
 export function generateStaticParams() {
@@ -153,9 +152,9 @@ export default async function DistrictPage({ params }: Props) {
     const homeLabel = isEn ? "Home" : "Главная";
     const catName   = isEn ? cat.nameEn : cat.nameRu;
 
-    const branchSyncParams = { q: filter.apiQuery, pageSize: 12 };
+    const listParams = { q: filter.apiQuery, pageSize: 12 };
 
-    const catalog = await getSafeStorefrontCatalog(branchSyncParams);
+    const catalog = await getSafeStorefrontCatalog(listParams);
     const products = (catalog?.items ?? []).map(mapStorefrontProduct);
 
     const faqItems = isEn
@@ -206,33 +205,14 @@ export default async function DistrictPage({ params }: Props) {
             </BadgeRow>
           </FilterHero>
 
-          {products.length > 0 && (
-            <Box mb="2rem">
-              <H2 fontSize="18px" mb="1rem">
-                {isEn ? `${filter.nameEn} Laptops — Available Now` : `Ноутбуки ${filter.nameRu} — в наличии`}
-              </H2>
-              <CatalogBranchPriceSync params={branchSyncParams} />
-              <ProductGrid>
-                {products.slice(0, 12).map((p: any) => (
-                  <Link key={p.id} href={`/${locale}/product/${p.slug}`}>
-                    {p.imgUrl && (
-                      <img src={p.imgUrl} alt={`${p.title} в Бишкеке`} loading="lazy" />
-                    )}
-                    <div className="title">{p.title}</div>
-                    <div className="price"><BranchPriceText id={p.id} price={p.price} oldPrice={p.oldPrice} /></div>
-                  </Link>
-                ))}
-              </ProductGrid>
-              <Box textAlign="center">
-                <Link
-                  href={`/${locale}${cat.catalogPath}`}
-                  style={{ fontSize: 14, color: "#1565c0", fontWeight: 600, textDecoration: "none" }}
-                >
-                  {isEn ? `View all ${catName.toLowerCase()} →` : `Смотреть все ${cat.nameRu.toLowerCase()} →`}
-                </Link>
-              </Box>
-            </Box>
-          )}
+          <StoreProducts
+            heading={isEn ? `${filter.nameEn} Laptops — Available Now` : `Ноутбуки ${filter.nameRu} — в наличии`}
+            params={listParams}
+            products={products}
+            limit={12}
+            altSuffix="в Бишкеке"
+            more={{ href: `/${locale}${cat.catalogPath}`, label: isEn ? `View all ${catName.toLowerCase()} →` : `Смотреть все ${cat.nameRu.toLowerCase()} →` }}
+          />
 
           <FilterSeoBox>
             <h2>{isEn ? `About ${filter.nameEn} Laptops` : `О ноутбуках ${filter.nameRu}`}</h2>

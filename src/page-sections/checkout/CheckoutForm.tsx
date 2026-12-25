@@ -8,9 +8,10 @@ import { Card1 } from "@component/Card1";
 import Typography from "@component/Typography";
 import { Link } from "@i18n/navigation";
 import { useBranch } from "@context/BranchContext";
-import { useCartItems, useCartTotal, useClearCart } from "@hook/useCart";
+import CartMissing from "@component/branch/CartMissing";
+import { useCartTotal, useClearCart, useStoreCart } from "@hook/useCart";
 import useCurrency from "@hook/useCurrency";
-import { useStoreWhatsAppPhone } from "@hook/useStoreWhatsAppPhone";
+import { useStoreContacts } from "@hook/useStoreContacts";
 import { StorefrontRequestError, submitStorefrontRequest } from "@utils/__api__/storefront";
 import { formatKgPhone, isValidKgPhone, toKgE164 } from "@utils/phoneKg";
 import { track } from "@utils/analytics";
@@ -45,11 +46,11 @@ const shortNumber = (id: string) => id.replace(/-/g, "").slice(0, 8).toUpperCase
 export default function CheckoutForm() {
   const [form] = Form.useForm<CheckoutValues>();
   const t = useTranslations("checkout.order");
-  const cart = useCartItems();
+  const { cart, items } = useStoreCart();
   const cartTotal = useCartTotal();
   const clearCart = useClearCart();
   const formatCurrency = useCurrency();
-  const whatsappPhone = useStoreWhatsAppPhone();
+  const { whatsapp: whatsappPhone } = useStoreContacts();
   const { activeBranch, branches, locked, selectBranch } = useBranch();
   const deliveryType = Form.useWatch("deliveryType", form) ?? "pickup";
   const comment = Form.useWatch("comment", form) ?? "";
@@ -67,7 +68,7 @@ export default function CheckoutForm() {
 
   const canPickStore = branches.length > 1 && !locked;
   const whatsappOrderHref = buildCartWhatsAppOrderUrl({
-    items: cart,
+    items,
     totalLabel: formatCurrency(cartTotal),
     comment,
     branchName: branches.length > 1 ? activeBranch?.name : undefined,
@@ -75,14 +76,14 @@ export default function CheckoutForm() {
   });
 
   const handleSubmit = async (values: CheckoutValues) => {
-    if (submitting || !cart.length) return;
+    if (submitting || !items.length) return;
     setSubmitting(true);
     setError(null);
     try {
       const result = await submitStorefrontRequest(
         {
           type: "order",
-          items: cart.map((item) => ({
+          items: items.map((item) => ({
             productId: item.productId || String(item.id),
             variantId: item.variantId ?? null,
             qty: item.qty,
@@ -100,7 +101,7 @@ export default function CheckoutForm() {
       );
       track("purchase", {
         orderId: result.requestId,
-        items: cart.map((item) => ({
+        items: items.map((item) => ({
           id: item.productId ?? item.id,
           name: item.name,
           price: item.price,
@@ -162,6 +163,7 @@ export default function CheckoutForm() {
       initialValues={initialValues}
       onFinish={handleSubmit}
       requiredMark={false}>
+      <CartMissing />
       <Card1 mb="2rem">
         <Typography fontWeight="600" mb="1rem">
           {t("contacts")}
@@ -259,11 +261,12 @@ export default function CheckoutForm() {
       {error ? <Alert type="error" showIcon message={error} style={{ marginBottom: 16 }} /> : null}
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <Button type="primary" htmlType="submit" size="large" loading={submitting} style={{ flex: "1 1 220px" }}>
+        <Button type="primary" htmlType="submit" size="large" disabled={!items.length} loading={submitting} style={{ flex: "1 1 220px" }}>
           {t("submit")} · {formatCurrency(cartTotal)}
         </Button>
         <Button
           size="large"
+          disabled={!items.length}
           href={whatsappOrderHref}
           target="_blank"
           rel="noopener noreferrer"

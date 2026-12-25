@@ -22,10 +22,10 @@ export default function BranchPricesList({ branchPrices, variantId }: Props) {
   const locale = useLocale();
   const { activeBranch, defaultBranch, selectBranch, branches, locked } = useBranch();
 
-  // Домен одного магазина — сравнивать не с чем.
-  if (locked || branchPrices.length < 2) return null;
-
   const activeId = activeBranch?.id ?? defaultBranch?.id;
+  // Домен одного магазина или товар только в выбранном — сравнивать не с чем.
+  if (locked || !branchPrices.some((row) => row.branchId !== activeId)) return null;
+
   const knownBranchIds = new Set(branches.map((branch) => branch.id));
 
   return (

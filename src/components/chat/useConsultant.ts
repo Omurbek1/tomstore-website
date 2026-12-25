@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import type { CardProduct } from "@component/product-card";
 import { useBranch } from "@context/BranchContext";
-import { TOMSTORE_CONTACTS } from "@data/contacts";
+import { useStoreContacts } from "@hook/useStoreContacts";
 import { track } from "@utils/analytics";
 import {
   ChatError,
@@ -26,6 +26,7 @@ const failure = (error: unknown): ChatFailure =>
 export function useConsultant() {
   const lang = useLocale() === "ky" ? "ky" : "ru";
   const { branchParam } = useBranch();
+  const store = useStoreContacts();
   const session = useRef<SessionResponse | null>(null);
   const starting = useRef<Promise<SessionResponse> | null>(null);
   const [ready, setReady] = useState(false);
@@ -111,7 +112,7 @@ export function useConsultant() {
   // обычный номер магазина.
   const whatsapp =
     link.url ||
-    `https://wa.me/${TOMSTORE_CONTACTS.whatsapp}${
+    `https://wa.me/${store.whatsapp}${
       link.summary ? `?text=${encodeURIComponent(link.summary)}` : ""
     }`;
 

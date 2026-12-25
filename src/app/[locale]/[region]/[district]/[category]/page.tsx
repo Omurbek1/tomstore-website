@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GeoHero, BadgeRow, Badge, SeoTextBox, FaqItem, RelatedGrid } from "./styles";
@@ -18,9 +17,7 @@ import {
   isCategorySlug,
 } from "@data/geo";
 import { getSafeStorefrontCatalog, mapStorefrontProduct } from "@utils/__api__/storefront";
-import BranchPriceText from "@component/branch/BranchPriceText";
-import { CatalogBranchPriceSync } from "@component/branch/BranchPriceSync";
-import { ProductCard } from "./CategoryStyles";
+import StoreProducts from "@component/branch/StoreProducts";
 
 import { OG_IMAGES, SITE_URL } from "@lib/siteUrl";
 import { buildFallbackMetadata, pageTitle } from "@lib/seoMetadata";
@@ -233,8 +230,8 @@ export default async function GeoCategoryPage({ params }: Props) {
     : `Купить ${cat.nameRu.toLowerCase()} ${district.inRu} — доставка ${district.deliveryDays}`;
 
   // Fetch real products from catalog
-  const branchSyncParams = { category: cat.catalogPath.replace("/catalog/", "") };
-  const catalogData = await getSafeStorefrontCatalog(branchSyncParams);
+  const listParams = { category: cat.catalogPath.replace("/catalog/", "") };
+  const catalogData = await getSafeStorefrontCatalog(listParams);
   const products = (catalogData?.items ?? []).slice(0, 6).map(mapStorefrontProduct);
 
   const seoTexts  = buildSeoText(locale, district, region, cat);
@@ -302,58 +299,19 @@ export default async function GeoCategoryPage({ params }: Props) {
         </GeoHero>
 
         {/* Real products */}
-        {products.length > 0 && (
-          <Box mb="2.5rem">
-            <H2 fontSize="18px" mb="1.25rem">
-              {isEn
+        <StoreProducts
+          heading={isEn
                 ? `${cat.nameEn} available in catalog`
                 : isKy
                 ? `Каталогдогу ${cat.nameKy.toLowerCase()}`
                 : `${cat.nameRu} — доступны для заказа`}
-            </H2>
-            <CatalogBranchPriceSync params={branchSyncParams} />
-            <Grid container spacing={4}>
-              {products.map((product: any) => (
-                <Grid item lg={2} sm={4} xs={6} key={product.id}>
-                  <ProductCard borderRadius={12}>
-                    {product.imgUrl && (
-                      <Image
-                        src={product.imgUrl}
-                        alt={`${product.title} ${inCity}`}
-                        width={320}
-                        height={320}
-                        quality={80}
-                        sizes="(max-width: 768px) 50vw, 16vw"
-                        loading="lazy"
-                        unoptimized
-                      />
-                    )}
-                    <div className="body">
-                      <div className="pname">{product.title}</div>
-                      <div className="price">
-                        <BranchPriceText id={product.id} price={product.price} oldPrice={product.oldPrice} />
-                      </div>
-                      <Link
-                        href={`/${locale}/product/${product.slug}`}
-                        className="cta"
-                      >
-                        {isEn ? "Order" : isKy ? "Буюртма" : "Заказать"}
-                      </Link>
-                    </div>
-                  </ProductCard>
-                </Grid>
-              ))}
-            </Grid>
-            <Box mt="1rem" textAlign="center">
-              <Link
-                href={`/${locale}${cat.catalogPath}`}
-                style={{ fontSize: 14, color: "#1565c0", fontWeight: 600, textDecoration: "none" }}
-              >
-                {isEn ? `View all ${cat.nameEn.toLowerCase()} →` : isKy ? `Бардык ${cat.nameKy.toLowerCase()} →` : `Смотреть все ${cat.nameRu.toLowerCase()} →`}
-              </Link>
-            </Box>
-          </Box>
-        )}
+          params={listParams}
+          products={products}
+          limit={6}
+          altSuffix={inCity}
+          more={{ href: `/${locale}${cat.catalogPath}`, label: isEn ? `View all ${cat.nameEn.toLowerCase()} →` : isKy ? `Бардык ${cat.nameKy.toLowerCase()} →` : `Смотреть все ${cat.nameRu.toLowerCase()} →` }}
+          cta={isEn ? "Order" : isKy ? "Буюртма" : "Заказать"}
+        />
 
         {/* SEO text */}
         <SeoTextBox>

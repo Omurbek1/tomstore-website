@@ -26,16 +26,14 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@i18n/navigation";
 import Spin from "@component/spin/Spin";
 import ProductCard, { getStockState } from "@component/product-card";
-import { useBranch, useBranchPrice } from "@context/BranchContext";
+import { useBranch } from "@context/BranchContext";
 import { useCartItemById, useChangeCartAmount } from "@hook/useCart";
 import useCurrency from "@hook/useCurrency";
 import { useSpecs } from "@hook/useSpecs";
-import { useStoreWhatsAppPhone } from "@hook/useStoreWhatsAppPhone";
+import { useStoreContacts } from "@hook/useStoreContacts";
 import type Product from "@models/product.model";
-import { resolveWhatsAppPhone } from "@lib/storeBrand";
 import { storefrontProductQueryOptions } from "@utils/__api__/storefront";
 import { openChat } from "@utils/openChat";
-import { useBranchPricesStore } from "../../store/branchPrices.store";
 import { useThemeStore } from "../../store/themeStore";
 import CompareDialog from "./CompareDialog";
 import type { SceneControls, SceneZone } from "./Scene";
@@ -94,9 +92,6 @@ export default function Hall({ zones }: { zones: HallZone[] }) {
   const formatCurrency = useCurrency();
   const isDark = useThemeStore((s) => s.isDark);
   const { branchParam } = useBranch();
-  const branchPrices = useBranchPricesStore((s) =>
-    branchParam ? s.prices[branchParam] : undefined,
-  );
   const supported = useSyncExternalStore(never, hasWebGL, () => true);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -118,10 +113,7 @@ export default function Hall({ zones }: { zones: HallZone[] }) {
           ? zone.products.map((p) => ({
               id: String(p.id),
               title: p.title,
-              price: formatCurrency(
-                branchPrices?.[String(p.id)]?.price ?? p.price,
-                0,
-              ),
+              price: formatCurrency(p.price, 0),
               photo: p.thumbnail,
             }))
           : Array.from({ length: SHOWROOM_SIZE }, (_, i) => ({
@@ -131,7 +123,7 @@ export default function Hall({ zones }: { zones: HallZone[] }) {
               photo: null,
             })),
       })),
-    [zones, t, formatCurrency, branchPrices],
+    [zones, t, formatCurrency],
   );
 
   const zone = zones[active];
@@ -377,7 +369,7 @@ function AskPanel({
   plain?: boolean;
 }) {
   const t = useTranslations("hall");
-  const phone = useStoreWhatsAppPhone();
+  const { whatsapp } = useStoreContacts();
   const name = t(`zones.${zoneKey}`);
   const message = t("askMessage", { name });
   return (
@@ -387,7 +379,7 @@ function AskPanel({
       <div className={styles.actions}>
         <a
           className={styles.whatsapp}
-          href={`https://wa.me/${resolveWhatsAppPhone(phone)}?text=${encodeURIComponent(message)}`}
+          href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -421,11 +413,7 @@ function ProductPanel({
   const formatCurrency = useCurrency();
   const { summary } = useSpecs();
   const { activeBranch } = useBranch();
-  const { price, oldPrice } = useBranchPrice(
-    product.id,
-    product.price,
-    product.oldPrice,
-  );
+  const { price, oldPrice } = product;
   const qty = useCartItemById(product.id)?.qty ?? 0;
   const changeCartAmount = useChangeCartAmount();
   const stock = getStockState(product);

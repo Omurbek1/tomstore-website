@@ -10,7 +10,7 @@ import CategorySeo from "@component/seo/CategorySeo";
 import navigations from "@data/navigations";
 import localizeNavigations from "@utils/localizeNavigations";
 import { buildCatalogBreadcrumbs } from "@utils/buildCatalogBreadcrumbs";
-import { getCategories } from "@utils/__api__/storefront";
+import { ALL_STORES, getCategories } from "@utils/__api__/storefront";
 import type Category from "@models/category.model";
 import { getTranslations } from "next-intl/server";
 
@@ -80,7 +80,7 @@ const resolveCatalogQuery = async (locale: string, segments: string[]) => {
   // Адрес самой категории CRM (/catalog/monitory) — её имя, а не слаг.
   const crmCategory = CATALOG_TARGETS[path]
     ? undefined
-    : (await getCategories().catch((): Category[] => [])).find((c) => c.slug === safeDecodeURIComponent(lastSegment));
+    : (await getCategories(ALL_STORES).catch((): Category[] => [])).find((c) => c.slug === safeDecodeURIComponent(lastSegment));
   const segmentQuery = crmCategory?.name ?? normalizeCatalogSegment(lastSegment);
 
   // Get the title in the user's locale for display

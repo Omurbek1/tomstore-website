@@ -19,7 +19,7 @@ import { H5, SemiSpan } from "../Typography";
 import ProductQuickView from "@component/products/ProductQuickView";
 import { useCartItemById, useChangeCartAmount } from "@hook/useCart";
 import { useIsWishlisted, useToggleWishlist } from "@hook/useWishlist";
-import { useBranch, useBranchPrice } from "@context/BranchContext";
+import { useBranch } from "@context/BranchContext";
 import useCurrency from "@hook/useCurrency";
 import { useLocale, useTranslations } from "next-intl";
 import { usePrefetchStorefrontProduct } from "@hook/useStorefrontCatalog";
@@ -135,10 +135,10 @@ type ProductListCardProps = {
 export default function ProductListCard({
   id,
   off,
-  oldPrice: baseOldPrice,
+  oldPrice,
   slug,
   title,
-  price: basePrice,
+  price,
   imgUrl,
   rating,
   images,
@@ -158,7 +158,6 @@ export default function ProductListCard({
   const cartItem = useCartItemById(id);
   const productHref = `/${locale}/product/${slug}`;
   const { activeBranch } = useBranch();
-  const { price, oldPrice } = useBranchPrice(id, basePrice, baseOldPrice);
   // `price` — уже цена продажи, скидку повторно не вычитаем.
   const hasOldPrice = !!oldPrice && oldPrice > price;
   const discountPercent = hasOldPrice
