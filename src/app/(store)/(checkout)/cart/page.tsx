@@ -63,7 +63,7 @@ export default function Cart() {
         flexDirection="column"
         justifyContent="center"
         py="4rem">
-        <IconShoppingBag size={120} stroke={1} color="var(--color-primary, #0f006e)" />
+        <IconShoppingBag size={120} stroke={1} color="var(--link)" />
         <Paragraph mt="1.5rem" color="text.muted" textAlign="center" maxWidth="280px" fontSize="16px">
           {tOrder("emptyCart")}
         </Paragraph>
@@ -80,10 +80,10 @@ export default function Cart() {
     <Fragment>
       <CartMissing />
       {/* Mobile sticky checkout bar */}
-      {items.length > 0 && <MobileStickyBar>
+      {items.length > 0 && <MobileStickyBar data-covers-chat>
         <FlexBox justifyContent="space-between" alignItems="center" mb="0.5rem">
           <Typography fontWeight="600">{t("total")}</Typography>
-          <Typography fontSize="18px" fontWeight="700" color="primary.main">
+          <Typography fontSize="18px" fontWeight="700" color="primary.link">
             {formatCurrency(cartTotal)}
           </Typography>
         </FlexBox>
@@ -148,7 +148,7 @@ export default function Cart() {
               </Typography>
 
               <Box p="3px 10px" bg="primary.light" borderRadius="3px">
-                <Typography fontSize="12px" color="primary.main">
+                <Typography fontSize="12px" color="primary.link">
                   {t("note")}
                 </Typography>
               </Box>

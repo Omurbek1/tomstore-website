@@ -108,7 +108,7 @@ export default async function IgrovyeNoutbukiKyrgyzstanPage({ params }: Props) {
               href={`/${locale}/noutbuki/${f.slug}`}
               style={{
                 fontSize: 13, color: "#fff", fontWeight: 600, textDecoration: "none",
-                background: "linear-gradient(135deg, #4527a0, #6a1b9a)",
+                background: "var(--hero-bg)",
                 borderRadius: 20, padding: "6px 16px",
               }}
             >
@@ -147,7 +147,7 @@ export default async function IgrovyeNoutbukiKyrgyzstanPage({ params }: Props) {
             <Link
               key={city.href}
               href={`/${locale}${city.href}`}
-              style={{ fontSize: 13, color: "#6a1b9a", textDecoration: "none", background: "#f3e5f5", borderRadius: 20, padding: "5px 14px" }}
+              style={{ fontSize: 13, color: "var(--link)", textDecoration: "none", background: "var(--action-soft)", borderRadius: 20, padding: "5px 14px" }}
             >
               {isEn ? city.nameEn : city.nameRu}
             </Link>
@@ -166,13 +166,13 @@ export default async function IgrovyeNoutbukiKyrgyzstanPage({ params }: Props) {
                 <Link
                   href={`/${locale}/noutbuki/${region.slug}`}
                   style={{
-                    display: "block", border: "1px solid #e0e0e0", borderRadius: 12,
-                    padding: "0.75rem 1rem", fontSize: 13, color: "#6a1b9a",
-                    textDecoration: "none", fontWeight: 600, background: "#fff",
+                    display: "block", border: "1px solid var(--border-color)", borderRadius: 12,
+                    padding: "0.75rem 1rem", fontSize: 13, color: "var(--link)",
+                    textDecoration: "none", fontWeight: 600, background: "var(--surface-paper)",
                   }}
                 >
                   🎮 {isEn ? "Gaming laptops in" : "Игровые ноутбуки в"} {name}
-                  <div style={{ fontSize: 11, color: "#888", marginTop: 2 }}>
+                  <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 2 }}>
                     {isEn ? `Delivery ${region.deliveryDays}` : `Доставка ${region.deliveryDays}`}
                   </div>
                 </Link>
@@ -206,7 +206,7 @@ export default async function IgrovyeNoutbukiKyrgyzstanPage({ params }: Props) {
             <Link
               key={link.href}
               href={`/${locale}${link.href}`}
-              style={{ fontSize: 13, color: "#6a1b9a", textDecoration: "none", background: "#f3e5f5", borderRadius: 12, padding: "4px 12px" }}
+              style={{ fontSize: 13, color: "var(--link)", textDecoration: "none", background: "var(--action-soft)", borderRadius: 12, padding: "4px 12px" }}
             >
               {isEn ? link.nameEn : link.nameRu}
             </Link>

@@ -3,7 +3,7 @@
 import styled from "styled-components";
 
 export const GeoHero = styled.section`
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #0277bd 100%);
+  background: var(--hero-bg);
   border-radius: 16px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; color: #fff;
   h1 { color: #fff; margin-bottom: 0.5rem; }
   p  { color: rgba(255,255,255,0.88); font-size: 15px; line-height: 1.7; margin: 0; }
@@ -34,7 +34,7 @@ export const FaqItem = styled.details`
     color: ${({ theme }) => theme.colors.text.primary}; list-style: none;
     display: flex; justify-content: space-between; align-items: center;
     &::-webkit-details-marker { display: none; }
-    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.main}; }
+    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.link}; }
   }
   &[open] summary::after { content: "−"; }
   .answer { padding: 0 1.25rem 1rem; font-size: 13px; line-height: 1.7; color: ${({ theme }) => theme.colors.text.secondary}; }
@@ -42,7 +42,7 @@ export const FaqItem = styled.details`
 
 export const RelatedGrid = styled.div`
   display: flex; flex-wrap: wrap; gap: 0.5rem;
-  a { font-size: 13px; color: #1565c0; text-decoration: none;
-    background: #e8f0fe; border-radius: 12px; padding: 4px 12px;
-    &:hover { background: #bbdefb; } }
+  a { font-size: 13px; color: var(--link); text-decoration: none;
+    background: var(--action-soft); border-radius: 12px; padding: 4px 12px;
+    &:hover { background: var(--action-soft); } }
 `;

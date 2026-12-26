@@ -32,13 +32,13 @@ const PostCard = styled(Link)`
   border-radius: 16px;
   overflow: hidden;
   background: ${({ theme }) => theme.colors.body.paper};
-  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  box-shadow: var(--shadow-sm);
   text-decoration: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 28px rgba(0,0,0,0.13);
+    box-shadow: var(--edge-hot);
   }
 
   .cover {
@@ -52,7 +52,7 @@ const PostCard = styled(Link)`
   .cover-placeholder {
     width: 100%;
     height: 190px;
-    background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
+    background: var(--hero-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -70,7 +70,7 @@ const PostCard = styled(Link)`
   .category-badge {
     display: inline-block;
     background: ${({ theme }) => theme.colors.primary.light};
-    color: ${({ theme }) => theme.colors.primary.main};
+    color: ${({ theme }) => theme.colors.primary.link};
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -92,7 +92,7 @@ const PostCard = styled(Link)`
     transition: color 0.15s;
   }
 
-  &:hover .title { color: ${({ theme }) => theme.colors.primary.main}; }
+  &:hover .title { color: ${({ theme }) => theme.colors.primary.link}; }
 
   .excerpt {
     font-size: 13px;
@@ -122,7 +122,7 @@ const PostCard = styled(Link)`
   .arrow {
     font-size: 12px;
     font-weight: 600;
-    color: ${({ theme }) => theme.colors.primary.main};
+    color: ${({ theme }) => theme.colors.primary.link};
   }
 `;
 
@@ -153,7 +153,7 @@ const CategoryLink = styled(Link)`
   border-bottom: 1px solid ${({ theme }) => theme.colors.gray[100]};
 
   &:last-child { border-bottom: none; }
-  &:hover { color: ${({ theme }) => theme.colors.primary.main}; }
+  &:hover { color: ${({ theme }) => theme.colors.primary.link}; }
 
   .count {
     font-size: 11px;
@@ -181,7 +181,7 @@ const TagLink = styled(Link)`
 
   &:hover {
     background: ${({ theme }) => theme.colors.primary.light};
-    color: ${({ theme }) => theme.colors.primary.main};
+    color: ${({ theme }) => theme.colors.primary.link};
   }
 `;
 
@@ -194,11 +194,11 @@ const ActiveFilter = styled.div`
   border-radius: 20px;
   padding: 5px 14px;
   font-size: 13px;
-  color: ${({ theme }) => theme.colors.primary.main};
+  color: ${({ theme }) => theme.colors.primary.link};
 
   a {
     font-size: 12px;
-    color: ${({ theme }) => theme.colors.primary.main};
+    color: ${({ theme }) => theme.colors.primary.link};
     text-decoration: none;
     font-weight: 700;
     margin-left: 4px;
@@ -209,7 +209,7 @@ const ActiveFilter = styled.div`
 
 const ComingHero = styled.section`
   position: relative;
-  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
+  background: var(--hero-bg);
   border-radius: 20px;
   padding: 4rem 2rem 3.5rem;
   text-align: center;
@@ -295,20 +295,19 @@ const TopicPill = styled.span<{ $i: number }>`
 
 const CatalogBtn = styled(Link)`
   display: inline-block;
-  background: ${({ theme }) => theme.colors.body.paper};
-  color: #0f006e;
+  background: var(--brand-orange);
+  color: var(--on-orange);
   font-weight: 700;
   font-size: 15px;
   padding: 0.9rem 2.5rem;
   border-radius: 30px;
   text-decoration: none;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+  box-shadow: var(--glow-orange);
   transition: all 0.2s ease;
 
   &:hover {
-    background: #f0f4ff;
+    background: var(--brand-orange-hover);
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(0,0,0,0.28);
   }
 `;
 

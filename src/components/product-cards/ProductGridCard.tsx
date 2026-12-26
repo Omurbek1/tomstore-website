@@ -314,7 +314,7 @@ export default function ProductGridCard({
               {rating > 0 && <Rating value={rating} outof={5} color="warn" readOnly />}
 
               <FlexBox alignItems="center" mt="10px">
-                <SemiSpan pr="0.5rem" fontWeight="600" color="primary.main">
+                <SemiSpan pr="0.5rem" fontWeight="600" color="primary.link">
                   {formatCurrency(price, 0)}
                 </SemiSpan>
 

@@ -57,7 +57,7 @@ const Wrapper = styled.div`
       h4 {
         margin: 0px;
         padding-right: 0.5rem;
-        color: ${({ theme }) => theme.colors.primary.main};
+        color: ${({ theme }) => theme.colors.primary.link};
       }
       del {
         color: ${({ theme }) => theme.colors.text.hint};

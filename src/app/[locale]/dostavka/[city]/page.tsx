@@ -317,13 +317,13 @@ export default async function CityPage({ params }: Props) {
               ).map(([num, title, desc]) => (
                 <div key={num} style={{ display: "flex", gap: "1rem", marginBottom: "1rem", alignItems: "flex-start" }}>
                   <div style={{
-                    width: 32, height: 32, borderRadius: "50%", background: "#1565c0",
+                    width: 32, height: 32, borderRadius: "50%", background: "var(--action-bg)",
                     color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
                     fontSize: 14, fontWeight: 700, flexShrink: 0,
                   }}>{num}</div>
                   <div>
                     <div style={{ fontWeight: 600, fontSize: 14 }}>{title}</div>
-                    <div style={{ fontSize: 13, color: "#666", marginTop: 2 }}>{desc}</div>
+                    <div style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 2 }}>{desc}</div>
                   </div>
                 </div>
               ))}

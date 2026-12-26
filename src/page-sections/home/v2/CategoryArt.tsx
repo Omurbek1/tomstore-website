@@ -1,14 +1,15 @@
 import type { ReactNode } from "react";
 
 /**
- * Предметные картинки категорий: один стиль — белый корпус, синие детали,
- * оранжевый акцент. Свои SVG, без запросов за изображениями.
+ * Предметные картинки категорий. В тёмной теме — неоновые контуры, в светлой —
+ * белый корпус с синими деталями: цвета берутся из --art-* в tokens.css.
+ * Свои SVG, без запросов за изображениями.
  */
-const N = "#0f006e";
-const O = "#ef8121";
-const W = "#ffffff";
-const G = "#d9d6ee";
-const S = "#eceaf6";
+const N = "var(--art-main)";
+const O = "var(--art-accent)";
+const W = "var(--art-body)";
+const G = "var(--art-line)";
+const S = "var(--art-screen)";
 
 const ART: Record<string, ReactNode> = {
   laptops: (
@@ -46,7 +47,7 @@ const ART: Record<string, ReactNode> = {
       {[
         [22, N],
         [56, O],
-        [90, "#6b61b5"],
+        [90, "var(--art-extra)"],
       ].map(([x, c]) => (
         <g key={x as number} transform={`translate(${x} 0)`}>
           <rect x="8" y="10" width="14" height="16" rx="3" fill={c as string} />

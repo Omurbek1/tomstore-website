@@ -3,7 +3,7 @@
 import styled from "styled-components";
 
 export const NationalHero = styled.section`
-  background: linear-gradient(135deg, #0a1628 0%, #0d2137 40%, #0e3a5a 80%, #1565c0 100%);
+  background: var(--hero-bg);
   border-radius: 20px;
   padding: 3rem 2.5rem;
   margin-bottom: 2.5rem;
@@ -25,18 +25,18 @@ export const RegionCard = styled.div`
   border: 1px solid ${({ theme }) => theme.colors.gray[200]};
   border-radius: 14px;
   padding: 1.1rem 1rem;
-  background: #fff;
+  background: var(--surface-paper);
   transition: box-shadow 0.2s, transform 0.2s;
   text-decoration: none;
   display: block;
   color: inherit;
   &:hover {
-    box-shadow: 0 4px 16px rgba(21,101,192,0.12);
+    box-shadow: var(--edge-hot);
     transform: translateY(-2px);
-    border-color: #90caf9;
+    border-color: var(--border-color);
   }
-  .name { font-size: 14px; font-weight: 700; color: #1565c0; margin-bottom: 0.25rem; }
-  .meta { font-size: 12px; color: #888; }
+  .name { font-size: 14px; font-weight: 700; color: var(--link); margin-bottom: 0.25rem; }
+  .meta { font-size: 12px; color: var(--text-muted); }
 `;
 
 export const CategoryPill = styled.div`
@@ -48,11 +48,11 @@ export const CategoryPill = styled.div`
   padding: 0.6rem 1.25rem;
   font-size: 14px;
   font-weight: 600;
-  background: #fff;
+  background: var(--surface-paper);
   text-decoration: none;
   color: inherit;
   transition: background 0.2s;
-  &:hover { background: #e3f2fd; border-color: #90caf9; }
+  &:hover { background: var(--action-soft); border-color: var(--border-color); }
   .icon { font-size: 18px; }
 `;
 
@@ -60,18 +60,18 @@ export const DeliveryTable = styled.table`
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
-  tr:nth-child(even) td { background: #f8fafc; }
-  th { background: #1565c0; color: #fff; padding: 0.6rem 0.75rem; text-align: left; }
-  td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #e8edf2; }
-  td:last-child { color: #1565c0; font-weight: 600; }
+  tr:nth-child(even) td { background: var(--surface-muted); }
+  th { background: var(--action-bg); color: #fff; padding: 0.6rem 0.75rem; text-align: left; }
+  td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border-color); }
+  td:last-child { color: var(--link); font-weight: 600; }
 `;
 
 export const SeoBox = styled.section`
-  background: #f7fafd;
+  background: var(--surface-muted);
   border-radius: 14px;
   padding: 1.75rem 2rem;
   margin-bottom: 2rem;
-  p { font-size: 14px; line-height: 1.8; color: #444; margin-bottom: 0.75rem; &:last-child { margin: 0; } }
+  p { font-size: 14px; line-height: 1.8; color: var(--text-primary); margin-bottom: 0.75rem; &:last-child { margin: 0; } }
 `;
 
 export const FaqItem = styled.details`
@@ -82,7 +82,7 @@ export const FaqItem = styled.details`
     color: ${({ theme }) => theme.colors.text.primary}; list-style: none;
     display: flex; justify-content: space-between; align-items: center;
     &::-webkit-details-marker { display: none; }
-    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.main}; }
+    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.link}; }
   }
   &[open] summary::after { content: "−"; }
   .answer { padding: 0 1.25rem 1rem; font-size: 14px; line-height: 1.7; color: ${({ theme }) => theme.colors.text.secondary}; }

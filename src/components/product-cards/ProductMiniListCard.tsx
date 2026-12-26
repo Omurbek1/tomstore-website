@@ -73,7 +73,7 @@ export default function ProductMiniListCard(props: ProductMiniListCardProps) {
         </SemiSpan>
 
         <FlexBox alignItems="center">
-          <SemiSpan pr="0.3rem" fontWeight="600" color="primary.main" lineHeight="1">
+          <SemiSpan pr="0.3rem" fontWeight="600" color="primary.link" lineHeight="1">
             {calculateDiscount(price, off)}
           </SemiSpan>
 

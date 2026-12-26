@@ -11,7 +11,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--brand-orange);
-  box-shadow: 0 8px 24px rgba(15, 0, 110, 0.24);
+  box-shadow: 0 8px 24px rgba(8, 2, 40, 0.3), var(--glow-orange);
   color: var(--on-orange);
   cursor: pointer;
   transition: bottom 0.2s ease, background 0.2s ease;
@@ -141,6 +141,7 @@
   align-self: flex-start;
   border-bottom-left-radius: 6px;
   background: var(--surface-paper);
+  box-shadow: var(--edge);
 }
 .client {
   align-self: flex-end;
@@ -210,6 +211,7 @@
   padding: 14px;
   border-radius: 18px;
   background: var(--surface-paper);
+  box-shadow: var(--edge);
 }
 .phone label {
   display: block;

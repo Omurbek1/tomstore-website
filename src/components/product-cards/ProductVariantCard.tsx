@@ -97,7 +97,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
   maxHeight: 32,
   borderRadius: 0,
   transition: "all 0.3s",
-  color: theme.colors.primary.main,
+  color: theme.colors.primary.link,
   borderColor: theme.colors.primary.main,
   "& svg path": { fill: `${theme.colors.primary.main} !important` },
   "&:hover": {
@@ -206,7 +206,7 @@ export default function ProductVariantCard({
             </ColorBox>
 
             <FlexBox alignItems="center" mt={0.5}>
-              <Box fontWeight="600" color="primary.main" mr=".5rem">
+              <Box fontWeight="600" color="primary.link" mr=".5rem">
                 {calculateDiscount(price, off)}
               </Box>
 

@@ -3,7 +3,7 @@
 import styled from "styled-components";
 
 export const NatHero = styled.section`
-  background: linear-gradient(135deg, #004d40 0%, #00695c 60%, #00897b 100%);
+  background: var(--hero-bg);
   border-radius: 20px; padding: 3rem 2.5rem; margin-bottom: 2.5rem; color: #fff;
   h1 { color: #fff; margin-bottom: 0.75rem; }
   p  { color: rgba(255,255,255,0.88); font-size: 15px; line-height: 1.7; max-width: 680px; margin: 0; }
@@ -17,8 +17,8 @@ export const Badge = styled.div`
 `;
 
 export const SeoBox = styled.section`
-  background: #f7fafd; border-radius: 14px; padding: 1.75rem 2rem; margin-bottom: 2rem;
-  p { font-size: 14px; line-height: 1.8; color: #444; }
+  background: var(--surface-muted); border-radius: 14px; padding: 1.75rem 2rem; margin-bottom: 2rem;
+  p { font-size: 14px; line-height: 1.8; color: var(--text-primary); }
 `;
 
 export const FaqItem = styled.details`
@@ -29,7 +29,7 @@ export const FaqItem = styled.details`
     color: ${({ theme }) => theme.colors.text.primary}; list-style: none;
     display: flex; justify-content: space-between; align-items: center;
     &::-webkit-details-marker { display: none; }
-    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.main}; }
+    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.link}; }
   }
   &[open] summary::after { content: "−"; }
   .answer { padding: 0 1.25rem 1rem; font-size: 14px; line-height: 1.7; color: ${({ theme }) => theme.colors.text.secondary}; }

@@ -40,7 +40,7 @@ export default function OrderSummaryCard({
     value == null ? "-" : currency(value, 2, locale);
 
   return (
-    <Card variant='borderless' styles={{ body: { padding: 24 } }} style={{ borderRadius: 12 }}>
+    <Card variant='borderless' styles={{ body: { padding: 24 } }} style={{ borderRadius: 12, boxShadow: "var(--edge)" }}>
       {title ? (
         <Typography.Title level={5} style={{ marginTop: 0, marginBottom: items?.length ? 24 : 16 }}>
           {title}

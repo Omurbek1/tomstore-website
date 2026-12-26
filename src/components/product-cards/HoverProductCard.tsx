@@ -228,7 +228,7 @@ export default function HoverProductCard({
         )}
 
         <FlexBox alignItems="center" mt={0.5}>
-          <Box fontWeight="600" color="primary.main" mr={2}>
+          <Box fontWeight="600" color="primary.link" mr={2}>
             {calculateDiscount(price, off as number)}
           </Box>
 

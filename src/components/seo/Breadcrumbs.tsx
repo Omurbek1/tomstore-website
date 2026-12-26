@@ -28,7 +28,7 @@ const Wrapper = styled.nav`
     color: ${({ theme }) => theme.colors.text.muted};
     text-decoration: none;
     &:hover {
-      color: ${({ theme }) => theme.colors.primary.main};
+      color: ${({ theme }) => theme.colors.primary.link};
       text-decoration: underline;
     }
   }

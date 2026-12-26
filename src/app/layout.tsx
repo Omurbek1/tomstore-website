@@ -47,9 +47,9 @@ export const metadata: Metadata = {
   },
 };
 
-// До первой отрисовки: язык страницы для чтения с экрана и тёмная тема без
-// вспышки. Ключ темы — тот же, что в store/themeStore.ts.
-const BEFORE_PAINT = `(function(){var d=document.documentElement;d.lang=(location.pathname.match(/^\\/(ru|en|ky)(?=\\/|$)/)||[])[1]||"ru";try{var s=localStorage.getItem("tomstore-color-scheme");d.dataset.theme=(s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch(e){}})()`;
+// До первой отрисовки: язык страницы для чтения с экрана и тема без вспышки
+// (неоновая тёмная, если посетитель не выбрал светлую). Ключ темы — тот же, что в store/themeStore.ts.
+const BEFORE_PAINT = `(function(){var d=document.documentElement;d.lang=(location.pathname.match(/^\\/(ru|en|ky)(?=\\/|$)/)||[])[1]||"ru";d.dataset.theme="dark";try{if(localStorage.getItem("tomstore-color-scheme")==="light")d.dataset.theme="light"}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const backendOrigin = (() => {

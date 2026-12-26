@@ -57,7 +57,7 @@ const MAX_PITCH = 0.7;
 const TAP = 8;
 
 const LIGHT = { wall: "#dddbec", floor: "#c4c2da", shelf: "#ffffff" };
-const DARK = { wall: "#1d1a38", floor: "#100e22", shelf: "#3a3663" };
+const DARK = { wall: "#160d3a", floor: "#080418", shelf: "#4a35b8" };
 const NAVY = "#0f006e";
 const ORANGE = "#ef8121";
 

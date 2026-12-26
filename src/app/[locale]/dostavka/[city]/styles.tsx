@@ -3,7 +3,7 @@
 import styled from "styled-components";
 
 export const HeroSection = styled.section`
-  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+  background: var(--hero-bg);
   border-radius: 16px;
   padding: 2.5rem 2rem;
   margin-bottom: 2.5rem;
@@ -52,7 +52,7 @@ export const FaqItem = styled.details`
     user-select: none;
 
     &::-webkit-details-marker { display: none; }
-    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.main}; }
+    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.link}; }
   }
 
   &[open] summary::after { content: "−"; }

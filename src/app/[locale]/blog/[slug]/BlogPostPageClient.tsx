@@ -45,7 +45,7 @@ const ArticleWrapper = styled.article`
     margin: 1rem 0;
   }
   a {
-    color: ${({ theme }) => theme.colors.primary.main};
+    color: ${({ theme }) => theme.colors.primary.link};
     &:hover { text-decoration: underline; }
   }
 `;
@@ -83,7 +83,7 @@ const RecentPostItem = styled(Link)`
   align-items: flex-start;
 
   &:last-child { border-bottom: none; }
-  &:hover .title { color: ${({ theme }) => theme.colors.primary.main}; }
+  &:hover .title { color: ${({ theme }) => theme.colors.primary.link}; }
 
   img {
     width: 60px;
@@ -134,7 +134,7 @@ const CategoryLink = styled(Link)`
   border-bottom: 1px solid ${({ theme }) => theme.colors.gray[200]};
 
   &:last-child { border-bottom: none; }
-  &:hover { color: ${({ theme }) => theme.colors.primary.main}; }
+  &:hover { color: ${({ theme }) => theme.colors.primary.link}; }
 
   span {
     font-size: 11px;

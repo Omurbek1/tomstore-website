@@ -12,7 +12,7 @@ import { SITE_URL } from "@lib/siteUrl";
 // ── Styled Components ────────────────────────────────────────────────────
 
 const HeroSection = styled.section`
-  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
+  background: var(--hero-bg);
   border-radius: 16px;
   padding: 3.5rem 2rem;
   color: #fff;
@@ -41,20 +41,20 @@ const StatCard = styled.div`
   border-radius: 14px;
   padding: 2rem 1.5rem;
   text-align: center;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  box-shadow: var(--shadow-sm);
   border-bottom: 4px solid ${({ theme }) => theme.colors.primary.main};
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--edge-hot);
   }
 `;
 
 const StatNumber = styled.div`
   font-size: 2rem;
   font-weight: 800;
-  color: ${({ theme }) => theme.colors.primary.main};
+  color: ${({ theme }) => theme.colors.primary.link};
   line-height: 1;
   margin-bottom: 0.4rem;
 `;
@@ -71,7 +71,7 @@ const SectionTitle = styled.h2`
   color: ${({ theme }) => theme.colors.text.primary};
   margin: 0 0 1.25rem;
   padding-bottom: 0.6rem;
-  border-bottom: 2px solid #e8e8e8;
+  border-bottom: 2px solid var(--border-color);
 `;
 
 const AdvantageCard = styled.div`
@@ -81,7 +81,7 @@ const AdvantageCard = styled.div`
   background: ${({ theme }) => theme.colors.body.paper};
   border-radius: 14px;
   padding: 1.5rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
   border-left: 4px solid ${({ theme }) => theme.colors.primary.main};
 
   .icon {
@@ -105,7 +105,7 @@ const AdvantageCard = styled.div`
 `;
 
 const WhySection = styled.section`
-  background: #f7f9fc;
+  background: var(--surface-muted);
   border-radius: 16px;
   padding: 2.5rem 2rem;
   margin-bottom: 2.5rem;
@@ -123,7 +123,7 @@ const WhyText = styled.p`
 `;
 
 const CtaSection = styled.section`
-  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
+  background: var(--hero-bg);
   border-radius: 16px;
   padding: 3rem 2rem;
   text-align: center;
@@ -145,20 +145,19 @@ const CtaSubtitle = styled.p`
 
 const CtaButton = styled(Link)`
   display: inline-block;
-  background: ${({ theme }) => theme.colors.body.paper};
-  color: #0f006e;
+  background: var(--brand-orange);
+  color: var(--on-orange);
   font-weight: 700;
   font-size: 15px;
   padding: 0.9rem 2.5rem;
   border-radius: 30px;
   text-decoration: none;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--glow-orange);
 
   &:hover {
-    background: #f0f4ff;
+    background: var(--brand-orange-hover);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   }
 `;
 
@@ -403,7 +402,7 @@ export default function AboutPageClient({ locale }: { locale: string }) {
 
         {/* Why TomStore */}
         <WhySection>
-          <SectionTitle style={{ borderBottom: "2px solid #dde3ed" }}>
+          <SectionTitle style={{ borderBottom: "2px solid var(--border-color)" }}>
             {whyTitle}
           </SectionTitle>
           {whyTexts.map((text, i) => (

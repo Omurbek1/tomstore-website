@@ -180,7 +180,7 @@ export default async function RegionPage({ params }: Props) {
                 <Grid item lg={2} sm={3} xs={6} key={`${d.slug}-${cat.slug}`}>
                   <Link
                     href={`/${locale}/${regionSlug}/${d.slug}/${cat.slug}`}
-                    style={{ fontSize: 13, color: "#1565c0", textDecoration: "none" }}
+                    style={{ fontSize: 13, color: "var(--link)", textDecoration: "none" }}
                   >
                     {catName} {isEn ? "in" : ""} {dName}
                   </Link>

@@ -13,12 +13,12 @@ function applyTheme(isDark: boolean) {
 }
 
 export const useThemeStore = create<ThemeStore>((set, get) => ({
-  isDark: false,
+  // Неоновая тёмная — вид по умолчанию; светлую включают в профиле.
+  isDark: true,
 
   init: () => {
     const stored = localStorage.getItem(STORAGE_KEY);
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = stored !== null ? stored === "dark" : prefersDark;
+    const isDark = stored !== "light";
     applyTheme(isDark);
     set({ isDark });
   },

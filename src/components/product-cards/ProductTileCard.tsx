@@ -67,7 +67,7 @@ export default function ProductTileCard({ imgUrl, title, price, slug }: ProductT
         {title}
       </Typography>
 
-      <Typography as="span" fontWeight="600" fontSize="14px" color="primary.main">
+      <Typography as="span" fontWeight="600" fontSize="14px" color="primary.link">
         {formatCurrency(price)}
       </Typography>
     </CardRoot>

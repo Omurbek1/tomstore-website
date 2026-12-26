@@ -143,7 +143,7 @@ export default function ProductVariantSelector({ product, selectedVariant, onSel
                     )}
                   </Box>
                   <Box textAlign="right" flexShrink={0}>
-                    <H6 color="primary.main">{formatCurrency(Number(variant.price))}</H6>
+                    <H6 color="primary.link">{formatCurrency(Number(variant.price))}</H6>
                     <ChooseBadge $selected={isSelected}>
                       {isSelected ? "Выбрано" : "Выбрать"}
                     </ChooseBadge>

@@ -43,10 +43,10 @@ export const StyledDashboardNav = styled(Link).withConfig({
       isActive ? ({ theme }) => theme.colors.primary.main : ({ theme }) => theme.colors.gray[600]};
   }
   &:hover {
-    color: ${({ theme }) => theme.colors.primary.main};
+    color: ${({ theme }) => theme.colors.primary.link};
     border-left-color: ${({ theme }) => theme.colors.primary.main};
     .icon {
-      color: ${({ theme }) => theme.colors.primary.main};
+      color: ${({ theme }) => theme.colors.primary.link};
     }
   }
 `;

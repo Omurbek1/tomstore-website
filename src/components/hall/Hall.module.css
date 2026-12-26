@@ -32,6 +32,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--surface-paper);
+  box-shadow: var(--edge);
   color: var(--text-primary);
   font: inherit;
   font-size: 14px;
@@ -51,6 +52,7 @@
   min-height: 440px;
   border-radius: var(--radius-card);
   background: var(--action-soft);
+  box-shadow: var(--edge-hot);
 }
 .canvas {
   position: absolute;
@@ -124,6 +126,7 @@
   padding: 16px;
   border-radius: 20px;
   background: var(--surface-paper);
+  box-shadow: var(--edge);
 }
 .panel .close {
   position: absolute;
@@ -203,8 +206,9 @@
   box-shadow: inset 0 0 0 2px var(--link);
 }
 .whatsapp {
-  background: #157f3d;
-  color: #fff;
+  background: var(--wa-bg);
+  color: var(--wa-text);
+  box-shadow: var(--wa-edge);
 }
 .actions .stepper {
   flex-basis: 100%;

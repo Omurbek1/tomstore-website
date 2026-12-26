@@ -60,7 +60,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(15, 21, 37, 0.5);
+  background: var(--overlay);
 }
 
 .sheet {
@@ -72,7 +72,7 @@
   border-radius: 16px;
   background: var(--surface-paper, #fff);
   color: var(--text-primary, #2b3445);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-pop);
   overflow: hidden;
 }
 
@@ -115,7 +115,7 @@
 }
 
 .close:hover {
-  color: var(--color-primary, #0f006e);
+  color: var(--link);
 }
 
 .list {
@@ -189,7 +189,7 @@
 
 .check {
   flex-shrink: 0;
-  color: var(--color-primary, #0f006e);
+  color: var(--link);
 }
 
 @media (max-width: 900px) {

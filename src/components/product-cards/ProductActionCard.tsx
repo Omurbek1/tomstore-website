@@ -214,7 +214,7 @@ export default function ProductActionCard({
             <SemiSpan>{unit || "300ml"}</SemiSpan>
 
             <FlexBox alignItems="center" mt="6px">
-              <SemiSpan pr="0.5rem" fontWeight="600" color="primary.main">
+              <SemiSpan pr="0.5rem" fontWeight="600" color="primary.link">
                 {discountPrice}
               </SemiSpan>
 

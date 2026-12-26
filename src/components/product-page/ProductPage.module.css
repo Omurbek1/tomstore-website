@@ -20,6 +20,7 @@
   padding: 12px;
   border-radius: var(--radius-card);
   background: var(--surface-paper);
+  box-shadow: var(--edge);
 }
 .stage {
   position: relative;
@@ -27,6 +28,7 @@
   border-radius: 16px;
   /* Фото товаров сняты на белом — подложка белая и в тёмной теме. */
   background: #fff;
+  box-shadow: var(--photo-edge);
 }
 .track {
   display: flex;
@@ -219,6 +221,7 @@ button.slide {
   padding: 20px;
   border-radius: var(--radius-card);
   background: var(--surface-paper);
+  box-shadow: var(--edge);
 }
 .titleRow {
   display: flex;
@@ -326,7 +329,7 @@ button.slide {
   cursor: pointer;
 }
 .variants label:has(:checked) {
-  box-shadow: 0 0 0 2px var(--link);
+  box-shadow: var(--selected);
 }
 .variants span {
   flex: 1;
@@ -352,15 +355,16 @@ button.slide {
   padding: 0 20px;
   border: 0;
   border-radius: var(--radius-button);
-  background: var(--action-bg);
-  color: var(--action-text);
+  background: var(--buy-bg);
+  color: var(--buy-text);
   font: inherit;
   font-size: 16px;
   font-weight: 700;
+  box-shadow: var(--glow-orange);
   cursor: pointer;
 }
 .primary:hover {
-  background: var(--action-bg-hover);
+  background: var(--buy-bg-hover);
 }
 .stepper {
   display: flex;
@@ -418,8 +422,9 @@ button.slide {
   cursor: pointer;
 }
 .contact > a {
-  background: #157f3d;
-  color: #fff;
+  background: var(--wa-bg);
+  color: var(--wa-text);
+  box-shadow: var(--wa-edge);
 }
 .contact > div {
   flex: 1 1 120px;
@@ -473,6 +478,7 @@ button.slide {
   padding: 20px;
   border-radius: var(--radius-card);
   background: var(--surface-paper);
+  box-shadow: var(--edge);
 }
 .panel h2,
 .section h2 {
@@ -562,7 +568,7 @@ p.text {
   padding: 10px 16px 14px;
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   background: var(--surface-paper);
-  box-shadow: 0 -4px 24px rgba(15, 0, 110, 0.1);
+  box-shadow: 0 -1px 0 var(--border-color), 0 -8px 24px rgba(8, 2, 40, 0.18);
   visibility: hidden;
   transform: translateY(110%);
   transition: transform 0.2s ease, visibility 0.2s;

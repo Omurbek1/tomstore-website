@@ -61,7 +61,7 @@ const Wrapper = styled(Card)`
     h4 {
       margin: 0px;
       padding-right: 0.5rem;
-      color: ${({ theme }) => theme.colors.primary.main};
+      color: ${({ theme }) => theme.colors.primary.link};
     }
     del {
       color: ${({ theme }) => theme.colors.text.hint};
@@ -256,7 +256,7 @@ export default function ProductListCard({
           {rating > 0 && <Rating value={rating} outof={5} color="warn" />}
 
           <FlexBox mt="0.5rem" alignItems="center" flexWrap="wrap" style={{ gap: "0.25rem" }}>
-            <H5 fontWeight={600} color="primary.main">
+            <H5 fontWeight={600} color="primary.link">
               {formatCurrency(price, 0)}
             </H5>
             {hasOldPrice && (

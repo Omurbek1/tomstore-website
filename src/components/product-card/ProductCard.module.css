@@ -9,9 +9,13 @@
   background: var(--surface-paper);
   color: var(--text-primary);
   transition: box-shadow 0.2s ease;
+  box-shadow: var(--edge);
 }
 .card:hover {
-  box-shadow: 0 8px 28px rgba(15, 0, 110, 0.1);
+  box-shadow: var(--edge-hot);
+}
+.card:hover .add {
+  box-shadow: var(--glow);
 }
 /* Фото почти все на белом фоне — подложка белая и в тёмной теме. */
 .media {
@@ -20,6 +24,7 @@
   overflow: hidden;
   border-radius: 16px;
   background: #fff;
+  box-shadow: var(--photo-edge);
 }
 .badge {
   position: absolute;

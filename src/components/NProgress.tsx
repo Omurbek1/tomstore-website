@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const NPROGRESS_STYLES = `#nprogress{pointer-events:none}#nprogress .bar{background:#D32F2F;position:fixed;z-index:1031;top:0;left:0;width:100%;height:3px}#nprogress .peg{display:block;position:absolute;right:0;width:100px;height:100%;box-shadow:0 0 10px #D32F2F,0 0 5px #D32F2F;opacity:1;transform:rotate(3deg) translate(0,-4px)}`;
+const NPROGRESS_STYLES = `#nprogress{pointer-events:none}#nprogress .bar{background:var(--brand-orange);position:fixed;z-index:1031;top:0;left:0;width:100%;height:3px}#nprogress .peg{display:block;position:absolute;right:0;width:100px;height:100%;box-shadow:0 0 10px var(--brand-orange),0 0 5px var(--brand-orange);opacity:1;transform:rotate(3deg) translate(0,-4px)}`;
 
 type HistoryMethod = typeof window.history.pushState;
 

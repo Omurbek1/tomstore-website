@@ -53,7 +53,7 @@ const StyledIconButton = styled.button.withConfig({
     variant({
       prop: "variant",
       variants: {
-        text: { border: "none", color: `${props.color}.main` },
+        text: { border: "none", color: props.color === "primary" ? "primary.link" : `${props.color}.main` },
         outlined: {
           color: `${props.color}.main`,
           border: "2px solid",

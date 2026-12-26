@@ -31,7 +31,7 @@ export default function NotFound() {
         {t("title")}
       </h1>
 
-      <p style={{ color: "#666", marginBottom: "2rem", textAlign: "center", maxWidth: 400 }}>
+      <p style={{ color: "var(--text-muted)", marginBottom: "2rem", textAlign: "center", maxWidth: 400 }}>
         {t("description")}
       </p>
 

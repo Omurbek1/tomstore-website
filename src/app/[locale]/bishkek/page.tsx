@@ -151,14 +151,14 @@ export default async function BishkekPage({ params }: Props) {
             <Link
               key={link.href}
               href={`/${locale}${link.href}`}
-              style={{ fontSize: 13, color: "#1565c0", textDecoration: "none", background: "#e8f0fe", borderRadius: 12, padding: "4px 12px" }}
+              style={{ fontSize: 13, color: "var(--link)", textDecoration: "none", background: "var(--action-soft)", borderRadius: 12, padding: "4px 12px" }}
             >
               {isEn ? link.nameEn : link.nameRu}
             </Link>
           ))}
           <Link
             href={`/${locale}/kyrgyzstan`}
-            style={{ fontSize: 13, color: "#1565c0", textDecoration: "none", background: "#e8f0fe", borderRadius: 12, padding: "4px 12px" }}
+            style={{ fontSize: 13, color: "var(--link)", textDecoration: "none", background: "var(--action-soft)", borderRadius: 12, padding: "4px 12px" }}
           >
             {isEn ? "All of Kyrgyzstan" : "Весь Кыргызстан"}
           </Link>

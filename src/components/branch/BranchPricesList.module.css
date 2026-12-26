@@ -72,7 +72,7 @@
 
 .price {
   font-weight: 700;
-  color: var(--color-primary, #0f006e);
+  color: var(--link);
 }
 
 .oldPrice {
@@ -98,7 +98,7 @@
   border: 1px solid var(--color-primary, #0f006e);
   border-radius: 8px;
   background: transparent;
-  color: var(--color-primary, #0f006e);
+  color: var(--link);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
