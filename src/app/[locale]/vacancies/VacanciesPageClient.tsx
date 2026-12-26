@@ -421,7 +421,7 @@ function formatDate(dateStr?: string, locale?: string) {
   if (!dateStr) return "";
   try {
     return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ru-RU", {
-      day: "numeric", month: "short",
+      day: "numeric", month: "short", timeZone: "Asia/Bishkek",
     }).format(new Date(dateStr));
   } catch { return ""; }
 }
