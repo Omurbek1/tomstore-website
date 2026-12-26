@@ -1,58 +1,61 @@
+/**
+ * Палитра styled-components. Значения — CSS-переменные из src/app/tokens.css:
+ * тему переключает data-theme на <html>, поэтому страница верного цвета уже в
+ * HTML с сервера, без вспышки. Складывать с этими строками прозрачность нельзя —
+ * для неё есть color-mix().
+ */
 const gray = {
-  900: "#2B3445", // Main Text
-  800: "#373F50", // Paragraph
-  700: "#4B566B",
-  600: "#7D879C", // Low Priority form Title/Text
-  500: "#AEB4BE",
-  400: "#DAE1E7", // Border
-  300: "#E3E9EF",
-  200: "#F3F5F9", // Line Stroke
-  100: "#F6F9FC",
-  white: "#FFFFFF"
+  900: "var(--gray-900)",
+  800: "var(--gray-800)",
+  700: "var(--gray-700)",
+  600: "var(--gray-600)",
+  500: "var(--gray-500)",
+  400: "var(--gray-400)",
+  300: "var(--gray-300)",
+  200: "var(--gray-200)",
+  100: "var(--gray-100)",
+  white: "#ffffff"
 };
 
 const textColor = {
-  hint: gray[700],   // #4B566B — 7:1 on white, was gray[600] (#7D879C, 3.5:1 — failed WCAG AA)
-  muted: gray[700],  // #4B566B — 7:1 on white, was gray[600] (#7D879C, 3.5:1 — failed WCAG AA)
-  primary: gray[900],
+  hint: "var(--text-muted)",
+  muted: "var(--text-muted)",
+  primary: "var(--text-primary)",
   disabled: gray[400],
   secondary: gray[700]
 };
 
 const bodyColor = {
-  default: "#f2f3f5",
-  paper: gray["white"],
-  text: textColor.primary
+  default: "var(--page-bg)",
+  paper: "var(--surface-paper)",
+  text: "var(--text-primary)"
 };
 
-// Бренд — цвета логотипа: синий #0F006E и оранжевый #EF8121.
-// На оранжевом фоне текст синий (белый — 2,7:1, не проходит AA).
+// main — заливка под белый текст, link — тот же цвет для текста и значков.
 const primaryColor = {
-  light: "#ECEBF6",
-  main: "#0f006e",
-  dark: "#0A004D",
+  light: "var(--primary-soft)",
+  main: "var(--color-primary)",
+  link: "var(--link)",
+  dark: "var(--primary-dark)",
   text: "#ffffff",
-  100: "#F3F2FA",
-  200: "#E0DDF2",
-  300: "#A9A3D6",
-  400: "#6B61B5",
-  500: "#0f006e",
-  600: "#0D0061",
-  700: "#0B0055",
-  800: "#0A004D",
-  900: "#08003D"
+  50: "var(--surface-muted)",
+  100: "var(--surface-muted)",
+  200: "var(--primary-soft)",
+  400: "var(--action-bg-hover)",
+  500: "var(--color-primary)",
+  600: "var(--action-bg-hover)"
 };
 
 const secondaryColor = {
-  light: "rgba(15, 0, 110, 0.2)",
-  main: "rgba(15, 0, 110, 1)",
-  dark: "#303A47",
+  light: "var(--primary-soft)",
+  main: "var(--color-primary)",
+  dark: "var(--primary-dark)",
   text: "#ffffff",
-  900: "#041533",
-  100: "#F3F6F9"
+  900: "var(--header-bg)",
+  100: "var(--surface-muted)"
 };
 
-const dark = { main: "#222" };
+const dark = { main: "var(--text-primary)" };
 
 const warningColor = {
   main: "#FFCD4E",
@@ -60,15 +63,15 @@ const warningColor = {
 };
 
 const errorColor = {
-  main: "#d92d20",
-  light: "#FDECEA",
+  main: "var(--sale)",
+  light: "var(--danger-soft)",
   text: textColor.primary
 };
 
 const successColor = {
   text: textColor.primary,
-  main: "rgba(51, 208, 103, 1)",
-  light: "rgba(51, 208, 103, 0.15)"
+  main: "var(--success)",
+  light: "var(--ok-soft)"
 };
 
 const defaultColor = {
@@ -117,75 +120,4 @@ export const colors = {
   default: defaultColor,
   primary: primaryColor,
   secondary: secondaryColor
-};
-
-// ── Dark mode palette ──────────────────────────────────────────────────────────
-// Premium deep-space dark for an electronics store.
-export const darkColors: typeof colors = {
-  dark: { main: "#e0e6f5" },
-  paste,
-  marron,
-  blue,
-  gray: {
-    900: "#eaf0ff",   // main text — cool white
-    800: "#b0bdd8",   // paragraph
-    700: "#6e7fa0",   // low-priority text
-    600: "#4a5572",
-    500: "#323c58",
-    400: "#252e46",   // border
-    300: "#1c2338",   // divider
-    200: "#141c30",   // subtle surface / input bg
-    100: "#0c1220",   // deeply elevated
-    white: "#ffffff",
-  },
-  text: {
-    primary:   "#eaf0ff",
-    secondary: "#8fa3cc",
-    hint:      "#6e7fa0",
-    muted:     "#6e7fa0",
-    disabled:  "#252e46",
-  },
-  body: {
-    default: "#070c18",  // ultra-deep navy-black
-    paper:   "#0f1525",  // card / header surface
-    text:    "#eaf0ff",
-  },
-  primary: {
-    ...primaryColor,
-    main:   "#6f61ee", // тот же синий, осветлён: белый текст 4,6:1
-    500:    "#6f61ee",
-    600:    "#8479f2",
-    dark:   "#5a4bdc",
-    light:  "rgba(111, 97, 238, 0.20)",
-    100:    "rgba(111, 97, 238, 0.10)",
-    200:    "rgba(111, 97, 238, 0.16)",
-  },
-  secondary: {
-    light: "rgba(5, 8, 20, 0.55)",
-    main:  "#05080f",   // topbar — near-black with blue tint
-    dark:  "#030508",
-    text:  "#ffffff",
-    900:   "#020408",
-    100:   "#141c30",
-  },
-  error: {
-    main:  "#ff4d6a",
-    light: "rgba(255, 77, 106, 0.18)",
-    text:  "#eaf0ff",
-  },
-  warn: {
-    main: "#ffd233",
-    text: "#eaf0ff",
-  },
-  success: {
-    main:  "rgba(32, 214, 96, 1)",
-    light: "rgba(32, 214, 96, 0.14)",
-    text:  "#eaf0ff",
-  },
-  default: {
-    main:  "#eaf0ff",
-    dark:  "#eaf0ff",
-    text:  "#eaf0ff",
-    light: "#8fa3cc",
-  },
 };

@@ -30,7 +30,7 @@ const Banner = styled.div<{ $img?: string | null }>`
   background: ${({ $img }) =>
     $img
       ? `url(${$img}) center/cover no-repeat`
-      : "linear-gradient(135deg, #0f006e 0%, #1c0a8c 50%, #1c0a8c 100%)"};
+      : "var(--hero-bg)"};
 
   &::after {
     content: "";
@@ -129,9 +129,7 @@ const Card = styled.div`
   border-radius: 16px;
   padding: 1.75rem;
   border: 1.5px solid ${({ theme }) => theme.colors.gray[300]};
-  box-shadow: ${({ theme }) => theme.isDark
-    ? "0 2px 12px rgba(0,0,0,0.4)"
-    : "0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04)"};
+  box-shadow: var(--shadow-sm);
 `;
 
 const SectionTitle = styled.h2`
@@ -264,11 +262,11 @@ const NoFormNote = styled.div`
   align-items: flex-start;
   gap: 0.65rem;
   padding: 1rem;
-  background: ${({ theme }) => theme.isDark ? "rgba(250,200,40,0.1)" : "#fefce8"};
-  border: 1px solid ${({ theme }) => theme.isDark ? "rgba(250,200,40,0.25)" : "#fde68a"};
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-text);
   border-radius: 10px;
   font-size: 13px;
-  color: ${({ theme }) => theme.isDark ? "#f0c040" : "#92400e"};
+  color: var(--warn-text);
   line-height: 1.5;
 `;
 
@@ -285,7 +283,7 @@ const BackLink = styled(Link)`
   margin-bottom: 1.25rem;
   transition: color 0.15s ease;
 
-  &:hover { color: ${({ theme }) => theme.colors.primary.main}; }
+  &:hover { color: ${({ theme }) => theme.colors.primary.link}; }
 `;
 
 // ── Page ──────────────────────────────────────────────────────────────────────

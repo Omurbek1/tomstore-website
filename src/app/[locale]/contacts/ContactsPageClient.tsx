@@ -7,6 +7,13 @@ import Grid from "@component/grid/Grid";
 import { H1, H2, H3, Paragraph } from "@component/Typography";
 import Breadcrumbs from "@component/seo/Breadcrumbs";
 import styled from "styled-components";
+import {
+  IconBrandInstagram,
+  IconBrandWhatsapp,
+  IconMail,
+  IconMapPin,
+  IconPhone,
+} from "@tabler/icons-react";
 
 import { useStoreContacts } from "@hook/useStoreContacts";
 import { SITE_URL } from "@lib/siteUrl";
@@ -14,7 +21,7 @@ import { SITE_URL } from "@lib/siteUrl";
 // ── Styled Components ────────────────────────────────────────────────────
 
 const HeroSection = styled.section`
-  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
+  background: var(--hero-bg);
   border-radius: 16px;
   padding: 3rem 2rem;
   color: #fff;
@@ -46,7 +53,7 @@ const ContactCard = styled.a`
   padding: 2rem 1.5rem;
   border-radius: 14px;
   background: ${({ theme }) => theme.colors.body.paper};
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  box-shadow: var(--shadow-sm);
   border: 2px solid transparent;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -55,16 +62,18 @@ const ContactCard = styled.a`
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.primary.main};
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--edge-hot);
     transform: translateY(-3px);
   }
 `;
 
-const CardIcon = styled.div<{ $color: string }>`
+const CardIcon = styled.div`
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: ${({ $color }) => $color};
+  background: var(--action-soft);
+  color: var(--link);
+  box-shadow: var(--edge-hot);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -89,7 +98,7 @@ const SectionTitle = styled.h2`
   color: ${({ theme }) => theme.colors.text.primary};
   margin: 0 0 1.25rem;
   padding-bottom: 0.6rem;
-  border-bottom: 2px solid #e8e8e8;
+  border-bottom: 2px solid var(--border-color);
 `;
 
 const HoursTable = styled.table`
@@ -98,10 +107,10 @@ const HoursTable = styled.table`
   background: ${({ theme }) => theme.colors.body.paper};
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
 
   th {
-    background: #0f006e;
+    background: var(--action-bg);
     color: #fff;
     padding: 0.75rem 1rem;
     font-size: 13px;
@@ -112,7 +121,7 @@ const HoursTable = styled.table`
   td {
     padding: 0.7rem 1rem;
     font-size: 14px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--border-color);
     color: ${({ theme }) => theme.colors.text.primary};
   }
 
@@ -121,14 +130,14 @@ const HoursTable = styled.table`
   }
 
   tr:nth-child(even) td {
-    background: #f9f9f9;
+    background: var(--surface-muted);
   }
 `;
 
 const MapWrapper = styled.div`
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--edge-hot);
   margin-bottom: 2.5rem;
 `;
 
@@ -140,7 +149,7 @@ const MapPlaceholder = styled.button`
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 100%);
+  background: var(--hero-bg);
   border: none;
   cursor: pointer;
   color: #fff;
@@ -148,7 +157,6 @@ const MapPlaceholder = styled.button`
   font-weight: 600;
   transition: opacity 0.2s;
   &:hover { opacity: 0.9; }
-  span.pin { font-size: 2.5rem; }
   span.hint { font-size: 13px; font-weight: 400; opacity: 0.7; }
 `;
 
@@ -172,7 +180,7 @@ function LazyMap({ title }: { title: string }) {
 
   return (
     <MapPlaceholder onClick={() => setLoaded(true)} aria-label={title}>
-      <span className="pin">📍</span>
+      <IconMapPin size={40} stroke={1.6} aria-hidden />
       <span>{title}</span>
       <span className="hint">ТЦ Весна, Калык Акиев 66, 3-й этаж, С47, Бишкек</span>
     </MapPlaceholder>
@@ -183,7 +191,7 @@ const FaqItem = styled.div`
   background: ${({ theme }) => theme.colors.body.paper};
   border-radius: 12px;
   padding: 1.25rem 1.5rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
   border-left: 4px solid ${({ theme }) => theme.colors.primary.main};
 
   h3 {
@@ -281,31 +289,27 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
   const contacts = isEn
     ? [
         {
-          icon: "📞",
-          color: "linear-gradient(135deg, #2563eb, #1d4ed8)",
+          icon: IconPhone,
           label: "Phone",
           value: store.phoneLabel,
           href: `tel:${store.phone}`,
         },
         {
-          icon: "💬",
-          color: "linear-gradient(135deg, #25d366, #128c7e)",
+          icon: IconBrandWhatsapp,
           label: "WhatsApp",
           value: "Write to us",
           href: `https://api.whatsapp.com/send?phone=${store.whatsapp}`,
           target: "_blank",
         },
         {
-          icon: "📸",
-          color: "linear-gradient(135deg, #e1306c, #833ab4)",
+          icon: IconBrandInstagram,
           label: "Instagram",
           value: "@tomstore.kg",
           href: "https://www.instagram.com/tomstore.kg",
           target: "_blank",
         },
         {
-          icon: "✉️",
-          color: "linear-gradient(135deg, #f59e0b, #d97706)",
+          icon: IconMail,
           label: "Email",
           value: "support@tomstore.com",
           href: "mailto:support@tomstore.com",
@@ -314,31 +318,27 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
     : isKy
     ? [
         {
-          icon: "📞",
-          color: "linear-gradient(135deg, #2563eb, #1d4ed8)",
+          icon: IconPhone,
           label: "Телефон",
           value: store.phoneLabel,
           href: `tel:${store.phone}`,
         },
         {
-          icon: "💬",
-          color: "linear-gradient(135deg, #25d366, #128c7e)",
+          icon: IconBrandWhatsapp,
           label: "WhatsApp",
           value: "Жазыңыз",
           href: `https://api.whatsapp.com/send?phone=${store.whatsapp}`,
           target: "_blank",
         },
         {
-          icon: "📸",
-          color: "linear-gradient(135deg, #e1306c, #833ab4)",
+          icon: IconBrandInstagram,
           label: "Instagram",
           value: "@tomstore.kg",
           href: "https://www.instagram.com/tomstore.kg",
           target: "_blank",
         },
         {
-          icon: "✉️",
-          color: "linear-gradient(135deg, #f59e0b, #d97706)",
+          icon: IconMail,
           label: "Email",
           value: "support@tomstore.com",
           href: "mailto:support@tomstore.com",
@@ -346,31 +346,27 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
       ]
     : [
         {
-          icon: "📞",
-          color: "linear-gradient(135deg, #2563eb, #1d4ed8)",
+          icon: IconPhone,
           label: "Телефон",
           value: store.phoneLabel,
           href: `tel:${store.phone}`,
         },
         {
-          icon: "💬",
-          color: "linear-gradient(135deg, #25d366, #128c7e)",
+          icon: IconBrandWhatsapp,
           label: "WhatsApp",
           value: "Написать нам",
           href: `https://api.whatsapp.com/send?phone=${store.whatsapp}`,
           target: "_blank",
         },
         {
-          icon: "📸",
-          color: "linear-gradient(135deg, #e1306c, #833ab4)",
+          icon: IconBrandInstagram,
           label: "Instagram",
           value: "@tomstore.kg",
           href: "https://www.instagram.com/tomstore.kg",
           target: "_blank",
         },
         {
-          icon: "✉️",
-          color: "linear-gradient(135deg, #f59e0b, #d97706)",
+          icon: IconMail,
           label: "Email",
           value: "support@tomstore.com",
           href: "mailto:support@tomstore.com",
@@ -454,7 +450,9 @@ export default function ContactsPageClient({ locale }: { locale: string }) {
                   target={(c as any).target}
                   rel={(c as any).target ? "noopener noreferrer" : undefined}
                 >
-                  <CardIcon $color={c.color}>{c.icon}</CardIcon>
+                  <CardIcon>
+                    <c.icon size={26} stroke={1.8} aria-hidden />
+                  </CardIcon>
                   <CardLabel>{c.label}</CardLabel>
                   <CardValue>{c.value}</CardValue>
                 </ContactCard>

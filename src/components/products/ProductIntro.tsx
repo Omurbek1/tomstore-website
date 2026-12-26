@@ -447,7 +447,7 @@ export default function ProductIntro({
           </FlexBox>
 
           <Box mb="24px">
-            <H2 color="primary.main" mb="4px" lineHeight="1">
+            <H2 color="primary.link" mb="4px" lineHeight="1">
               {formatCurrency(displayPrice)}
             </H2>
             {displayOldPrice && displayOldPrice > displayPrice ? (
@@ -463,7 +463,7 @@ export default function ProductIntro({
             ) : null}
 
             {labels.length ? (
-              <SemiSpan display="block" color="primary.main" mt="0.5rem">
+              <SemiSpan display="block" color="primary.link" mt="0.5rem">
                 {labels
                   .map((label) =>
                     label === "sale"

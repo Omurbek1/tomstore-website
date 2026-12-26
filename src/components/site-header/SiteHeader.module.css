@@ -4,6 +4,7 @@
   z-index: 1000;
   background: var(--header-bg);
   color: var(--on-navy);
+  box-shadow: 0 1px 0 var(--border-color);
 }
 
 .row {
@@ -64,6 +65,7 @@
 .catalog {
   background: var(--brand-orange);
   color: var(--on-orange);
+  box-shadow: var(--glow-orange);
 }
 .catalog:hover {
   background: var(--brand-orange-hover);
@@ -88,9 +90,10 @@
   border-radius: var(--radius-button);
   background: var(--surface-paper);
   color: var(--text-primary);
+  box-shadow: var(--edge);
 }
 .search:focus-within {
-  box-shadow: 0 0 0 3px var(--brand-orange);
+  box-shadow: 0 0 0 2px var(--brand-orange), var(--glow-orange);
 }
 .searchIcon {
   flex: none;

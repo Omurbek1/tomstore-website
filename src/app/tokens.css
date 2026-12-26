@@ -1,9 +1,14 @@
 /**
  * Токены дизайна витрины — единственное место, где заданы цвета, радиусы,
  * тени и отступы. Новые компоненты берут значения отсюда (CSS Modules).
- * Старые имена (--surface-paper, --color-primary…) оставлены: на них живут
- * ещё не переделанные компоненты; значения совпадают с src/theme/colors.ts.
- * Тёмная тема — data-theme="dark" на <html> (src/store/themeStore.ts).
+ * Styled-components берут эти же переменные через src/theme/colors.ts, поэтому
+ * цвета верны с первой отрисовки, без вспышки.
+ * Неоновая тёмная тема — основная: data-theme="dark" на <html>
+ * (src/store/themeStore.ts и BEFORE_PAINT в layout.tsx).
+ *
+ * Неон статичный: без blur, без бесконечных анимаций и не больше двух теней на
+ * элемент — телефоны от этого греются. Свечение только у главного: купить,
+ * выбранное, баннер.
  */
 :root {
   /* Бренд — из логотипа */
@@ -36,6 +41,58 @@
   --text-muted: #5d6072;
   --border-color: #e3e5ea;
 
+  /* Линии и свечение: в светлой теме — цветной край без свечения */
+  --edge: inset 0 0 0 1px #e2ddf6;
+  --edge-hot: inset 0 0 0 1px #a99cf0, 0 8px 24px rgba(15, 0, 110, 0.12);
+  --selected: inset 0 0 0 2px var(--brand-navy);
+  --switch-off: #5d6072;
+  --sign: none;
+  --glow: 0 0 0 transparent;
+  --glow-orange: 0 0 0 transparent;
+  --photo-edge: inset 0 0 0 1px #e9e6f6;
+  --hero-bg: radial-gradient(circle at 88% 14%, rgba(255, 138, 31, 0.5), transparent 44%),
+    radial-gradient(circle at 60% 120%, rgba(180, 60, 255, 0.45), transparent 52%),
+    linear-gradient(120deg, #0d0055 20%, #2b16a8);
+
+  /* Главная покупка на странице товара */
+  --buy-bg: var(--brand-orange);
+  --buy-bg-hover: var(--brand-orange-hover);
+  --buy-text: var(--on-orange);
+
+  /* WhatsApp — заметен, но не спорит с кнопкой покупки */
+  --wa-bg: #157f3d;
+  --wa-text: #ffffff;
+  --wa-edge: 0 0 0 transparent;
+
+  /* Метки состояния */
+  --ok-soft: #dcfce7;
+  --ok-text: #15803d;
+  --warn-soft: #fefce8;
+  --warn-text: #854d0e;
+  --danger-soft: #fef2f2;
+  --danger-text: #c62828;
+
+  /* Рисунки категорий (CategoryArt.tsx) */
+  --art-body: #ffffff;
+  --art-line: #d9d6ee;
+  --art-main: #0f006e;
+  --art-screen: #eceaf6;
+  --art-accent: #ef8121;
+  --art-extra: #6b61b5;
+
+  /* Шкала для styled-components (src/theme/colors.ts) */
+  --gray-900: #2b3445;
+  --gray-800: #373f50;
+  --gray-700: #4b566b;
+  --gray-600: #5d6779;
+  --gray-500: #aeb4be;
+  --gray-400: #dae1e7;
+  --gray-300: #e3e9ef;
+  --gray-200: #eceef5;
+  --gray-100: #f6f9fc;
+  --primary-soft: #ecebf6;
+  --primary-dark: #0a004d;
+
   /* Скидка — единственное место для красного; успех — наличие */
   --sale: #d92d20;
   --success: #157f3d;
@@ -64,32 +121,84 @@
 }
 
 [data-theme="dark"] {
-  --page-bg: #070c18;
-  --surface-paper: #0f1525;
-  --surface-muted: #141a2f;
-  --header-bg: #0c0540;
-  --overlay: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
 
-  --action-bg: #6f61ee;
-  --action-bg-hover: #5a4bdc;
-  --action-soft: #1f1b45;
-  --link: #a9a0ff;
-  --color-primary: #6f61ee;
+  --brand-orange: #ff8a1f;
+  --brand-orange-hover: #ffa24d;
+  --on-orange: #1a0a45;
 
-  --text-primary: #eaf0ff;
-  --text-muted: #9aa8cc;
-  --border-color: #222a42;
+  --page-bg: #070316;
+  --surface-paper: #0f0a26;
+  --surface-muted: #19123a;
+  --header-bg: #0a051d;
+  --header-control: rgba(148, 120, 255, 0.18);
+  --header-control-hover: rgba(148, 120, 255, 0.32);
+  --overlay: rgba(4, 1, 14, 0.72);
 
-  --sale: #ff6f61;
-  --success: #4ade80;
+  --action-bg: #6a4dff; /* белый текст 4,9:1 */
+  --action-bg-hover: #5a3cf0;
+  --action-soft: #211851;
+  --link: #b9a9ff;
+  --color-primary: #6a4dff;
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
-  --shadow-pop: 0 16px 48px rgba(0, 0, 0, 0.65);
+  --text-primary: #f1eeff;
+  --text-muted: #aca4d0;
+  --border-color: #2b2158;
+
+  --edge: inset 0 0 0 1px #33277a;
+  --edge-hot: inset 0 0 0 1px #8d72ff, 0 0 22px rgba(122, 88, 255, 0.42);
+  --switch-off: #6b609c;
+  --sign: 0 0 22px rgba(190, 160, 255, 0.65); /* вывеска: только заголовок баннера */
+  --selected: inset 0 0 0 2px #9a82ff, 0 0 14px rgba(122, 88, 255, 0.4);
+  --glow: 0 0 18px rgba(122, 88, 255, 0.5);
+  --glow-orange: 0 0 24px rgba(255, 138, 31, 0.45);
+  --photo-edge: 0 0 0 1px #5a45c4;
+  --hero-bg: radial-gradient(circle at 88% 14%, rgba(255, 126, 20, 0.5), transparent 42%),
+    radial-gradient(circle at 62% 125%, rgba(196, 52, 255, 0.5), transparent 55%),
+    linear-gradient(120deg, #0c0530 15%, #28109a);
+
+  --wa-bg: #0b2a22;
+  --wa-text: #5cf0a3;
+  --wa-edge: inset 0 0 0 1px #1f8a5c;
+
+  --ok-soft: #0b2a22;
+  --ok-text: #5cf0a3;
+  --warn-soft: #2e220a;
+  --warn-text: #ffc861;
+  --danger-soft: #35101c;
+  --danger-text: #ff8f9f;
+
+  --art-body: #160e3a;
+  --art-line: #9a82ff;
+  --art-main: #4a2fd6;
+  --art-screen: #1f1552;
+  --art-accent: #ff8a1f;
+  --art-extra: #d14dff;
+
+  --gray-900: #f1eeff;
+  --gray-800: #cfc8ec;
+  --gray-700: #aca4d0;
+  --gray-600: #aca4d0;
+  --gray-500: #6b609c;
+  --gray-400: #3a2d78;
+  --gray-300: #2b2158;
+  --gray-200: #2b2158;
+  --gray-100: #19123a;
+  --primary-soft: #211851;
+  --primary-dark: #5a3cf0;
+
+  --sale: #ff7a6d;
+  --success: #5cf0a3;
+
+  --shadow-sm: inset 0 0 0 1px #33277a;
+  --shadow-pop: 0 0 0 1px #5a45c4, 0 16px 48px rgba(0, 0, 0, 0.7);
 }
 
 html,
 body {
   font-family: var(--font-sans);
+  background: var(--page-bg);
+  color: var(--text-primary);
 }
 
 button,

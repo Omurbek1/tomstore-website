@@ -36,10 +36,7 @@ export const Wrapper = styled(Box)`
   overflow: hidden;
   border-radius: 8px;
   margin-bottom: 1rem;
-  background: ${({ theme }) =>
-    (theme as any).isDark
-      ? `linear-gradient(160deg, ${(theme as any).colors.secondary[100]} 0%, ${(theme as any).colors.body.default} 100%)`
-      : "#0f006e"};
+  background: var(--header-bg);
 
   @media only screen and (max-width: 900px) {
     margin-bottom: 3.75rem;

@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Laptops, printers, PCs and electronics in Bishkek",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#111827",
+    background_color: "#070316",
+    theme_color: "#0a051d",
     icons: [
       {
         src: "/favicon.ico",

@@ -9,7 +9,7 @@
   padding: 0 8px env(safe-area-inset-bottom, 0px);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   background: var(--surface-paper);
-  box-shadow: 0 -4px 24px rgba(15, 0, 110, 0.08);
+  box-shadow: 0 -1px 0 var(--border-color), 0 -8px 24px rgba(8, 2, 40, 0.18);
 }
 .link {
   position: relative;

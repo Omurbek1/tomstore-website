@@ -7,7 +7,6 @@ import { ThemeProvider as StyledThemeProvider } from "styled-components";
 import { useDarkMode } from "@context/DarkModeContext";
 import GlobalStyles from "./GlobalStyles";
 import getThemeOptions from "./themeOptions";
-import { darkColors } from "./colors";
 
 export default function ThemeProvider({ children }: PropsWithChildren) {
   const pathname = usePathname();
@@ -17,7 +16,6 @@ export default function ThemeProvider({ children }: PropsWithChildren) {
   const theme = {
     ...baseTheme,
     isDark,
-    colors: isDark ? darkColors : baseTheme.colors,
   };
 
   return (

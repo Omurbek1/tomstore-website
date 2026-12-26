@@ -4,13 +4,13 @@ import { isValidProp } from "@utils/utils";
 import { StyledButtonProps } from "./Button";
 
 const FALLBACK_COLORS = {
-  text: "#2B3445",
-  hint: "#7D879C",
-  disabled: "#DAE1E7",
-  primaryMain: "#0f006e",
-  primaryLight: "#FFE1E6",
-  primaryText: "#FFFFFF",
-  hover: "#F6F9FC",
+  text: "var(--text-primary)",
+  hint: "var(--text-muted)",
+  disabled: "var(--gray-400)",
+  primaryMain: "var(--color-primary)",
+  primaryLight: "var(--primary-soft)",
+  primaryText: "#ffffff",
+  hover: "var(--surface-muted)",
 };
 
 type ButtonTheme = {
@@ -26,7 +26,7 @@ type ButtonTheme = {
   };
 };
 
-type ColorPalette = { main?: string; light?: string; text?: string };
+type ColorPalette = { main?: string; link?: string; light?: string; text?: string };
 
 function getPalette(
   theme: ButtonTheme,
@@ -59,7 +59,7 @@ export const StyledButton = styled.button.withConfig({
       color:
         color === "inherit"
           ? "inherit"
-          : (palette?.main ?? theme.colors?.body?.text ?? FALLBACK_COLORS.text),
+          : (palette?.link ?? palette?.main ?? theme.colors?.body?.text ?? FALLBACK_COLORS.text),
       backgroundColor: "transparent",
       transition: "all 150ms ease-in-out",
       lineHeight: 1,
@@ -98,6 +98,8 @@ export const StyledButton = styled.button.withConfig({
       color === "inherit"
         ? "inherit"
         : (palette?.main ?? FALLBACK_COLORS.primaryMain);
+    // Текст и контур на тёмном фоне светлее заливки, иначе не читаются.
+    const ink = color === "inherit" ? "inherit" : (palette?.link ?? main);
     const light = palette?.light ?? FALLBACK_COLORS.primaryLight;
     const text =
       color === "inherit"
@@ -110,19 +112,19 @@ export const StyledButton = styled.button.withConfig({
       variants: {
         text: {
           border: "none",
-          color: main,
+          color: ink,
           "&:hover": { backgroundColor: color === "inherit" ? hover : light },
         },
         outlined: {
           padding: "10px 16px",
-          color: main,
+          color: ink,
           border: "1px solid",
-          borderColor: color === "inherit" ? "currentColor" : main,
+          borderColor: color === "inherit" ? "currentColor" : ink,
           "&:enabled svg path": {
-            fill: `${color === "inherit" ? "currentColor" : main} !important`,
+            fill: `${color === "inherit" ? "currentColor" : ink} !important`,
           },
           "&:enabled svg polyline, svg polygon": {
-            color: `${color === "inherit" ? "currentColor" : main} !important`,
+            color: `${color === "inherit" ? "currentColor" : ink} !important`,
           },
           "&:focus": {
             boxShadow: `0px 1px 4px 0px ${light}`,
@@ -144,6 +146,7 @@ export const StyledButton = styled.button.withConfig({
           border: "none",
           color: text,
           backgroundColor: color === "inherit" ? "transparent" : main,
+          boxShadow: color === "primary" ? "var(--glow)" : undefined,
           "&:focus": {
             boxShadow: `0px 1px 4px 0px ${light}`,
           },

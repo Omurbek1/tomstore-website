@@ -224,7 +224,7 @@ export default async function KyrgyzstanPage({ params }: Props) {
               href={`/${locale}/${item.slug}`}
               style={{
                 fontSize: 14, fontWeight: 600, color: "#fff",
-                background: "linear-gradient(135deg, #1565c0, #0d47a1)",
+                background: "var(--hero-bg)",
                 borderRadius: 50, padding: "8px 18px", textDecoration: "none",
               }}
             >
@@ -273,8 +273,8 @@ export default async function KyrgyzstanPage({ params }: Props) {
               key={city.href}
               href={`/${locale}${city.href}`}
               style={{
-                fontSize: 13, color: "#1565c0", textDecoration: "none",
-                background: "#e3f2fd", borderRadius: 20, padding: "5px 14px", fontWeight: 500,
+                fontSize: 13, color: "var(--link)", textDecoration: "none",
+                background: "var(--action-soft)", borderRadius: 20, padding: "5px 14px", fontWeight: 500,
               }}
             >
               {isEn ? city.nameEn : city.nameRu}
@@ -356,7 +356,7 @@ export default async function KyrgyzstanPage({ params }: Props) {
               <Link
                 key={i}
                 href={`/${locale}${hrefs[i]}`}
-                style={{ fontSize: 13, color: "#1565c0", textDecoration: "none", background: "#e8f0fe", borderRadius: 12, padding: "4px 12px" }}
+                style={{ fontSize: 13, color: "var(--link)", textDecoration: "none", background: "var(--action-soft)", borderRadius: 12, padding: "4px 12px" }}
               >
                 {label}
               </Link>

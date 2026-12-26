@@ -129,7 +129,7 @@ export default async function DostavkaPage({ params }: Props) {
 
         {Object.entries(byRegion).map(([region, regionCities]) => (
           <Box key={region} mb="2.5rem">
-            <H2 fontSize="17px" mb="1rem" pb="0.5rem" style={{ borderBottom: "2px solid #e3e3e3" }}>
+            <H2 fontSize="17px" mb="1rem" pb="0.5rem" style={{ borderBottom: "2px solid var(--border-color)" }}>
               {region}
             </H2>
             <Grid container spacing={4}>

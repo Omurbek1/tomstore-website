@@ -19,7 +19,7 @@ const fadeUp = keyframes`
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
 const HeroSection = styled.section`
-  background: linear-gradient(135deg, #0f006e 0%, #1c0a8c 50%, #1c0a8c 100%);
+  background: var(--hero-bg);
   border-radius: 20px;
   padding: 3.5rem 2rem 3rem;
   color: #fff;
@@ -103,7 +103,7 @@ const SearchInput = styled.input`
   &:focus {
     outline: none;
     border-color: ${({ theme }) => theme.colors.primary.main};
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.primary.main}22;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 13%, transparent);
   }
 `;
 
@@ -166,23 +166,23 @@ const FilterChip = styled.button<{ $active: boolean }>`
   &:hover {
     border-color: ${({ theme }) => theme.colors.primary.main};
     color: ${({ $active, theme }) =>
-      $active ? "#fff" : theme.colors.primary.main};
+      $active ? "#fff" : theme.colors.primary.link};
   }
 `;
 
 const ClearFiltersBtn = styled.button`
   font-size: 12px;
   font-weight: 600;
-  color: #ef4444;
-  background: ${({ theme }) => theme.isDark ? "rgba(239,68,68,0.12)" : "#fef2f2"};
-  border: 1.5px solid ${({ theme }) => theme.isDark ? "rgba(239,68,68,0.3)" : "#fecaca"};
+  color: var(--danger-text);
+  background: var(--danger-soft);
+  border: 1.5px solid var(--danger-text);
   border-radius: 20px;
   padding: 0.3rem 0.8rem;
   cursor: pointer;
   transition: all 0.15s ease;
   margin-left: 0.5rem;
 
-  &:hover { background: ${({ theme }) => theme.isDark ? "rgba(239,68,68,0.2)" : "#fee2e2"}; }
+  &:hover { background: var(--surface-muted); }
 `;
 
 const FilterDivider = styled.div`
@@ -245,9 +245,7 @@ const VacancyCard = styled.article`
   border-radius: 16px;
   padding: 1.5rem;
   border: 1.5px solid ${({ theme }) => theme.colors.gray[300]};
-  box-shadow: ${({ theme }) => theme.isDark
-    ? "0 2px 12px rgba(0,0,0,0.4)"
-    : "0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04)"};
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -257,10 +255,8 @@ const VacancyCard = styled.article`
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: ${({ theme }) => theme.isDark
-      ? "0 12px 40px rgba(0,0,0,0.6)"
-      : "0 8px 32px rgba(0,0,0,0.12)"};
-    border-color: ${({ theme }) => theme.colors.primary.main}66;
+    box-shadow: var(--edge-hot);
+    border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
   }
 `;
 
@@ -288,8 +284,8 @@ const NewBadge = styled.span`
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 6px;
-  background: ${({ theme }) => theme.isDark ? "rgba(40,220,100,0.15)" : "#dcfce7"};
-  color: ${({ theme }) => theme.isDark ? "#28dc64" : "#16a34a"};
+  background: var(--ok-soft);
+  color: var(--ok-text);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 `;
@@ -315,14 +311,14 @@ const Tag = styled.span<{ $variant?: "format" | "branch" | "salary" | "role" }>`
   border-radius: 6px;
   background: ${({ $variant, theme }) => {
     if ($variant === "format") return theme.colors.primary.light;
-    if ($variant === "salary") return theme.isDark ? "rgba(40,220,100,0.15)" : "#f0fdf4";
-    if ($variant === "branch") return theme.isDark ? "rgba(250,200,40,0.12)" : "#fefce8";
+    if ($variant === "salary") return "var(--ok-soft)";
+    if ($variant === "branch") return "var(--warn-soft)";
     return theme.colors.gray[200];
   }};
   color: ${({ $variant, theme }) => {
     if ($variant === "format") return theme.colors.primary.main;
-    if ($variant === "salary") return theme.isDark ? "#28dc64" : "#16a34a";
-    if ($variant === "branch") return theme.isDark ? "#f0c040" : "#854d0e";
+    if ($variant === "salary") return "var(--ok-text)";
+    if ($variant === "branch") return "var(--warn-text)";
     return theme.colors.text.hint;
   }};
 `;
@@ -351,7 +347,7 @@ const CardFooter = styled.div`
 const ViewBtn = styled.span`
   font-size: 13px;
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.primary.main};
+  color: ${({ theme }) => theme.colors.primary.link};
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -388,7 +384,7 @@ const EmptyText = styled.p`
 const ResetLink = styled.button`
   font-size: 13px;
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.primary.main};
+  color: ${({ theme }) => theme.colors.primary.link};
   background: none;
   border: none;
   cursor: pointer;

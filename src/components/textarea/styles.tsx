@@ -1,7 +1,7 @@
 import { InputHTMLAttributes } from "react";
 import styled from "styled-components";
 import { border, color, ColorProps, compose, space, SpaceProps } from "styled-system";
-import { convertHexToRGB, isValidProp } from "@utils/utils";
+import { isValidProp } from "@utils/utils";
 
 interface Props extends SpaceProps, ColorProps {
   fullWidth?: boolean;
@@ -30,7 +30,7 @@ export const StyledTextArea = styled.textarea.withConfig({
     "&:focus": {
       borderColor: theme.colors.primary.main,
       outlineColor: theme.colors.primary.main,
-      boxShadow: `1px 1px 8px 4px rgba(${convertHexToRGB(theme.colors.primary.light)}, 0.1)`
+      boxShadow: "var(--glow)"
     }
   }),
   compose(color, border)

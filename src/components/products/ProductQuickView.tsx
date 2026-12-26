@@ -61,7 +61,7 @@ const CloseButton = styled.button`
   box-shadow: ${({ theme }) => theme.shadows[2]};
 
   &:hover {
-    color: ${({ theme }) => theme.colors.primary.main};
+    color: ${({ theme }) => theme.colors.primary.link};
   }
 `;
 

@@ -3,7 +3,7 @@
 import styled from "styled-components";
 
 export const DistrictHero = styled.section`
-  background: linear-gradient(135deg, #1565c0 0%, #0277bd 100%);
+  background: var(--hero-bg);
   border-radius: 16px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; color: #fff;
   h1 { color: #fff; margin-bottom: 0.5rem; }
   p  { color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.6; margin: 0; }
@@ -26,7 +26,7 @@ export const FaqItem = styled.details`
     color: ${({ theme }) => theme.colors.text.primary}; list-style: none;
     display: flex; justify-content: space-between; align-items: center;
     &::-webkit-details-marker { display: none; }
-    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.main}; }
+    &::after { content: "+"; font-size: 18px; color: ${({ theme }) => theme.colors.primary.link}; }
   }
   &[open] summary::after { content: "−"; }
   .answer { padding: 0 1.25rem 1rem; font-size: 14px; line-height: 1.7; color: ${({ theme }) => theme.colors.text.secondary}; }
@@ -40,7 +40,7 @@ export const FilterSeoBox = styled.section`
 `;
 
 export const FilterHero = styled.section`
-  background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #1565c0 100%);
+  background: var(--hero-bg);
   border-radius: 16px; padding: 2.5rem 2rem; margin-bottom: 2rem; color: #fff;
   h1 { color: #fff; margin-bottom: 0.5rem; }
   p { color: rgba(255,255,255,0.88); font-size: 15px; line-height: 1.6; margin: 0; }

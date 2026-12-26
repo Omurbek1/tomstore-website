@@ -32,7 +32,7 @@ export default function Stepper({ selectedStep = 1, stepperList, onChange }: Ste
             fontSize="14px"
             fontWeight="600"
             p="0.5rem 1.5rem"
-            color={ind <= selected ? "white" : "primary.main"}
+            color={ind <= selected ? "white" : "primary.link"}
             cursor={step.disabled ? "not-allowed" : "pointer"}
             bg={ind <= selected ? "primary.main" : "primary.light"}
             onClick={handleStepClick(step, ind)}>

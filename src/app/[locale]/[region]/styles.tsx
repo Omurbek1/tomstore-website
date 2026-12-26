@@ -3,7 +3,7 @@
 import styled from "styled-components";
 
 export const RegionHero = styled.section`
-  background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+  background: var(--hero-bg);
   border-radius: 16px;
   padding: 2.5rem 2rem;
   margin-bottom: 2.5rem;

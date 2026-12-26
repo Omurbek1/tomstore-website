@@ -241,7 +241,7 @@ export default async function DistrictPage({ params }: Props) {
                 <Link
                   key={f.slug}
                   href={`/${locale}/${rSlug}/${f.slug}`}
-                  style={{ fontSize: 13, color: "#1565c0", textDecoration: "none", background: "#e8f0fe", borderRadius: 12, padding: "4px 12px" }}
+                  style={{ fontSize: 13, color: "var(--link)", textDecoration: "none", background: "var(--action-soft)", borderRadius: 12, padding: "4px 12px" }}
                 >
                   {isEn ? f.nameEn : f.nameRu}
                 </Link>
@@ -332,7 +332,7 @@ export default async function DistrictPage({ params }: Props) {
           <Box mb="2.5rem" display="flex" flexWrap="wrap" style={{ gap: "0.5rem" }}>
             {MAJOR_CITIES.filter((c) => c.slug !== dSlug).map((c) => (
               <Link key={c.slug} href={`/${locale}/${rSlug}/${c.slug}`}
-                style={{ fontSize: 13, color: "#1565c0", textDecoration: "none", background: "#e8f0fe", borderRadius: 12, padding: "4px 12px" }}>
+                style={{ fontSize: 13, color: "var(--link)", textDecoration: "none", background: "var(--action-soft)", borderRadius: 12, padding: "4px 12px" }}>
                 {isEn ? c.nameEn : c.nameRu}
               </Link>
             ))}
@@ -507,7 +507,7 @@ export default async function DistrictPage({ params }: Props) {
                 <Grid item lg={3} sm={4} xs={6} key={s.slug}>
                   <SettlementLink href={`/${locale}/${rSlug}/${dSlug}#${s.slug}`}>
                     📍 {isEn ? s.nameEn : s.nameRu}
-                    <span style={{ float: "right", fontSize: 11, color: "#999" }}>{s.deliveryDays}</span>
+                    <span style={{ float: "right", fontSize: 11, color: "var(--text-muted)" }}>{s.deliveryDays}</span>
                   </SettlementLink>
                 </Grid>
               ))}
@@ -539,8 +539,8 @@ export default async function DistrictPage({ params }: Props) {
               <Link
                 key={d.slug}
                 href={`/${locale}/${rSlug}/${d.slug}`}
-                style={{ fontSize: 13, color: "#1565c0", textDecoration: "none",
-                  background: "#e8f0fe", borderRadius: 12, padding: "3px 10px" }}
+                style={{ fontSize: 13, color: "var(--link)", textDecoration: "none",
+                  background: "var(--action-soft)", borderRadius: 12, padding: "3px 10px" }}
               >
                 {isEn ? d.nameEn : d.nameRu}
               </Link>

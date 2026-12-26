@@ -141,7 +141,7 @@ export default async function NoutbukiKyrgyzstanPage({ params }: Props) {
             <Link
               key={city.href}
               href={`/${locale}${city.href}`}
-              style={{ fontSize: 13, color: "#1565c0", textDecoration: "none", background: "#e3f2fd", borderRadius: 20, padding: "5px 14px" }}
+              style={{ fontSize: 13, color: "var(--link)", textDecoration: "none", background: "var(--action-soft)", borderRadius: 20, padding: "5px 14px" }}
             >
               {isEn ? city.nameEn : city.nameRu}
             </Link>
@@ -160,13 +160,13 @@ export default async function NoutbukiKyrgyzstanPage({ params }: Props) {
                 <Link
                   href={`/${locale}/noutbuki/${region.slug}`}
                   style={{
-                    display: "block", border: "1px solid #e0e0e0", borderRadius: 12,
-                    padding: "0.75rem 1rem", fontSize: 13, color: "#1565c0",
-                    textDecoration: "none", fontWeight: 600, background: "#fff",
+                    display: "block", border: "1px solid var(--border-color)", borderRadius: 12,
+                    padding: "0.75rem 1rem", fontSize: 13, color: "var(--link)",
+                    textDecoration: "none", fontWeight: 600, background: "var(--surface-paper)",
                   }}
                 >
                   💻 {isEn ? "Laptops in" : "Ноутбуки в"} {name}
-                  <div style={{ fontSize: 11, color: "#888", marginTop: 2 }}>
+                  <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 2 }}>
                     {isEn ? `Delivery ${region.deliveryDays}` : `Доставка ${region.deliveryDays}`}
                   </div>
                 </Link>
@@ -201,7 +201,7 @@ export default async function NoutbukiKyrgyzstanPage({ params }: Props) {
             <Link
               key={link.href}
               href={`/${locale}${link.href}`}
-              style={{ fontSize: 13, color: "#1565c0", textDecoration: "none", background: "#e8f0fe", borderRadius: 12, padding: "4px 12px" }}
+              style={{ fontSize: 13, color: "var(--link)", textDecoration: "none", background: "var(--action-soft)", borderRadius: 12, padding: "4px 12px" }}
             >
               {isEn ? link.nameEn : link.nameRu}
             </Link>

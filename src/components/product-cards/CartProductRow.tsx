@@ -114,7 +114,7 @@ export default function CartProductRow({
               {formatCurrency(price)} x {qty}
             </Typography>
 
-            <Typography fontWeight={600} color="primary.main" mr="1rem">
+            <Typography fontWeight={600} color="primary.link" mr="1rem">
               = {formatCurrency(price * qty)}
             </Typography>
           </FlexBox>

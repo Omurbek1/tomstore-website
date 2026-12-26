@@ -11,7 +11,6 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { useDarkMode } from "@context/DarkModeContext";
 
 // ==============================================================
 interface SidenavProps {
@@ -40,7 +39,6 @@ export default function Sidenav({
   position = "right",
 }: SidenavProps) {
   const [isMounted, setIsMounted] = useState(false);
-  const { isDark } = useDarkMode();
 
   useEffect(() => {
     setIsMounted(true);
@@ -81,11 +79,8 @@ export default function Sidenav({
     bottom: 0,
     [position]: 0,
     width: `min(${width}px, 100vw)`,
-    backgroundColor: isDark ? "#10141f" : "#ffffff",
-    boxShadow: isDark
-      ? "0 0 40px rgba(0, 0, 0, 0.7)"
-      : "0 0 10px rgba(0, 0, 0, 0.2)",
-    borderLeft: isDark ? "1px solid #1e2235" : "none",
+    backgroundColor: "var(--surface-paper)",
+    boxShadow: "var(--shadow-pop)",
     zIndex: 1201,
     overflowY: scroll ? "auto" : "hidden",
     transform: open ? "translateX(0)" : hiddenOffset,

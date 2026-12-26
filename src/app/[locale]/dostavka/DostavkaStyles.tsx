@@ -11,7 +11,7 @@ export const CityCard = styled(Card)`
   transition: box-shadow 150ms ease;
 
   &:hover {
-    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    box-shadow: var(--shadow-sm);
   }
 
   .left { flex: 1; }
@@ -31,7 +31,7 @@ export const CityCard = styled(Card)`
   .days {
     font-size: 12px;
     font-weight: 600;
-    color: ${({ theme }) => theme.colors.primary.main};
+    color: ${({ theme }) => theme.colors.primary.link};
     background: ${({ theme }) => theme.colors.primary.light};
     padding: 3px 10px;
     border-radius: 12px;

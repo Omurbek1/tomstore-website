@@ -48,7 +48,7 @@ export default function CompactSaleProductCard({
         </SemiSpan>
 
         <FlexBox alignItems="center">
-          <SemiSpan color="primary.main" mr="0.25rem" fontWeight="600">
+          <SemiSpan color="primary.link" mr="0.25rem" fontWeight="600">
             {calculateDiscount(price, off)}
           </SemiSpan>
 

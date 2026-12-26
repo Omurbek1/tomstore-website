@@ -10,7 +10,7 @@ export const CategoryCard = styled(Card)`
   transition: box-shadow 150ms ease, transform 150ms ease;
 
   &:hover {
-    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    box-shadow: var(--edge-hot);
     transform: translateY(-2px);
   }
 

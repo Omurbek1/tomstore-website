@@ -210,7 +210,7 @@ export default function HoverActionProductCard(props: HoverActionProductCardProp
           )}
 
           <FlexBox alignItems="center" mt={1}>
-            <Box fontWeight="600" color="primary.main" mr={1}>
+            <Box fontWeight="600" color="primary.link" mr={1}>
               {calculateDiscount(price, off)}
             </Box>
 

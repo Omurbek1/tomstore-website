@@ -74,7 +74,7 @@ export default function MiniCart({ toggleSidenav = () => {} }: MiniCartProps) {
             flexDirection="column"
             justifyContent="center"
             height="calc(100% - 80px)">
-            <IconShoppingBag size={90} stroke={1} color="var(--color-primary, #0f006e)" />
+            <IconShoppingBag size={90} stroke={1} color="var(--link)" />
             <Paragraph mt="1rem" color="text.muted" textAlign="center" maxWidth="200px">
               {t("emptyCart")}
             </Paragraph>
@@ -143,7 +143,7 @@ export default function MiniCart({ toggleSidenav = () => {} }: MiniCartProps) {
                   {formatCurrency(item.price, 0)} x {item.qty}
                 </Tiny>
 
-                <Typography fontWeight={600} fontSize="14px" color="primary.main" mt="4px">
+                <Typography fontWeight={600} fontSize="14px" color="primary.link" mt="4px">
                   {formatCurrency(item.qty * item.price)}
                 </Typography>
               </div>

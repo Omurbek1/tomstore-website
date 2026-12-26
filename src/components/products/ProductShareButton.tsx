@@ -63,7 +63,7 @@ const shareMenuItemStyles = css`
 
   &:hover {
     background: ${({ theme }) => theme.colors.gray[100]};
-    color: ${({ theme }) => theme.colors.primary.main};
+    color: ${({ theme }) => theme.colors.primary.link};
   }
 
   &:disabled {

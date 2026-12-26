@@ -3,6 +3,7 @@
   padding: 20px;
   border-radius: var(--radius-card);
   background: var(--surface-paper);
+  box-shadow: var(--edge);
 }
 .card h2 {
   margin: 0;

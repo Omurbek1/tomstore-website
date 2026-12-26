@@ -52,7 +52,7 @@ export default function TopRatedProductCard(props: TopRatedProductCardProps) {
         {title}
       </Typography>
 
-      <Typography as="span" fontWeight="600" fontSize="14px" textAlign="center" color="primary.main">
+      <Typography as="span" fontWeight="600" fontSize="14px" textAlign="center" color="primary.link">
         {formatCurrency(price)}
       </Typography>
     </CardRoot>
