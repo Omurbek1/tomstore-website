@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { keepPreviousData, useQueries, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
   SEARCH_SUGGESTIONS_MIN_LENGTH,
   storefrontSearchSuggestionsQueryOptions,
 } from "@utils/__api__/storefront";
-import { searchVariants } from "@utils/searchVariants";
 import { useBranch } from "@context/BranchContext";
 
 const DEFAULT_DEBOUNCE_MS = 300;
@@ -37,25 +36,9 @@ export function useSearchSuggestions(
     placeholderData: enabled ? keepPreviousData : undefined,
   });
 
-  // Ничего не нашли — пробуем другую раскладку и бренд латиницей.
-  const variants = searchVariants(debouncedQuery);
-  const empty = enabled && !main.isPlaceholderData && main.data?.length === 0;
-  const fallback = useQueries({
-    queries: variants.map((variant) => ({
-      ...storefrontSearchSuggestionsQueryOptions(variant, branchParam),
-      enabled: empty && variant.length >= SEARCH_SUGGESTIONS_MIN_LENGTH,
-    })),
-  });
-  const hit = empty ? fallback.findIndex((r) => (r.data?.length ?? 0) > 0) : -1;
-
   return {
-    data: hit >= 0 ? (fallback[hit].data ?? []) : (main.data ?? []),
-    /** Запрос, по которому реально нашли (для перехода к результатам). */
-    effectiveQuery: hit >= 0 ? variants[hit] : debouncedQuery,
-    isSettled:
-      enabled &&
-      debouncedQuery === trimmed &&
-      !main.isFetching &&
-      !fallback.some((r) => r.isFetching),
+    // Раскладку, транслит и опечатки разбирает поиск на сервере.
+    data: main.data ?? [],
+    isSettled: enabled && debouncedQuery === trimmed && !main.isFetching,
   };
 }

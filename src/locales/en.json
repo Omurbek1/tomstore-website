@@ -625,6 +625,7 @@
     "pickupText": "Ask a manager for the address"
   },
   "siteHeader": {
+    "similar": "No exact match, here are similar items",
     "catalog": "Catalog",
     "allProducts": "All products",
     "searchPlaceholder": "Search products",
@@ -783,6 +784,7 @@
     "loadMore": "Show more",
     "remove": "Remove filter: {name}",
     "empty": "Nothing matches these filters",
+    "similar": "No exact match, here are similar items",
     "emptyText": "Remove some filters or ask our consultant.",
     "error": "Could not load products",
     "retry": "Try again",

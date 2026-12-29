@@ -208,6 +208,12 @@ export default function CatalogView({ title, base, initialPage, chips = [] }: Pr
             </div>
           )}
 
+          {data?.similar && products.length > 0 && (
+            <p className={styles.similar} role="status">
+              {t("similar")}
+            </p>
+          )}
+
           {query.isError && !products.length ? (
             <div className={styles.empty} role="alert">
               <h2>{t("error")}</h2>

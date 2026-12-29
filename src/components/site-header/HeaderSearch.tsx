@@ -21,7 +21,7 @@ export default function HeaderSearch() {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const { data: items, effectiveQuery, isSettled } = useSearchSuggestions(query);
+  const { data: items, isSettled } = useSearchSuggestions(query);
 
   const hasQuery = query.trim().length >= 2;
   const showList = open && hasQuery && (items.length > 0 || isSettled);
@@ -43,7 +43,7 @@ export default function HeaderSearch() {
   const submit = (event?: FormEvent) => {
     event?.preventDefault();
     if (active >= 0 && items[active]) return go(`/product/${items[active].slug}`);
-    const q = (items.length ? effectiveQuery : query).trim() || query.trim();
+    const q = query.trim();
     if (q) go(`/product/search/${encodeURIComponent(q)}?type=text`);
   };
 
@@ -103,6 +103,7 @@ export default function HeaderSearch() {
 
       {showList && (
         <div className={styles.suggest}>
+          {items[0]?.similar && <p className={styles.suggestNote}>{t("similar")}</p>}
           <ul id={listId} role="listbox" aria-label={t("searchPlaceholder")}>
             {items.map((item, i) => (
               <li

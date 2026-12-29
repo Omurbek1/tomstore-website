@@ -166,6 +166,8 @@ type StorefrontCatalogResponse = {
     selectedMinPrice?: number;
     selectedMaxPrice?: number;
     query?: string;
+    /** Точного совпадения нет: показано похожее. */
+    similar?: boolean;
   };
 };
 
@@ -985,6 +987,8 @@ export type SearchSuggestion = {
   brand?: string;
   image?: string;
   matchedAttribute?: string | null;
+  /** Точного совпадения нет: подсказки — похожее. */
+  similar?: boolean;
 };
 
 export const SEARCH_SUGGESTIONS_MIN_LENGTH = 2;
