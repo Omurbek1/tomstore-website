@@ -93,6 +93,8 @@ type StorefrontProductDetails = StorefrontProductCard & {
   /** 3D-модель от ИИ (.glb), одобренная сотрудником. */
   model3dUrl?: string | null;
   compatibleProducts?: StorefrontProductCard[];
+  /** Что входит в цену: только то, что есть на складе. */
+  kit?: Array<{ name: string; quantity: number }>;
 };
 
 type StorefrontProductVariant = {
@@ -523,6 +525,7 @@ const mapStorefrontProductDetails = (
   description: realText(product.fullDescription) || realText(product.shortDescription),
   fullDescription: realText(product.fullDescription),
   attributes: product.attributes || [],
+  kit: product.kit || [],
   variants: mapStorefrontProductVariants(product),
   soldInBranch: product.soldInBranch !== false,
   videoUrl: product.videoUrl || null,
