@@ -6,6 +6,7 @@ import {
   IconBrandWhatsapp,
   IconCoin,
   IconCreditCard,
+  IconGift,
   IconHeart,
   IconHeartFilled,
   IconMapPin,
@@ -168,6 +169,7 @@ export default function ProductPage({
   const variantText = (variant?.description ?? "").trim();
   const brand = product.brand && product.brand.toLowerCase() !== NOT_A_BRAND ? product.brand : "";
   const compatible = product.compatibleProducts ?? [];
+  const kit = product.kit ?? [];
 
   // Нижняя панель телефона появляется, когда кнопка «В корзину» ушла с экрана.
   const buyRef = useRef<HTMLDivElement>(null);
@@ -283,6 +285,15 @@ export default function ProductPage({
           </div>
 
           <ul className={styles.terms}>
+            {kit.length > 0 && (
+              <li>
+                <IconGift size={24} stroke={1.7} aria-hidden />
+                <span>
+                  <b>{t("kit")}</b>
+                  {kit.map((item) => (item.quantity === 1 ? item.name : `${item.name} × ${item.quantity}`)).join(", ")}
+                </span>
+              </li>
+            )}
             <li>
               <IconMapPin size={24} stroke={1.7} aria-hidden />
               <span>
