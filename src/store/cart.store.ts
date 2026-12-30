@@ -20,6 +20,8 @@ export interface CartItem {
   productId?: string;
   /** Вид товара (цвет/память) — заказ уходит с ним. */
   variantId?: string | null;
+  /** Товар без комплекта — своя цена и своя строка корзины. */
+  withoutKit?: boolean;
   /**
    * true — в выбранном магазине товара нет: в заказ и сумму не входит.
    * Нет значения — ещё не проверяли (CartBranchSync проверит).

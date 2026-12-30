@@ -87,6 +87,7 @@ export default function CheckoutForm() {
             productId: item.productId || String(item.id),
             variantId: item.variantId ?? null,
             qty: item.qty,
+            ...(item.withoutKit ? { withoutKit: true } : {}),
           })),
           branchId: activeBranch?.id,
           name: values.name.trim(),

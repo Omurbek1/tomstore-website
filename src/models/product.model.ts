@@ -77,6 +77,8 @@ interface Product {
   attributes?: Array<{ name: string; value: string }>;
   /** «В комплекте»: входит в цену товара. */
   kit?: Array<{ name: string; quantity: number }>;
+  /** Цена без комплекта; null — отдельной цены нет. */
+  priceWithoutKit?: number | null;
   variants?: ProductVariant[];
   videoUrl?: string | null;
   /** Филиал, по которому посчитаны price/oldPrice (null — базовая/по умолчанию). */

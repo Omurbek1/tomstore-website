@@ -17,7 +17,7 @@ const FALLBACK = "/assets/images/products/no-photo.webp";
 const LOW_STOCK = 5;
 
 export type CardProduct = Pick<Product, "id" | "slug" | "title" | "price" | "thumbnail"> &
-  Partial<Pick<Product, "oldPrice" | "quantity" | "availabilityLabel" | "specs" | "soldInBranch">>;
+  Partial<Pick<Product, "oldPrice" | "quantity" | "availabilityLabel" | "specs" | "soldInBranch" | "kit" | "priceWithoutKit">>;
 
 type Props = {
   product: CardProduct;
@@ -117,6 +117,13 @@ export default function ProductCard({ product, priority = false, sizes }: Props)
       </h3>
 
       {specLine && <p className={styles.specs}>{specLine}</p>}
+
+      {!!product.kit?.length && (
+        <p className={styles.kit}>
+          <span>{t("kit", { items: product.kit.map((item) => item.name).join(", ") })}</span>
+          {product.priceWithoutKit && !away ? <b>{t("withoutKit", { price: formatCurrency(product.priceWithoutKit, 0).replace(/\s/g, "\u00a0") })}</b> : null}
+        </p>
+      )}
 
       <p className={away || stock === "none" ? `${styles.stock} ${styles.stockNone}` : styles.stock}>{stockText}</p>
 

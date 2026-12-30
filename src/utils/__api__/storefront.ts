@@ -51,6 +51,10 @@ type StorefrontProductCard = {
   earnsBonus?: boolean;
   /** Товар снят по кругу: кадры — в карточке (spinPhotos). */
   hasSpin?: boolean;
+  /** «В комплекте»: входит в цену товара. */
+  kit?: Array<{ name: string; quantity: number }>;
+  /** Цена того же товара без комплекта; null — отдельной цены нет. */
+  priceWithoutKit?: number | null;
 };
 
 export type StorefrontBranch = {
@@ -93,8 +97,6 @@ type StorefrontProductDetails = StorefrontProductCard & {
   /** 3D-модель от ИИ (.glb), одобренная сотрудником. */
   model3dUrl?: string | null;
   compatibleProducts?: StorefrontProductCard[];
-  /** Что входит в цену: только то, что есть на складе. */
-  kit?: Array<{ name: string; quantity: number }>;
 };
 
 type StorefrontProductVariant = {
@@ -472,6 +474,8 @@ export const mapStorefrontProduct = (
     specs: product.specs,
     earnsBonus: product.earnsBonus === true,
     hasSpin: product.hasSpin === true,
+    kit: product.kit || [],
+    priceWithoutKit: product.priceWithoutKit ?? null,
     quantity: product.availability?.quantity ?? product.quantity,
     labels: product.labels || [],
     categories: product.category ? [safeDecode(product.category)] : [],
@@ -525,7 +529,6 @@ const mapStorefrontProductDetails = (
   description: realText(product.fullDescription) || realText(product.shortDescription),
   fullDescription: realText(product.fullDescription),
   attributes: product.attributes || [],
-  kit: product.kit || [],
   variants: mapStorefrontProductVariants(product),
   soldInBranch: product.soldInBranch !== false,
   videoUrl: product.videoUrl || null,
@@ -1135,7 +1138,13 @@ export const getTopProductSlugs = async (): Promise<{ slug: string }[]> => {
 
 // ─── Заявки (POST /storefront/requests через прокси) ────────────────────────
 
-export type StorefrontRequestItem = { productId: string; variantId?: string | null; qty: number };
+export type StorefrontRequestItem = {
+  productId: string;
+  variantId?: string | null;
+  qty: number;
+  /** Покупатель выбрал «без комплекта» — цену посчитает сервер. */
+  withoutKit?: boolean;
+};
 
 export type StorefrontRequestPayload = {
   type?: "lead" | "order";
