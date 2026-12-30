@@ -234,6 +234,12 @@ function CartBranchSync() {
           updates.push({ id: item.id, price: item.price, branchId: activeId, missing: true });
           continue;
         }
+        if (item.withoutKit) {
+          // Комплект убрали или отдельной цены больше нет — в заказ не берём.
+          const without = product.priceWithoutKit ?? null;
+          updates.push({ id: item.id, price: without ?? item.price, branchId: activeId, missing: without === null });
+          continue;
+        }
         const variant = product.variants?.find((v) => String(v.id) === String(item.id));
         const price =
           String(product.id) === String(item.id)

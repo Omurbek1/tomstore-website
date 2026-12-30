@@ -116,18 +116,26 @@ export default function ProductPage({
   const variant = variants.find((v) => v.id === variantId) ?? variants.find((v) => v.inStock) ?? variants[0];
 
   const title = variant?.title || product.title;
-  const price = variant?.price ?? product.price;
-  const oldPrice = (variant ? variant.oldPrice : product.oldPrice) ?? 0;
+  // Две цены: с комплектом и без — чтобы честно сравнить с другими магазинами.
+  const kitItems = (product.kit ?? []).map((item) => (item.quantity === 1 ? item.name : `${item.name} × ${item.quantity}`)).join(", ");
+  const priceWithoutKit = variant || away ? null : (product.priceWithoutKit ?? null);
+  const [kitDeclined, setKitDeclined] = useState(false);
+  const withoutKit = kitDeclined && priceWithoutKit !== null;
+  const price = withoutKit ? priceWithoutKit : (variant?.price ?? product.price);
+  const oldPrice = withoutKit ? 0 : ((variant ? variant.oldPrice : product.oldPrice) ?? 0);
   const hasOld = oldPrice > price;
   const percent = hasOld ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
 
   // Остаток вида в штуках API не отдаёт — у товара с видами только «есть / нет».
   const own = getStockState(product);
   const stock = !variant || own === "order" ? own : variant.inStock ? "many" : "none";
-  const earned = stock === "none" ? 0 : bonusFor(bonus, { price, hasOld, earnsBonus: product.earnsBonus });
-  const cartId = variant?.id ?? product.id;
+  const earned = stock === "none" ? 0 : bonusFor(bonus, { price, hasOld: hasOld || (withoutKit && (product.oldPrice ?? 0) > product.price), earnsBonus: product.earnsBonus });
+  const noKitId = `${product.id}~nokit`;
+  const cartId = withoutKit ? noKitId : (variant?.id ?? product.id);
   const qty = useCartItemById(cartId)?.qty ?? 0;
-  const canAdd = variant || stock === "order" || stock === "unknown" || qty < (product.quantity ?? 0);
+  // Остаток один на обе цены: с комплектом и без.
+  const otherQty = useCartItemById(withoutKit ? product.id : noKitId)?.qty ?? 0;
+  const canAdd = variant || stock === "order" || stock === "unknown" || qty + otherQty < (product.quantity ?? 0);
   const changeCartAmount = useChangeCartAmount();
   const wished = useIsWishlisted(product.id);
   const toggleWishlist = useToggleWishlist();
@@ -138,21 +146,23 @@ export default function ProductPage({
   const ownVariantPhotos = variantImages.some((url) => !ownPhotos.some((p) => p.thumb === url));
   const photos = ownVariantPhotos ? asPhotos(variantImages) : ownPhotos;
 
+  const orderTitle = withoutKit ? t("titleWithoutKit", { title }) : title;
   const setQty = (next: number) =>
     changeCartAmount({
       id: cartId,
       slug: product.slug,
       price,
-      name: title,
+      name: orderTitle,
       imgUrl: photos[0]?.thumb ?? product.thumbnail,
       qty: next,
       branchId: shownBranchId,
       productId: String(product.id),
       variantId: variant?.id ?? null,
+      ...(withoutKit ? { withoutKit: true } : {}),
     });
 
   const whatsapp = buildProductWhatsAppOrderUrl({
-    title,
+    title: orderTitle,
     qty: qty || 1,
     priceLabel: formatCurrency(price, 0),
     slug: product.slug,
@@ -160,7 +170,7 @@ export default function ProductPage({
     phone: storePhone,
   });
 
-  const installmentUrl = buildInstallmentWhatsAppUrl({ title, priceLabel: formatCurrency(price, 0), slug: product.slug, phone: storePhone });
+  const installmentUrl = buildInstallmentWhatsAppUrl({ title: orderTitle, priceLabel: formatCurrency(price, 0), slug: product.slug, phone: storePhone });
 
   const variantAttributes = variant?.attributes?.length ? variant.attributes : undefined;
   const { specs, notes } = productContent(product.title, [...(variantAttributes ?? []), ...(product.attributes ?? [])]);
@@ -169,7 +179,6 @@ export default function ProductPage({
   const variantText = (variant?.description ?? "").trim();
   const brand = product.brand && product.brand.toLowerCase() !== NOT_A_BRAND ? product.brand : "";
   const compatible = product.compatibleProducts ?? [];
-  const kit = product.kit ?? [];
 
   // Нижняя панель телефона появляется, когда кнопка «В корзину» ушла с экрана.
   const buyRef = useRef<HTMLDivElement>(null);
@@ -217,7 +226,7 @@ export default function ProductPage({
         </button>
       </div>
     ) : (
-      <button type="button" className={styles.primary} disabled={waiting} onClick={() => setQty(1)}>
+      <button type="button" className={styles.primary} disabled={waiting || (otherQty > 0 && !canAdd)} onClick={() => setQty(1)}>
         <IconShoppingBagPlus size={22} stroke={1.8} aria-hidden />
         {card("addToCart")}
       </button>
@@ -267,6 +276,25 @@ export default function ProductPage({
             <VariantPicker variants={variants} selected={variant} label={t("options")} onSelect={setVariantId} />
           )}
 
+          {priceWithoutKit !== null && (
+            <fieldset className={styles.variants}>
+              <legend>{t("kitChoice")}</legend>
+              <label>
+                <input type="radio" name="kit" checked={!withoutKit} onChange={() => setKitDeclined(false)} />
+                <span>
+                  {t("withKit")}
+                  <small>{kitItems}</small>
+                </span>
+                <b>{formatCurrency(product.price, 0)}</b>
+              </label>
+              <label>
+                <input type="radio" name="kit" checked={withoutKit} onChange={() => setKitDeclined(true)} />
+                <span>{t("withoutKit")}</span>
+                <b>{formatCurrency(priceWithoutKit, 0)}</b>
+              </label>
+            </fieldset>
+          )}
+
           <div className={styles.buy} ref={buyRef}>
             {cartControl}
           </div>
@@ -285,12 +313,12 @@ export default function ProductPage({
           </div>
 
           <ul className={styles.terms}>
-            {kit.length > 0 && (
+            {kitItems && priceWithoutKit === null && (
               <li>
                 <IconGift size={24} stroke={1.7} aria-hidden />
                 <span>
                   <b>{t("kit")}</b>
-                  {kit.map((item) => (item.quantity === 1 ? item.name : `${item.name} × ${item.quantity}`)).join(", ")}
+                  {kitItems}
                 </span>
               </li>
             )}

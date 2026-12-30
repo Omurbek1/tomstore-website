@@ -721,6 +721,8 @@
     "map": "Map: Vesna Mall, Bishkek"
   },
   "card": {
+    "kit": "With: {items}",
+    "withoutKit": "Without accessories {price}",
     "addToCart": "Add to cart",
     "inCart": "In cart: {count}",
     "plus": "Add one more",
@@ -805,6 +807,10 @@
     "ask": "Ask",
     "whatsapp": "WhatsApp",
     "kit": "Included in the price",
+    "kitChoice": "Bundle",
+    "withKit": "With accessories",
+    "withoutKit": "Without accessories",
+    "titleWithoutKit": "{title} (without accessories)",
     "pickup": "Pickup",
     "pickupText": "Vesna Mall, 3rd floor, boutique C47. Every day, 10:00–20:00",
     "delivery": "Delivery",

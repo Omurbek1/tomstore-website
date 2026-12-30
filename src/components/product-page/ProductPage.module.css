@@ -335,6 +335,12 @@ button.slide {
   flex: 1;
   min-width: 0;
 }
+.variants small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
 .variants input {
   flex: none;
   width: 20px;

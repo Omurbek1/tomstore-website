@@ -187,3 +187,21 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* Цена выше — с комплектом; ниже честная цена без него. */
+.kit {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.kit span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.kit b {
+  font-weight: 700;
+}
